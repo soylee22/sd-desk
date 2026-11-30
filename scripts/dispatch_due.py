@@ -1,7 +1,8 @@
 """Start any SD Desk workflow whose scheduled slot has passed without a run.
 
-GitHub starts scheduled runs hours late. A launchd agent runs this script every
-10 minutes on Lee's Mac. For each workflow it finds the latest cron slot (UTC)
+GitHub starts scheduled runs hours late. The dispatch-due workflow runs this
+script on GitHub's runners each time cron-job.org pokes it (every 10 minutes),
+using the built-in GITHUB_TOKEN. A launchd agent on Lee's Mac also runs it. For each workflow it finds the latest cron slot (UTC)
 at or before now. If GitHub shows no run of that workflow created at or after
 the slot, it calls `gh workflow run`. When the Mac wakes from sleep, the next
 pass starts any slot it missed.
@@ -9,12 +10,14 @@ pass starts any slot it missed.
 Cron lines come from .github/workflows/*.yml, so this script and the site's
 Data status panel follow the same schedule. Uses the existing `gh` login.
 
-Usage: python3 scripts/dispatch_due.py [--dry-run]
+Usage: python3 scripts/dispatch_due.py [--dry-run] [--start <workflow.yml>]
 """
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -22,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "soylee22/sd-desk"
-GH = "/opt/homebrew/bin/gh"
+GH = shutil.which("gh") or "/opt/homebrew/bin/gh"
 WORKFLOWS = ["site-refresh.yml", "global-radar.yml", "daily-email.yml"]
 MAX_AGE = timedelta(hours=20)  # do not start a slot older than this
 
@@ -78,6 +81,11 @@ def gh(*args: str) -> str:
 
 def main() -> int:
     dry = "--dry-run" in sys.argv
+    if "--start" in sys.argv:  # manual test: start one workflow now
+        wf = sys.argv[sys.argv.index("--start") + 1]
+        gh("workflow", "run", wf, "-R", REPO, "--ref", "main")
+        print(f"started {wf}")
+        return 0
     now = datetime.now(timezone.utc)
     for wf in WORKFLOWS:
         text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")

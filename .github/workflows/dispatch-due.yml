@@ -1,0 +1,45 @@
+name: Dispatch due jobs
+
+# Watchdog. GitHub starts scheduled runs hours late, so cron-job.org calls this
+# workflow every 10 minutes through the workflow_dispatch API. It starts any
+# SD Desk workflow whose cron slot passed without a run. It uses the built-in
+# GITHUB_TOKEN, which may start workflow_dispatch runs. See docs/external-trigger.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Test only: start this workflow file now (e.g. site-refresh.yml)"
+        type: string
+        default: ""
+  schedule:
+    - cron: '7,37 * * * *'  # backup if cron-job.org stops
+
+concurrency:
+  group: dispatch-due
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: |
+            .github/workflows
+            scripts
+      - name: Start missed slots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "${{ inputs.start }}" ]; then
+            python3 scripts/dispatch_due.py --start "${{ inputs.start }}"
+          else
+            python3 scripts/dispatch_due.py
+          fi
