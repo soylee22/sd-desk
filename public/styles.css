@@ -248,11 +248,11 @@ html, body {
   color: var(--tv-muted);
 }
 
-/* 2x2 Quadrants with TradingView 4px #222222 gutters */
+/* 2x2 equity quadrants plus a full-width gilt strip, 4px #222222 gutters */
 .quad-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 0.72fr;
   width: 100%;
   height: 100%;
   gap: 4px;
@@ -650,7 +650,7 @@ html, body {
 
 .mult-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 1px;
   background: var(--tv-gutter);
   border: 1px solid var(--tv-gutter);
@@ -770,11 +770,11 @@ body.rail-collapsed .tv-right-panel {
   }
   body.rail-collapsed .tv-drawer-backdrop { display: none; }
 
-  /* Stack 2x2 quadrants into scrollable 1-column cards on phone */
+  /* Stack the 5 channel charts into scrollable 1-column cards on phone */
   #view-quadrants { overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .quad-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(4, 300px);
+    grid-template-rows: repeat(5, 290px);
     height: auto;
   }
   .quad-cell.quad-cell-wide { grid-column: auto; }

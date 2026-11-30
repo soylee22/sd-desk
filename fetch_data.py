@@ -59,6 +59,25 @@ ASSETS = [
         "t212_tickers": ["SJPAl_EQ", "SJPA_L_EQ", "VJPBl_EQ", "VJPNl_EQ"],
     },
     {
+        "id": "AVSG",
+        "yf": "AVSG.L",
+        "min_date": "2024-12-09",
+        # AVSG listed Dec 2024. Back-splice to Sept 2010 with a daily-rebalanced 70/30 blend of
+        # DFA US Small Cap Value (DFSVX) and DFA International Small Cap Value (DISVX), in GBP.
+        # Weights come from a 2024-2026 weekly regression of AVSG on the two funds (corr 0.91).
+        "splice_blend_yf": [["DFSVX", 0.70], ["DISVX", 0.30]],
+        "splice_fx_yf": "GBP=X",
+        "splice_min_date": "2010-09-13",
+        "name": "Avantis Global Small Cap Value UCITS ETF (Acc)",
+        "region": "Global Small Cap Value",
+        "isin": "",
+        "ocf": 0.39,
+        "currency": "GBP",
+        "role": "equity",
+        "color": "#F59E0B",
+        "t212_tickers": ["AVSGl_EQ", "AVSG_L_EQ", "AVGSl_EQ", "AVGS_L_EQ"],
+    },
+    {
         "id": "IGL5",
         "yf": "IGL5.L",
         "splice_yf": "IGLS.L",
@@ -145,6 +164,26 @@ def _fetch_fx_proxy(symbol: str, fx_symbol: str, min_date: str | None = None) ->
     al["fx"] = al["fx"].ffill().bfill()
     conv_d = pd.DataFrame({"close": al["close"] * al["fx"], "volume": al["volume"]}, index=al.index)
     conv_d = conv_d[conv_d["close"].notna() & (conv_d["close"] > 0)]
+    return _to_weekly_iso(conv_d), conv_d
+
+
+def _fetch_fx_blend(parts: list[list[Any]], fx_symbol: str, min_date: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Build a daily-rebalanced GBP blend of USD total-return funds, returning (weekly, daily)."""
+    rets = []
+    weights = []
+    for sym, w in parts:
+        _, d = _fetch_fx_proxy(sym, fx_symbol, min_date=min_date)
+        if d.empty:
+            return pd.DataFrame(columns=["close", "volume"]), pd.DataFrame(columns=["close", "volume"])
+        rets.append(np.log(d["close"]).diff().rename(sym))
+        weights.append(float(w))
+    r = pd.concat(rets, axis=1, join="inner").dropna()
+    if r.empty:
+        return pd.DataFrame(columns=["close", "volume"]), pd.DataFrame(columns=["close", "volume"])
+    simple = np.expm1(r)
+    blend = (simple * np.array(weights)).sum(axis=1) / sum(weights)
+    close = 100.0 * np.cumprod(1.0 + blend.values)
+    conv_d = pd.DataFrame({"close": close, "volume": 0.0}, index=r.index)
     return _to_weekly_iso(conv_d), conv_d
 
 
@@ -263,7 +302,8 @@ def compute_recommendation(summary_by_id: dict[str, dict[str, Any]], gate_z: flo
     else:
         action = "PARK IN IGL5"
         tone = "park"
-        headline = f"All three equity sleeves sit at or above +{gate_z:.1f} SD (lowest is {best_id} at {best_z:+.2f} SD). Put 100% of this month's contribution into IGL5 until one equity cools to 0.0 SD."
+        n_word = {2: "two", 3: "three", 4: "four", 5: "five"}.get(len(equities), str(len(equities)))
+        headline = f"All {n_word} equity sleeves sit at or above +{gate_z:.1f} SD (lowest is {best_id} at {best_z:+.2f} SD). Put 100% of this month's contribution into IGL5 until one equity cools to 0.0 SD."
 
     return {
         "action": action,
@@ -511,6 +551,14 @@ def build_dataset() -> dict[str, Any]:
         if meta.get("splice_proxy_yf") and meta.get("splice_fx_yf"):
             pw, pd_ = _fetch_fx_proxy(
                 meta["splice_proxy_yf"],
+                meta["splice_fx_yf"],
+                min_date=meta.get("splice_min_date"),
+            )
+            df_w = _splice_bond(df_w, pw)
+            df_d = _splice_bond(df_d, pd_)
+        elif meta.get("splice_blend_yf") and meta.get("splice_fx_yf"):
+            pw, pd_ = _fetch_fx_blend(
+                meta["splice_blend_yf"],
                 meta["splice_fx_yf"],
                 min_date=meta.get("splice_min_date"),
             )
