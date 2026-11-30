@@ -2,11 +2,18 @@ name: Daily SD Desk email
 
 on:
   schedule:
-    # Weekday morning briefing (UK time) + fallback slots; --once-today prevents duplicates
+    # Weekday morning briefing plus retry slots (UTC). --once-today prevents duplicates.
+    # cron-job.org also calls workflow_dispatch at the same times, because GitHub starts
+    # scheduled runs hours late. A dispatch without force=true also sends once per day.
     - cron: '17 7 * * 1-5'
     - cron: '41 8 * * 1-5'
     - cron: '17 10 * * 1-5'
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Send even if today's email already went out"
+        type: boolean
+        default: false
 
 concurrency:
   group: sd-desk-main
@@ -41,7 +48,7 @@ jobs:
       - name: Check whether daily email already sent today
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && python -c "import daily_email, sys; sys.exit(0 if daily_email.already_sent_today() else 1)"; then
+          if [ "${{ inputs.force }}" != "true" ] && python -c "import daily_email, sys; sys.exit(0 if daily_email.already_sent_today() else 1)"; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "Already sent today; skipping."
           else
@@ -59,10 +66,10 @@ jobs:
           T212_KEY_ID: ${{ secrets.T212_KEY_ID }}
           T212_SECRET: ${{ secrets.T212_SECRET }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            python daily_email.py --once-today
-          else
+          if [ "${{ inputs.force }}" = "true" ]; then
             python daily_email.py
+          else
+            python daily_email.py --once-today
           fi
 
       - name: Record dispatch state and refreshed data
