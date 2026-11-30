@@ -166,7 +166,7 @@
           <div class="ds-top"><span class="ds-dot"></span><strong>Portfolio (T212)</strong><span class="ds-state">Live, local only</span></div>
           <div class="ds-covers">Pulls on page load when you run server.py on your Mac. Never on the public site.</div>
         </div>
-        <div class="ds-foot">GitHub starts scheduled jobs late when its queue is busy. In the week to 28 Nov 2026, runs started 1 to 10 hours after their slot.</div>`;
+        <div class="ds-foot">GitHub starts scheduled jobs late when its queue is busy (1 to 10 hours in the week to 28 Nov 2026). Since 30 Nov a Mac agent starts any missed slot within 10 minutes while the Mac is awake.</div>`;
     }
     if (pill) {
       const p = results[0].r;

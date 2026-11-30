@@ -14,7 +14,7 @@ Live dashboard: https://soylee22.github.io/sd-desk/
 
 ## Automation (GitHub Actions)
 
-GitHub starts scheduled runs late, so cron-job.org also triggers each workflow at its slot through the `workflow_dispatch` API. Setup and token renewal: [docs/external-trigger.md](docs/external-trigger.md).
+GitHub starts scheduled runs late. A launchd agent on Lee's Mac (`scripts/dispatch_due.py`, every 10 minutes) starts any workflow whose slot passed without a run. cron-job.org is an optional second trigger for when the Mac is off. Details: [docs/external-trigger.md](docs/external-trigger.md).
 
 - **Hourly market refresh & Pages deploy** (`.github/workflows/site-refresh.yml`): fetches LSE GBP bars via `yfinance`, recomputes exact Welford Log/Linear OLS channels, updates `public/data/market_data.{json,js}`, and deploys `public/` to GitHub Pages.
 - **Daily global radar scan** (`.github/workflows/global-radar.yml`): runs `fetch_global.py` at 22:15 UTC on weekdays, after the US close. It scans 28 country benchmarks, 22 macro and bond instruments and about 875 index constituents into `public/data/global_macro.json` and `public/data/global_stocks.json`, validates the counts and the JSON, then deploys Pages. It shares the `sd-desk-main` concurrency group with the hourly refresh so the two never deploy at once.

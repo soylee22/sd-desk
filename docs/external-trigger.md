@@ -1,6 +1,19 @@
-# External trigger (cron-job.org)
+# External triggers
 
-GitHub starts scheduled workflow runs late when its queue is busy. In the week to 28 November 2026 the runs started 1 to 10 hours after their slot, and most hourly price slots never ran. cron-job.org calls GitHub's `workflow_dispatch` API at the exact times. The `schedule:` lines in each workflow stay as a backup.
+GitHub starts scheduled workflow runs late when its queue is busy. In the week to 28 November 2026 the runs started 1 to 10 hours after their slot, and most hourly price slots never ran. Two fixes exist. The `schedule:` lines in each workflow stay as a backup for both.
+
+## Mac agent (installed 30 November 2026)
+
+`scripts/dispatch_due.py` runs every 10 minutes from the launchd agent `~/Library/LaunchAgents/com.soylee22.sd-desk-dispatch.plist`. For each workflow it finds the latest cron slot. If GitHub shows no run since that slot, it starts one with `gh workflow run`. It uses the existing `gh` login, so it needs no extra token. It only works while the Mac is awake. After sleep, the first pass starts any slot missed in the last 20 hours.
+
+- Log: `~/Library/Logs/sd-desk-dispatch.log`
+- Check what it would do: `python3 scripts/dispatch_due.py --dry-run`
+- Stop it: `launchctl bootout gui/$(id -u)/com.soylee22.sd-desk-dispatch`
+- Start it again: `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.soylee22.sd-desk-dispatch.plist`
+
+## cron-job.org (optional, runs while the Mac is off)
+
+cron-job.org calls GitHub's `workflow_dispatch` API at the exact times. It needs a GitHub token that you create and paste in yourself.
 
 Duplicate runs are safe. Price and radar runs only rebuild data. The email sends once per UK day unless a manual run ticks `force`.
 
