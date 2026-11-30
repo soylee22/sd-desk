@@ -1,0 +1,54 @@
+name: Send Macro Dispatch email
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/data/dispatches/20*.json'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Edition date YYYY-MM-DD (blank = latest)"
+        type: string
+        default: ""
+
+concurrency:
+  group: sd-desk-dispatch-email
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send-dispatch:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/London
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Determine edition date and send FT-style Dispatch email
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          TARGET_DATE="${{ inputs.date }}"
+          if [ -z "$TARGET_DATE" ] && [ "${{ github.event_name }}" = "push" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'public/data/dispatches/20*.json' | sort -r | head -n 1 || true)
+            if [ -n "$CHANGED" ]; then
+              TARGET_DATE=$(basename "$CHANGED" .json)
+            fi
+          fi
+          if [ -n "$TARGET_DATE" ]; then
+            echo "Sending Dispatch edition: $TARGET_DATE"
+            python3 scripts/publish_dispatch.py email --date "$TARGET_DATE"
+          else
+            echo "Sending latest Dispatch edition"
+            python3 scripts/publish_dispatch.py email
+          fi

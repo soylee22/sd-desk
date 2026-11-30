@@ -53,6 +53,7 @@
         <button class="tv-tool-btn" data-view="countries">Countries</button>
         <button class="tv-tool-btn" data-view="macro">Macro</button>
         <button class="tv-tool-btn" data-view="scanner">Scanner</button>
+        <button class="tv-tool-btn" data-view="dispatch">Dispatch</button>
       </div>
 
       <div class="tv-top-right">
@@ -92,6 +93,9 @@
       </button>
       <button class="tv-rail-btn" data-view="scanner" title="Global Stock Channel Scanner">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/><path d="M8 11h6"/></svg>
+      </button>
+      <button class="tv-rail-btn" data-view="dispatch" title="Daily Macro Dispatch">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/><path d="M19 8h1a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3"/><line x1="8" y1="9" x2="15" y2="9"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
       </button>
       <span class="tv-rail-sep"></span>
       <button class="tv-rail-btn" id="railResetZoom" title="Reset All Chart Zoom (All History)">
@@ -560,6 +564,33 @@
             <div class="gv-more"><button class="tv-tool-btn" id="scanMore" hidden></button></div>
           </div>
         </section>
+
+        <!-- VIEW 9: DAILY MACRO DISPATCH (FT-STYLE LONG-FORM ARCHIVE) -->
+        <section class="view-panel" id="view-dispatch">
+          <div class="tv-subbar">
+            <div class="tv-subbar-group">
+              <span style="color:var(--tv-white);font-weight:700;letter-spacing:0.03em;">SD DESK DISPATCH</span>
+              <span class="tv-sep"></span>
+              <span style="color:var(--tv-muted);font-size:12px;">Live 5-pillar macro analysis, current news &amp; academic research</span>
+            </div>
+            <div class="tv-subbar-group">
+              <button class="tv-tool-btn" id="btnDispatchTheme" title="Switch between FT warm paper and Dark OLED reading mode">Dark OLED</button>
+            </div>
+          </div>
+          <div class="dp-layout">
+            <aside class="dp-archive">
+              <div class="dp-archive-head">Archive</div>
+              <div class="dp-archive-list" id="dispatchArchiveList"></div>
+            </aside>
+            <div class="dp-reader-scroll" id="dispatchReaderScroll">
+              <div id="dispatchArticle"></div>
+            </div>
+          </div>
+          <div class="dp-lightbox" id="dispatchLightbox" role="dialog" aria-label="Enlarged chart">
+            <img id="dispatchLightboxImg" alt="Enlarged chart" />
+            <div class="dp-lightbox-cap" id="dispatchLightboxCap"></div>
+          </div>
+        </section>
       </div>
 
       <!-- TRADINGVIEW BOTTOM DATE-RANGE & SCALE BAR (exact TV layout) -->
@@ -645,6 +676,7 @@
   <script src="./chart-modal.js"></script>
   <script src="./global-views.js"></script>
   <script src="./swda-view.js"></script>
+  <script src="./dispatch-view.js"></script>
   <script src="./app.js"></script>
   <script src="./data-status.js"></script>
 </body>

@@ -1,0 +1,233 @@
+{
+  "date": "2026-11-30",
+  "kicker": "GLOBAL MACRO & ALLOCATION",
+  "title": "The five per cent discount rate: why gilts, software, and Bitcoin all broke at once",
+  "standfirst": "A surprise Bank of England rate hike and near-five-per-cent US Treasury yields turned November into a brutal duration stress test. Yet inside SD Desk's five-pillar scan, the sell-off has opened the cleanest sterling entry into US equities in months.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core LSE 2026-11-30 (21:31 UTC) · Global Radar 2026-11-30 12:14 UTC (US Fri 27 Nov close, Mon 30 Nov post-close scan due 22:20 UTC)",
+  "summary_points": [
+    "**Payday call for Tue 1 Dec:** CSP1 sits at -0.67 SD on its full-history sterling log channel (R = 0.9957), locking in BUY CSP1 + SWEEP IGL5 against a stretched FTSE 100 sleeve (CUKX at +2.04 SD).",
+    "**Duration punished everywhere:** After the Bank of England's 8-1 hike to 4.00% on 5 November and US 10-year yields hovering near 4.95%, long bonds are deeply oversold (TLT -2.09 SD, IBGL -1.74 SD, INXG -1.59 SD) while short UK gilts hold near +1.94 SD.",
+    "**Crypto behaves like leveraged liquidity:** Bitcoin's roughly 20% to 25% November drop to $59,233 (-1.90 SD), alongside Ethereum (-1.44 SD) and Solana (-1.21 SD), confirms its high-beta sensitivity to central bank tightening.",
+    "**A hidden split under the equity tape:** Across 869 scanned stocks, banks (+1.25 SD median) and defensive staples lead while long-duration software and luxury compounders (Hermès -3.69 SD, Fair Isaac -3.65 SD, Intuit -3.32 SD, Oracle -3.15 SD) have been repriced hard."
+  ],
+  "key_table": {
+    "title": "Five-pillar SD Desk tape snapshot (weekly full-history log Z-scores)",
+    "headers": [
+      "Instrument",
+      "Pillar",
+      "Latest Close",
+      "1W Log Z",
+      "1Y Mean Pull"
+    ],
+    "rows": [
+      [
+        "CSP1 (US Large Cap, GBP)",
+        "Core Desk",
+        "60,808 GBX",
+        "-0.67 SD",
+        "+20.3%"
+      ],
+      [
+        "CUKX (UK Large Cap, GBP)",
+        "Core Desk",
+        "22,155 GBX",
+        "+2.04 SD",
+        "-10.7%"
+      ],
+      [
+        "SJPA (Japan, GBP)",
+        "Core Desk",
+        "5,959 GBX",
+        "+0.89 SD",
+        "-0.5%"
+      ],
+      [
+        "AVSG (Global Small Value)",
+        "Core Desk",
+        "£21.24",
+        "+0.71 SD",
+        "+2.2%"
+      ],
+      [
+        "IGL5 (UK Gilts 0-5y, Full)",
+        "Core Desk",
+        "£5.70",
+        "+1.94 SD",
+        "-3.7%"
+      ],
+      [
+        "Taiwan (TAIEX)",
+        "Countries (Top)",
+        "41,119.6",
+        "+2.81 SD",
+        "-52.3%"
+      ],
+      [
+        "Hong Kong (Hang Seng)",
+        "Countries (Bottom)",
+        "22,902.4",
+        "-1.41 SD",
+        "+74.1%"
+      ],
+      [
+        "TLT (US Treasuries 20y+)",
+        "Bonds (Long)",
+        "$81.27",
+        "-2.09 SD",
+        "+54.1%"
+      ],
+      [
+        "INXG (UK Linkers)",
+        "Bonds (Real)",
+        "£10.47",
+        "-1.59 SD",
+        "+40.0%"
+      ],
+      [
+        "Gold (GC=F)",
+        "Commodities",
+        "$3,676.50",
+        "+0.30 SD",
+        "+0.6%"
+      ],
+      [
+        "Brent Crude (BZ=F)",
+        "Commodities",
+        "$88.54",
+        "+0.82 SD",
+        "-23.6%"
+      ],
+      [
+        "Bitcoin (BTC-USD)",
+        "Crypto",
+        "$59,233",
+        "-1.90 SD",
+        "+523.4%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "One macro force, four bruised asset classes",
+      "paragraphs": [
+        "Markets spend most of the year pretending that government bonds, enterprise software, gold bullion, and Bitcoin live in separate universes. Every few years, a central bank reminds them that they all share the same plumbing. November 2026 delivered that reminder in blunt fashion.",
+        "On 5 November, the Bank of England's Monetary Policy Committee voted 8-1 to raise Bank Rate by 25 basis points to 4.00%, its first increase since August 2023, with Catherine Mann dissenting for a half-point jump to 4.25%. Volatile energy prices linked to Middle East conflict had already pushed UK headline inflation back to 3.5%, and the Bank warned that CPI could approach 5% by mid-2027. Across the Atlantic, hotter US inflation readings kept the Federal Reserve pinned to a restrictive stance ahead of December's policy meeting and this week's payrolls report, holding the US 10-year Treasury yield near 4.93% to 4.95% and UK 10-year gilts around 5.15% to 5.20%.",
+        "When the risk-free discount rate pushes back towards 5%, anything whose payoff lies far in the future takes the hit first. Look across SD Desk's cross-asset spectrum on the final trading day of November and the pattern jumps off the page. At the bottom of the valuation distribution sit the purest expressions of duration and marginal liquidity: 20-year-plus US Treasuries (TLT at -2.09 SD), Bitcoin (-1.90 SD), long Eurozone sovereigns (IBGL at -1.74 SD), US 7-to-10-year Treasuries (IEF at -1.62 SD), UK index-linked gilts (INXG at -1.59 SD), Ethereum (-1.44 SD), and Solana (-1.21 SD). At the very top sit cash-like front-end gilts (IGL5 at +1.94 SD) and dividend-heavy UK equities (CUKX at +2.04 SD)."
+      ],
+      "chart_id": "cross-asset"
+    },
+    {
+      "heading": "Why tomorrow's sterling allocation buys the S&P 500",
+      "paragraphs": [
+        "That cross-asset split creates an intriguing paradox for tomorrow's first-of-the-month allocation on Tuesday 1 December. Anyone glancing only at Wall Street's headline index would assume US equities look expensive: the S&P 500 rallied roughly 0.6% on Monday to close near 7,345, and on its century-long US dollar price series (^GSPC since 1927), it sits at +1.37 SD above trend.",
+        "Yet British investors do not spend US price indices from 1927. They buy accumulating UCITS ETFs in sterling, where currency moves and reinvested dividends define the actual compounding curve. On SD Desk's post-2010 sterling total-return channel, CSP1 boasts the cleanest regression fit in the entire portfolio (Pearson R = 0.9957 across 847 weekly bars, compounding along a +15.33% annualised trend) and sits at -0.67 SD after Monday's 1.24% bounce to 60,808 GBX. By contrast, CUKX (FTSE 100 accumulating) has surged to +2.04 SD on its slower 6.67% long-run trend, while Japan (SJPA at +0.89 SD) and Global Small Cap Value (AVSG at +0.71 SD) both sit comfortably in positive territory.",
+        "The spread between UK large-cap and US large-cap sleeves inside the core desk now stands at 2.71 standard deviations. Under SD Desk's uncapped monthly rules, CSP1 sitting below 0.0 SD does not merely win December's fresh contribution. It also trips the reserve-release valve: BUY CSP1 + SWEEP IGL5. Selling or sweeping short-dated gilts that sit near +1.94 SD on their 2009-to-2026 spliced channel to fund US equities at -0.67 SD is precisely what a rules-based contrarian allocator is designed to do when narrative comfort and statistical value diverge."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "A world split between chip booms and Beijing's national team",
+      "paragraphs": [
+        "Zooming out to SD Desk's 28 national equity benchmarks reveals a global equity map stretched at both ends. The global median country sits at +0.73 SD, buoyed by late-November dip-buying across developed markets, yet the gap between the hottest and coldest indices now exceeds 4.2 standard deviations.",
+        "At the top sit three very different momentum engines. Taiwan's TAIEX leads the world at +2.81 SD (+0.14 SD over the past week) after semiconductor buyers stepped back in following mid-month AI governance jitters. Poland (EPOL at +2.38 SD) and Italy's FTSE MIB (+2.33 SD) round out the stretched tier, powered by European bank earnings and domestic re-rating cycles, though both carry low long-run regression fits (R = 0.31 and R = -0.20) that warn against treating their trends as smooth compounders. South Korea's KOSPI (+1.02 SD, jumping +0.24 SD on the week) also crossed back above +1 SD, triggering the lone country band-crossing alert in Global Radar.",
+        "At the bottom sit the markets wrestling with trade-policy overhang and property deleveraging. Hong Kong's Hang Seng remains the deepest outlier at -1.41 SD, followed by Mexico's IPC (-1.23 SD) and mainland China's CSI 300 proxy (-0.99 SD). Watch that Chinese weekly impulse closely: CSI 300 jumped +0.23 SD in a single week after Beijing's State Council issued a rare public directive instructing state-backed 'national team' funds to step up stabilisation buying and nudging listed firms toward larger dividends and buybacks. State intervention can trigger violent bear-market rallies, as late November just showed, even when long-run structural Z-scores remain deeply negative."
+      ],
+      "chart_id": "countries"
+    },
+    {
+      "heading": "Sovereign bond curves and commodities: carry wins, convexity bleeds",
+      "paragraphs": [
+        "Nothing illustrates the 2026 inflation regime better than the shape of SD Desk's three sovereign duration curves. Across the UK, the United States, and the Eurozone, the pattern is identical: front-end bills and short bonds sit positive against trend, while every step further out the maturity curve drops into deep negative territory.",
+        "In the UK, 0-to-5-year gilts (IGLS at +1.95 SD) reflect juicy short-term coupon carry after the BoE's return to 4.00%, whereas all-maturity gilts (IGLT at -1.05 SD), 15-year-plus gilts (GLTL at -0.87 SD, with 30-year yields near 5.64%), and especially index-linked gilts (INXG at -1.59 SD) remain pinned under real-yield pressure. In the US, the steepness in Z-score terms is even starker: SHY (1-3y) sits at +0.31 SD, IEF (7-10y) drops to -1.62 SD, and TLT (20y+) hits -2.09 SD. Eurozone sovereigns echo the exact same slope from IBGS (+0.46 SD) down to IBGL (-1.74 SD). With the UK-to-US 10-year yield spread compressed to roughly 25 basis points, global duration is trading as one unified inflation-risk factor.",
+        "Commodities explain why central bankers cannot relax yet. Brent crude sits at $88.54 (+0.82 SD), though it cooled by -0.24 SD over the past week as traders weighed potential 2027 supply surpluses and tense OPEC+ quota negotiations. US natural gas sits at +0.71 SD ($3.44), and broad commodities (DBC) trade at +1.90 SD. Gold bounced roughly 2.1% on Monday to $3,676.50 (+0.30 SD) after sliding sharply from peaks above $4,000 earlier in November when rising real yields forced investors to raise cash. Copper, the purest barometer of industrial growth, sits dead on trend at $5.57 (+0.02 SD), signalling neither recessionary collapse nor runaway manufacturing boom."
+      ],
+      "chart_id": "bond-curves"
+    },
+    {
+      "heading": "Crypto deleveraging and the quiet rotation inside 869 stocks",
+      "paragraphs": [
+        "If long bonds showed the slow grind of higher discount rates, crypto showed the sudden snap of funding liquidity. Bitcoin suffered its worst month since the 2022 bear market, sliding roughly 20% to 25% across November and briefly breaking below $56,000 before stabilising near $59,233 (-1.90 SD on SD Desk's full-history log channel, R = 0.932). Futures open interest contracted by nearly 29% as cascading liquidations cleared leveraged longs, multi-billion-dollar outflows hit US spot Bitcoin ETFs, and circulating stablecoin balances shrank. Ethereum ($1,649, -1.44 SD) and Solana ($71.01, -1.21 SD) moved in lockstep, confirming that in a liquidity squeeze crypto trades as a high-beta macro asset rather than an isolated haven.",
+        "A remarkably similar rotation is playing out inside SD Desk's 869-stock constituent scanner across the S&P 500, FTSE 100, Euro Stoxx 50, and Nikkei 225. Beneath the calm headline indices, the median S&P 500 stock sits dead flat on its 2,500-day log trend (-0.01 SD), dramatically cooler than the median constituent in the FTSE 100 (+0.88 SD), Nikkei 225 (+0.75 SD), or Euro Stoxx 50 (+0.59 SD). Across the full universe, 150 stocks sit below -1 SD (including 41 below -2 SD) while 253 sit above +1 SD.",
+        "Sector medians spell out who is winning and losing from a 5% rate world. Banking (+1.25 SD), Foods (+1.08 SD), Chemicals (+0.96 SD), Retail (+0.88 SD), Financials (+0.56 SD), Energy (+0.55 SD), and Utilities (+0.54 SD) dominate the upper half, with names such as Barclays crossing above +1 SD and defensive bellwethers like Amgen (+3.36 SD, R = 0.963) and Coca-Cola (+3.16 SD, R = 0.969) priced for safety. Meanwhile, Consumer Discretionary (-0.37 SD) and Information Technology (-0.17 SD) lag. Look at the deepest high-fit dislocations (R >= 0.75) in the entire global scanner: Hermès (RMS.PA, -3.69 SD, R = 0.937), Fair Isaac (FICO, -3.65 SD, R = 0.940), GE Vernova (GEV, -3.33 SD, R = 0.959), Intuit (INTU, -3.32 SD, R = 0.830), Oracle (ORCL, -3.15 SD, R = 0.943), and ServiceNow (NOW, -2.75 SD, R = 0.881). High-multiple compounders with distant cash flows have been marked down alongside 30-year bonds, handing patient value-oriented investors a very different watchlist from the crowd chasing banks and utilities."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "Why bonds stopped hedging risk and why value fights liquidity squeezes",
+    "paragraphs": [
+      "Three landmark strands of empirical finance explain almost every number on today's tape. First, John Campbell, Carolin Pflueger, and Luis Viceira (Journal of Political Economy, 2020) proved that the stock-bond return correlation is not a fixed law of nature: it flips sign with the correlation between inflation and the output gap. During the low-inflation decades after 2001, demand slumps pulled inflation down, allowing long Treasury bonds to rally whenever equities fell. When energy and supply shocks push inflation up while growth cools, as the Bank of England just warned for 2026-27, inflation-output comovement turns negative and bonds sell off alongside equities. That mechanism is why TLT (-2.09 SD) and INXG (-1.59 SD) have offered little refuge while front-end cash (IGL5 at +1.94 SD) preserved capital.",
+      "Second, empirical work by Sören Karau (Journal of International Money and Finance, 2023) and the IMF (Adrian, Chopra, and Iyer, 2022) documented a structural regime shift in cryptocurrency pricing after 2020: institutionalisation linked Bitcoin directly to the central bank risk-taking channel. Contractionary monetary surprises and dollar funding squeezes now transmit straight into crypto drawdowns with equity-like or higher beta, explaining why Bitcoin's November collapse coincided with rising Treasury yields and spot ETF redemptions rather than acting as an inflation hedge.",
+      "Third, Clifford Asness, Tobias Moskowitz, and Lasse Pedersen (Journal of Finance, 2013, 'Value and Momentum Everywhere') established that value and momentum premia operate simultaneously across individual stocks, country indices, government bonds, and commodities, and are strongly negatively correlated with each other. Crucially, they found that global funding-liquidity shocks hurt momentum reversals and drive cross-asset dispersion. SD Desk's systematic rule, deploying fresh December capital into CSP1 (-0.67 SD) and sweeping expensive front-end gilts rather than chasing +2 SD leaders like CUKX or TAIEX, deliberately leans against crowded cross-asset momentum when dispersion widens."
+    ]
+  },
+  "charts": [
+    {
+      "id": "cross-asset",
+      "file": "data/dispatches/charts/2026-11-30-01-cross-asset.png",
+      "title": "Cross-asset valuation spectrum",
+      "caption": "Full-history weekly log-regression Z-scores across the core 5-ETF desk, sovereign bond benchmarks, commodities, and crypto."
+    },
+    {
+      "id": "countries",
+      "file": "data/dispatches/charts/2026-11-30-02-countries.png",
+      "title": "Global equity dispersion: 28 national benchmarks",
+      "caption": "All 28 developed and emerging country indices ranked by full-history log Z-score, with 1-week Z changes in parentheses."
+    },
+    {
+      "id": "bond-curves",
+      "file": "data/dispatches/charts/2026-11-30-03-bond-curves.png",
+      "title": "Sovereign bond duration curves",
+      "caption": "Duration-bucketed weekly log Z-scores across UK Gilts, US Treasuries, and Eurozone government bonds."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bank Rate increased to 4% - November 2026 Monetary Policy Summary",
+      "outlet": "Bank of England",
+      "date": "5 Nov 2026",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
+    },
+    {
+      "title": "Global markets wrap: S&P 500, FTSE 100, US 10-year yields, gold and Bitcoin",
+      "outlet": "Market Index / FXStreet / Saxo",
+      "date": "30 Nov 2026",
+      "url": "https://www.marketindex.com.au/"
+    },
+    {
+      "title": "China State Council signals state-fund stabilisation and buyback push as CSI 300 rebounds",
+      "outlet": "Plataforma Media / Trading Economics",
+      "date": "Nov 2026",
+      "url": "https://tradingeconomics.com/china/stock-market"
+    },
+    {
+      "title": "Macroeconomic Drivers of Bond and Equity Risks (JPE Vol. 128, No. 8, pp. 3148-3185, NBER WP 20070)",
+      "outlet": "John Y. Campbell, Carolin Pflueger & Luis M. Viceira",
+      "date": "2020",
+      "url": "https://doi.org/10.1086/707766"
+    },
+    {
+      "title": "Value and Momentum Everywhere (The Journal of Finance Vol. 68, No. 3, pp. 929-985)",
+      "outlet": "Clifford S. Asness, Tobias J. Moskowitz & Lasse Heje Pedersen",
+      "date": "2013",
+      "url": "https://doi.org/10.1111/jofi.12021"
+    },
+    {
+      "title": "Monetary Policy and Bitcoin (Journal of International Money and Finance / Bundesbank Discussion Paper)",
+      "outlet": "Sören Karau",
+      "date": "2023",
+      "url": "https://ideas.repec.org/p/zbw/bubdps/202116.html"
+    },
+    {
+      "title": "Crypto Prices Move More in Sync With Stocks, Posing New Risks",
+      "outlet": "IMF Blog (Tobias Adrian, Mahi Chopra & Aditya Iyer)",
+      "date": "2022",
+      "url": "https://www.imf.org/en/Blogs/Articles/2022/01/11/crypto-prices-move-more-in-sync-with-stocks-posing-new-risks"
+    }
+  ],
+  "word_count": 1756,
+  "read_time_min": 8,
+  "published_at": "2026-11-30T22:04:17Z"
+}

@@ -1,0 +1,19 @@
+{
+  "updated_at": "2026-11-30T22:04:17Z",
+  "count": 1,
+  "latest": "2026-11-30",
+  "editions": [
+    {
+      "date": "2026-11-30",
+      "kicker": "GLOBAL MACRO & ALLOCATION",
+      "title": "The five per cent discount rate: why gilts, software, and Bitcoin all broke at once",
+      "standfirst": "A surprise Bank of England rate hike and near-five-per-cent US Treasury yields turned November into a brutal duration stress test. Yet inside SD Desk's five-pillar scan, the sell-off has opened the cleanest sterling entry into US equities in months.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 8,
+      "word_count": 1756,
+      "published_at": "2026-11-30T22:04:17Z",
+      "file": "data/dispatches/2026-11-30.json"
+    }
+  ]
+}

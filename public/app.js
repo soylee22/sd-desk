@@ -498,9 +498,9 @@
     }
   }
 
-  const GLOBAL_VIEWS = ["countries", "macro", "scanner"];
+  const GLOBAL_VIEWS = ["countries", "macro", "scanner", "dispatch"];
 
-  function switchView(viewName) {
+  function switchView(viewName, extraArg) {
     state.view = viewName;
     document.querySelectorAll(".tv-topbar [data-view]").forEach((b) => b.classList.toggle("nav-active", b.dataset.view === viewName));
     document.querySelectorAll(".tv-left-rail [data-view], .tv-far-right [data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === viewName));
@@ -511,6 +511,7 @@
       else if (viewName === "normalised") renderNormalised(true);
       else if (viewName === "lumpsum") renderSolver();
       else if (viewName === "swda" && window.SDSwda) window.SDSwda.render(false);
+      else if (viewName === "dispatch" && window.SDDispatch) window.SDDispatch.activate(extraArg || null);
       else if (viewName === "portfolio") {
         if (!state.t212) syncT212(false);
         else renderPortfolio();
@@ -689,10 +690,17 @@
     bindUI();
     if (window.SDGlobal) window.SDGlobal.bind();
     if (window.SDSwda) window.SDSwda.bind();
+    if (window.SDDispatch) window.SDDispatch.bind();
     updateClock();
     setInterval(updateClock, 1000);
     renderAll(false);
     renderSolver();
+    const applyHashRoute = () => {
+      const m = (location.hash || "").match(/^#dispatch(?:\/(\d{4}-\d{2}-\d{2}))?$/);
+      if (m) switchView("dispatch", m[1] || null);
+    };
+    window.addEventListener("hashchange", applyHashRoute);
+    applyHashRoute();
     syncT212(null); // Auto-connect locally; safely shows private notice on GitHub Pages
     if (!IS_LOCAL) {
       // Immediately bypass any cached market_data.js bundle on page load, then poll every 15 minutes
