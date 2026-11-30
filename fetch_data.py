@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -537,6 +538,17 @@ def build_swda_signals() -> dict[str, Any]:
     }
 
 
+def workflow_schedules() -> dict[str, list[str]]:
+    """Read the cron lines from each GitHub Actions workflow so the site shows the real schedule."""
+    out: dict[str, list[str]] = {}
+    wf_dir = ROOT / ".github" / "workflows"
+    for name in ("site-refresh", "global-radar", "daily-email"):
+        path = wf_dir / f"{name}.yml"
+        if path.exists():
+            out[name] = re.findall(r"cron:\s*['\"]([^'\"]+)['\"]", path.read_text(encoding="utf-8"))
+    return out
+
+
 def build_dataset() -> dict[str, Any]:
     assets_out: dict[str, Any] = {}
     weekly_summary: dict[str, dict[str, Any]] = {}
@@ -619,6 +631,7 @@ def build_dataset() -> dict[str, Any]:
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "order": [a["id"] for a in ASSETS],
         "countdown": next_month_countdown(),
+        "schedules": workflow_schedules(),
         "recommendation": compute_recommendation(weekly_summary, gate_z=1.5),
         "assets": assets_out,
         "swda_signals": build_swda_signals(),

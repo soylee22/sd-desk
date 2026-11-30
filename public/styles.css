@@ -1185,3 +1185,26 @@ body.sd-modal-lock { overflow: hidden; }
     height: 340px;
   }
 }
+
+/* Data status panel (right rail) and footer pill */
+.ds-panel { gap: 8px; }
+.ds-head { display: flex; justify-content: space-between; color: var(--tv-muted); font-weight: 600; font-size: 11.5px; }
+.ds-head span { color: var(--tv-dim); font-weight: 500; }
+.ds-row { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; color: var(--tv-dim); padding-bottom: 6px; border-bottom: 1px solid var(--tv-gutter); }
+.ds-top { display: flex; align-items: center; gap: 6px; color: var(--tv-text); }
+.ds-top strong { font-weight: 600; }
+.ds-state { margin-left: auto; font-size: 11px; text-align: right; }
+.ds-covers, .ds-sched { font-size: 10.5px; color: var(--tv-dim); line-height: 1.4; }
+.ds-kv { display: flex; justify-content: space-between; gap: 8px; }
+.ds-kv span:last-child { color: var(--tv-text); text-align: right; font-variant-numeric: tabular-nums; }
+.ds-foot { font-size: 10.5px; color: var(--tv-dim); line-height: 1.4; }
+.ds-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tv-dim); flex: 0 0 auto; display: inline-block; }
+.ds-ok .ds-dot { background: var(--tv-green); }
+.ds-late .ds-dot { background: var(--tv-amber); }
+.ds-stale .ds-dot { background: var(--tv-red); }
+.ds-info .ds-dot { background: var(--tv-blue); }
+.ds-ok .ds-state { color: var(--tv-green); }
+.ds-late .ds-state { color: var(--tv-amber); }
+.ds-stale .ds-state { color: var(--tv-red); }
+.ds-pill { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .ds-pill { display: none; } }

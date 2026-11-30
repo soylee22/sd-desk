@@ -576,6 +576,8 @@
           <button class="tv-range-btn active" data-range="ALL">All</button>
         </div>
         <div class="tv-bottom-right">
+          <button class="tv-range-btn ds-pill" id="dataStatusPill" title="Data status">Prices -- · next --</button>
+          <span class="tv-sep" style="height:14px;"></span>
           <span id="utcClock">--:--:-- UTC</span>
           <span class="tv-sep" style="height:14px;"></span>
           <button class="tv-range-btn active" id="btnLogToggle" title="Toggle Log / Linear regression scale">log</button>
@@ -629,6 +631,8 @@
             <div>3. 0.0 to +1.5 SD: Buy 100% new cash only.</div>
             <div>4. All &gt;= +1.5 SD: Park 100% in IGL5.</div>
           </div>
+
+          <div class="tv-kv-list ds-panel" id="dataStatus"></div>
         </div>
       </div>
     </aside>
@@ -642,5 +646,6 @@
   <script src="./global-views.js"></script>
   <script src="./swda-view.js"></script>
   <script src="./app.js"></script>
+  <script src="./data-status.js"></script>
 </body>
 </html>

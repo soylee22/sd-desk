@@ -621,6 +621,12 @@ def main() -> int:
         print("VALIDATION FAILED: " + "; ".join(failures), file=sys.stderr)
         return 1
     print("validation OK")
+    # Small status file so the site can show the last radar scan without loading 2.8 MB
+    write_json(PUBLIC_DATA / "global_status.json", {
+        "macro_generated_at": macro_payload["generated_at"],
+        "stocks_generated_at": stocks_payload["generated_at"],
+        "counts": {"countries": n_countries, "macro": n_macro, "stocks": n_stocks},
+    })
     return 0
 
 
