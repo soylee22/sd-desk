@@ -60,6 +60,13 @@ jobs:
             git push
           fi
 
+      - name: Encrypt private Trading 212 snapshot (Pages artifact only, never committed)
+        env:
+          T212_KEY_ID: ${{ secrets.T212_KEY_ID }}
+          T212_SECRET: ${{ secrets.T212_SECRET }}
+          SD_DESK_VIEW_PASSWORD: ${{ secrets.SD_DESK_VIEW_PASSWORD }}
+        run: python scripts/publish_t212.py
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 

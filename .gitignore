@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .env
 *.private.json
+public/data/t212.enc.json
+.claude/

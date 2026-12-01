@@ -1572,3 +1572,16 @@ body.sd-modal-lock { overflow: hidden; }
   .dp-sheet { padding: 24px 18px 30px; }
   .dp-headline { font-size: 25px; }
 }
+
+/* Hosted T212 unlock (encrypted snapshot) */
+.t212-unlock { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--tv-border); }
+.t212-unlock[hidden], #btnLockT212[hidden], #btnSyncT212[hidden] { display: none; }
+.t212-pass {
+  height: 28px; width: 170px; padding: 0 8px;
+  background: var(--tv-bg-active); color: var(--tv-white);
+  border: 1px solid var(--tv-border-hi); border-radius: 4px;
+  font-family: var(--tv-font); font-size: 16px;
+}
+.t212-pass:focus { outline: none; border-color: var(--tv-blue); }
+.t212-remember { font-size: 11.5px; color: var(--tv-muted); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+@media (max-width: 760px) { .t212-pass { width: 140px; } }

@@ -163,10 +163,10 @@
             <div class="ds-sched">${r.exprs.length ? scheduleText(r.exprs) : ""}${job.note ? ` · ${job.note}` : ""}</div>
           </div>`).join("")}
         <div class="ds-row ds-info">
-          <div class="ds-top"><span class="ds-dot"></span><strong>Portfolio (T212)</strong><span class="ds-state">Live, local only</span></div>
-          <div class="ds-covers">Pulls on page load when you run server.py on your Mac. Never on the public site.</div>
+          <div class="ds-top"><span class="ds-dot"></span><strong>Portfolio (T212)</strong><span class="ds-state">Encrypted</span></div>
+          <div class="ds-covers">Snapshot taken with each price and radar run, encrypted with your view password. On your Mac, server.py reads it live.</div>
         </div>
-        <div class="ds-foot">GitHub starts scheduled jobs late when its queue is busy (1 to 10 hours in the week to 28 Nov 2026). Since 30 Nov a Mac agent starts any missed slot within 10 minutes while the Mac is awake.</div>`;
+        <div class="ds-foot">GitHub starts scheduled jobs late when its queue is busy (1 to 10 hours in the week to 28 Nov 2026). Since 30 Nov cron-job.org calls a watchdog every 10 minutes that starts any missed slot.</div>`;
     }
     if (pill) {
       const p = results[0].r;

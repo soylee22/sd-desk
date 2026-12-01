@@ -4,7 +4,9 @@
 
   const M = window.SDMath;
   const C = window.SDCharts;
-  const IS_LOCAL = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  // ?hosted=1 on localhost exercises the GitHub Pages code path (encrypted T212 snapshot).
+  const IS_LOCAL = (location.hostname === "127.0.0.1" || location.hostname === "localhost")
+    && !new URLSearchParams(location.search).has("hosted");
 
   const state = {
     data: window.SD_DESK_DATA || null,
@@ -322,8 +324,8 @@
   function updateT212Badge() {
     const pill = $("btnT212Pill");
     if (!pill) return;
-    if (!IS_LOCAL) {
-      pill.innerHTML = `<span class="sym-dot" style="background:var(--tv-amber)"></span>T212 Private`;
+    if (!IS_LOCAL && !state.t212?.connected) {
+      pill.innerHTML = `<span class="sym-dot" style="background:var(--tv-amber)"></span>T212 Locked`;
       pill.style.color = "var(--tv-muted)";
       return;
     }
@@ -341,11 +343,92 @@
     }
   }
 
-  async function syncT212(modeAfter) {
+  // ---- Hosted mode: the Pages build publishes an AES-256-GCM encrypted snapshot.
+  // The view password never leaves the browser. PBKDF2 settings come from the file.
+  const PASS_KEY = "sdDeskViewPass";
+  const readPass = () => {
+    try { return localStorage.getItem(PASS_KEY) || sessionStorage.getItem(PASS_KEY) || ""; } catch (e) { return ""; }
+  };
+  const savePass = (p, remember) => {
+    try {
+      if (remember) { localStorage.setItem(PASS_KEY, p); sessionStorage.removeItem(PASS_KEY); }
+      else { localStorage.removeItem(PASS_KEY); sessionStorage.setItem(PASS_KEY, p); }
+    } catch (e) { /* storage blocked: unlock lasts for this page only */ }
+  };
+  const forgetPass = () => {
+    try { localStorage.removeItem(PASS_KEY); sessionStorage.removeItem(PASS_KEY); } catch (e) { /* ignore */ }
+  };
+  const b64bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+  async function decryptSnapshot(enc, password) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", hash: "SHA-256", salt: b64bytes(enc.salt), iterations: enc.iter },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64bytes(enc.iv) }, key, b64bytes(enc.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  function showHostedControls() {
+    if (IS_LOCAL) return;
+    const unlocked = !!state.t212?.connected;
+    $("t212Unlock").hidden = unlocked;
+    $("btnLockT212").hidden = !unlocked;
+    $("btnSyncT212").hidden = !unlocked;
+    $("btnSyncT212").textContent = "Refresh";
+  }
+
+  async function syncHosted(modeAfter, typed) {
+    const password = typed != null ? typed : readPass();
+    if (!password) {
+      state.t212 = { connected: false, locked: true };
+      state.t212Pending = modeAfter;
+      return;
+    }
+    const unlockBtn = $("btnUnlockT212");
+    unlockBtn.disabled = true; unlockBtn.textContent = "Unlocking...";
+    try {
+      const resp = await fetch("./data/t212.enc.json?t=" + Date.now(), { cache: "no-store" });
+      if (resp.status === 404) {
+        state.t212 = { connected: false, locked: true, error: "No encrypted snapshot is published yet. It appears after the next price refresh." };
+        return;
+      }
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const enc = await resp.json();
+      let data;
+      try { data = await decryptSnapshot(enc, password); }
+      catch (e) {
+        forgetPass();
+        state.t212 = { connected: false, locked: true, error: "Wrong password." };
+        state.t212Pending = modeAfter;
+        return;
+      }
+      if (typed != null) savePass(typed, $("t212Remember").checked);
+      $("t212Pass").value = "";
+      state.t212 = data;
+      const pending = modeAfter != null ? modeAfter : state.t212Pending;
+      state.t212Pending = null;
+      if (pending === "sleeves") loadT212IntoSolver();
+      else if (pending === "total") loadT212TotalAsLumpSum();
+    } catch (err) {
+      state.t212 = { connected: false, locked: true, error: "Could not load the snapshot: " + String(err) };
+    } finally {
+      unlockBtn.disabled = false; unlockBtn.textContent = "Unlock";
+    }
+  }
+
+  async function syncT212(modeAfter, typed) {
     if (!IS_LOCAL) {
-      state.t212 = { connected: false, hosted_static: true, error: "Private Trading 212 balances are never published to GitHub Pages. Check your daily private email or run python3 server.py locally." };
-      updateT212Badge();
-      renderPortfolio();
+      if (state.t212Loading) return;
+      state.t212Loading = true;
+      try { await syncHosted(modeAfter, typed); }
+      finally {
+        state.t212Loading = false;
+        showHostedControls();
+        updateT212Badge();
+        renderPortfolio();
+      }
+      if (!state.t212?.connected && modeAfter) switchView("portfolio");
       return;
     }
     if (state.t212Loading) return;
@@ -370,16 +453,6 @@
   }
 
   function loadT212IntoSolver() {
-    if (!IS_LOCAL) {
-      const hint = $("solverT212Hint");
-      if (hint) {
-        hint.style.color = "var(--tv-amber)";
-        hint.textContent = "Trading 212 sync stays private on local host (127.0.0.1). Tick 'Account for existing holdings' below to enter balances manually.";
-      }
-      $("chkUseExisting").checked = true;
-      renderSolver();
-      return;
-    }
     if (!state.t212 || !state.t212.connected) { syncT212("sleeves"); return; }
     $("chkUseExisting").checked = true;
     M.ALL_IDS.forEach((id) => { $("ex-" + id).value = Math.round(state.t212.sleeves?.[id]?.value_gbp || 0); });
@@ -396,14 +469,6 @@
   }
 
   function loadT212TotalAsLumpSum() {
-    if (!IS_LOCAL) {
-      const hint = $("solverT212Hint");
-      if (hint) {
-        hint.style.color = "var(--tv-amber)";
-        hint.textContent = "Trading 212 balances stay private off GitHub Pages. Type your balance in Lump Sum (£) or run locally on 127.0.0.1.";
-      }
-      return;
-    }
     if (!state.t212 || !state.t212.connected) { syncT212("total"); return; }
     $("chkUseExisting").checked = false;
     $("inLumpSum").value = Math.round(state.t212.total_account_gbp || 0);
@@ -430,15 +495,22 @@
       return;
     }
     if (!state.t212.connected) {
-      const col = state.t212.hosted_static ? "var(--tv-amber)" : "var(--tv-red)";
-      st.textContent = state.t212.hosted_static ? "GitHub Pages static host (T212 kept private)" : `Offline: ${state.t212.error || "Check local .env"}`;
+      const locked = !!state.t212.locked;
+      const col = locked && !state.t212.error ? "var(--tv-amber)" : "var(--tv-red)";
+      st.textContent = locked ? "Encrypted snapshot (locked)" : `Offline: ${state.t212.error || "Check local .env"}`;
       kpis.innerHTML = "";
-      slBody.innerHTML = `<tr><td colspan="8" style="color:${col}">${state.t212.error || "Unable to connect."}</td></tr>`;
+      const msg = locked
+        ? (state.t212.error || "Type the view password above to unlock your Trading 212 balances.")
+        : (state.t212.error || "Unable to connect.");
+      slBody.innerHTML = `<tr><td colspan="8" style="color:${col}">${msg}</td></tr>`;
       otBody.innerHTML = "";
       return;
     }
     const d = state.t212;
-    st.textContent = `Connected read-only on 127.0.0.1 · Synced ${d.synced_at.replace("T", " ").replace("Z", " UTC")} · ${d.position_count} positions`;
+    const syncedTxt = d.synced_at.replace("T", " ").replace("Z", " UTC");
+    st.textContent = IS_LOCAL
+      ? `Connected read-only on 127.0.0.1 · Synced ${syncedTxt} · ${d.position_count} positions`
+      : `Encrypted snapshot · Taken ${syncedTxt} with the price refresh · ${d.position_count} positions`;
 
     const cards = [
       { k: "Total Account", v: fmtGbp(d.total_account_gbp), s: "Invested + cash" },
@@ -637,6 +709,18 @@
     });
 
     $("btnSyncT212").addEventListener("click", () => syncT212(null));
+    $("t212Unlock").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const p = $("t212Pass").value;
+      if (p) syncT212(null, p);
+    });
+    $("btnLockT212").addEventListener("click", () => {
+      forgetPass();
+      state.t212 = { connected: false, locked: true };
+      showHostedControls();
+      updateT212Badge();
+      renderPortfolio();
+    });
     $("btnUseInSolver").addEventListener("click", loadT212IntoSolver);
     $("btnPullT212ToSolver").addEventListener("click", loadT212IntoSolver);
     $("btnUseT212Total").addEventListener("click", loadT212TotalAsLumpSum);

@@ -300,11 +300,18 @@
               <span id="t212Status" style="font-size:11.5px; color:var(--tv-dim);">Local read-only bridge on 127.0.0.1</span>
             </div>
             <div class="tv-subbar-group">
+              <button class="tv-tool-btn" id="btnLockT212" hidden title="Forget the view password on this device">Lock</button>
               <button class="tv-tool-btn" id="btnUseInSolver">Load into Solver</button>
               <button class="tv-tool-btn primary" id="btnSyncT212">Sync T212</button>
             </div>
           </div>
 
+          <form id="t212Unlock" class="t212-unlock" hidden autocomplete="on">
+            <input type="text" name="username" value="sd-desk" autocomplete="username" hidden>
+            <input type="password" id="t212Pass" class="t212-pass" placeholder="View password" autocomplete="current-password" aria-label="SD Desk view password">
+            <label class="t212-remember"><input type="checkbox" id="t212Remember" checked> Remember on this device</label>
+            <button type="submit" class="tv-tool-btn primary" id="btnUnlockT212">Unlock</button>
+          </form>
           <div class="kpi-grid" id="t212Kpis"></div>
 
           <div class="tv-panel-pad" style="flex:1;">
