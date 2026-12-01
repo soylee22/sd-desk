@@ -35,7 +35,13 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Scan world indices, macro curves and index constituents
+      - name: Refresh fund universes (Trading 212 ETF list, AIC investment trusts)
+        env:
+          T212_KEY_ID: ${{ secrets.T212_KEY_ID }}
+          T212_SECRET: ${{ secrets.T212_SECRET }}
+        run: python scripts/build_fund_universes.py
+
+      - name: Scan world indices, macro curves, index constituents and funds
         run: python fetch_global.py
 
       - name: Validate published Global Radar datasets
@@ -121,6 +127,7 @@ jobs:
           git config user.name "soylee22"
           git config user.email "leeslater1992@gmail.com"
           git add public/data/global_macro.json public/data/global_stocks.json public/data/global_status.json
+          git add public/data/global_funds.json universes/t212_etfs.json universes/uk_investment_trusts.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Global radar data unchanged"
           else

@@ -1585,3 +1585,8 @@ body.sd-modal-lock { overflow: hidden; }
 .t212-pass:focus { outline: none; border-color: var(--tv-blue); }
 .t212-remember { font-size: 11.5px; color: var(--tv-muted); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 @media (max-width: 760px) { .t212-pass { width: 140px; } }
+
+/* Scanner fund badge: ETF or investment trust */
+.gv-kind { display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; line-height: 15px; vertical-align: 1px; }
+.gv-kind-etf { background: rgba(41, 98, 255, 0.18); color: #7aa2ff; }
+.gv-kind-it { background: rgba(245, 158, 11, 0.18); color: #f5b544; }

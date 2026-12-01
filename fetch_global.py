@@ -308,6 +308,66 @@ def download_batch(symbols: list[str], retries: int = 2) -> dict[str, pd.DataFra
 
 
 # --------------------------------------------------------------------------------------
+# Fund price-break repair (Yahoo unit switches, unadjusted splits, listing-currency switches)
+# --------------------------------------------------------------------------------------
+
+FX_PAIRS = ["GBPUSD=X", "EURGBP=X", "EURUSD=X", "GBPCHF=X", "EURCHF=X", "USDCHF=X"]
+BREAK_HARD_LO, BREAK_HARD_HI = 0.4, 2.5      # one-day ratio outside this is always a unit or split break
+BREAK_SOFT_LO, BREAK_SOFT_HI = 0.88, 1.12    # one-day ratio inside this is never a break
+FX_MATCH_TOL = 0.02                          # a soft jump within 2% of that day's FX rate is a currency switch
+
+
+def load_fx() -> pd.DataFrame:
+    """Daily FX closes used to recognise listing-currency switches in fund prices."""
+    cols = {}
+    for sym in FX_PAIRS:
+        df = download_one(sym)
+        if not df.empty:
+            cols[sym] = df["close"]
+    fx = pd.DataFrame(cols).sort_index().ffill()
+    print(f"  FX pairs for break repair: {len(cols)}/{len(FX_PAIRS)}")
+    return fx
+
+
+def repair_breaks(df: pd.DataFrame, fx: pd.DataFrame | None, ccy: str = "") -> tuple[pd.DataFrame, int]:
+    """Rescale history before each price break so the latest price regime runs through.
+
+    A break is a one-day close ratio below 0.4 or above 2.5, or a ratio within 2% of that
+    day's rate (or its inverse) for an FX pair that involves the fund's listing currency.
+    That pattern is a Yahoo listing-currency switch. Limiting the check to the fund's own
+    currency stops a real 12% to 25% crash being read as a switch by coincidence.
+    """
+    ccy = "GBP" if ccy in ("GBX", "GBp") else ccy
+    pairs = [c for c in (fx.columns if fx is not None else []) if ccy and ccy in c[:6]]
+    c = df["close"].astype(float)
+    ratio = (c / c.shift(1)).fillna(1.0)
+    br = pd.Series(1.0, index=c.index)
+    for d, r in ratio[(ratio < BREAK_SOFT_LO) | (ratio > BREAK_SOFT_HI)].items():
+        if r < BREAK_HARD_LO or r > BREAK_HARD_HI:
+            br[d] = r
+            continue
+        if not pairs:
+            continue
+        row = fx[pairs].asof(d) if d >= fx.index[0] else None
+        if row is None:
+            continue
+        cands = []
+        for v in row.dropna().values:
+            if v > 0:
+                cands += [v, 1.0 / v]
+        if any(abs(r / k - 1.0) < FX_MATCH_TOL for k in cands):
+            br[d] = r
+    n = int((br != 1.0).sum())
+    if not n:
+        return df, 0
+    # factor for day i = product of break ratios on days after i
+    after = br[::-1].cumprod()[::-1].shift(-1).fillna(1.0)
+    out = df.copy()
+    out["close"] = c * after
+    return out, n
+
+
+# --------------------------------------------------------------------------------------
 # Instrument builder (countries, commodities, crypto, bonds)
 # --------------------------------------------------------------------------------------
 
@@ -483,18 +543,7 @@ def build_macro() -> dict[str, Any]:
 
 
 def build_stocks() -> dict[str, Any]:
-    prior = read_prior(PUBLIC_DATA / "global_stocks.json")
-    prior_z: dict[str, float] = {}
-    if prior:
-        fields = prior.get("fields", STOCK_FIELDS)
-        try:
-            ti, si = fields.index("ticker"), fields.index("d2500_log")
-            for row in prior.get("rows", []):
-                blk = row[si]
-                if blk and blk[0] is not None:
-                    prior_z[row[ti]] = blk[0]
-        except ValueError:
-            pass
+    prior_z = prior_scan_z(PUBLIC_DATA / "global_stocks.json")
 
     universe: list[dict[str, Any]] = []
     print("Stock universes:")
@@ -502,6 +551,44 @@ def build_stocks() -> dict[str, Any]:
         for row in load_universe(spec):
             universe.append({**row, "index": spec["code"], "currency": spec["currency"]})
 
+    rows, crossings, counts, asof_dates = scan_universe(universe, prior_z, [])
+    for spec in INDEXES:
+        counts.setdefault(spec["code"], 0)
+
+    payload = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "asof": max(asof_dates) if asof_dates else "",
+        "window_2500_calendar_days": WINDOW_2500_CAL_DAYS,
+        "counts": counts,
+        "total": len(rows),
+        "crossings": crossings,
+        "fields": STOCK_FIELDS,
+        "stat_fields": STAT_TUPLE_FIELDS,
+        "rows": rows,
+    }
+    return payload
+
+
+def prior_scan_z(path: Path) -> dict[str, float]:
+    prior = read_prior(path)
+    out: dict[str, float] = {}
+    if prior:
+        fields = prior.get("fields", STOCK_FIELDS)
+        try:
+            ti, si = fields.index("ticker"), fields.index("d2500_log")
+            for row in prior.get("rows", []):
+                blk = row[si]
+                if blk and blk[0] is not None:
+                    out[row[ti]] = blk[0]
+        except ValueError:
+            pass
+    return out
+
+
+def scan_universe(universe: list[dict[str, Any]], prior_z: dict[str, float],
+                  extra_fields: list[str], fx: pd.DataFrame | None = None,
+                  ) -> tuple[list[list[Any]], list[dict[str, Any]], dict[str, int], list[str]]:
+    """Download every ticker (then each missing row's "alt" symbol) and fit the four channels."""
     by_ticker = {u["ticker"]: u for u in universe}
     symbols = list(by_ticker.keys())
     print(f"  total tickers: {len(symbols)}")
@@ -513,17 +600,46 @@ def build_stocks() -> dict[str, Any]:
         frames.update(got)
         print(f"  batch {i // BATCH_SIZE + 1}/{math.ceil(len(symbols) / BATCH_SIZE)}: "
               f"{len(got)}/{len(batch)} tickers returned bars")
+    missing = [t for t in symbols if t not in frames]
+    if missing and len(missing) < len(symbols):
+        # Yahoo drops some symbols under load. One slower retry pass picks most of them up.
+        time.sleep(5.0)
+        n_retry = 0
+        for i in range(0, len(missing), BATCH_SIZE // 2):
+            got = download_batch(missing[i:i + BATCH_SIZE // 2])
+            frames.update(got)
+            n_retry += len(got)
+        print(f"  retry pass: {n_retry}/{len(missing)} missing tickers returned bars")
+    alt_map = {by_ticker[t]["alt"]: t for t in symbols
+               if t not in frames and by_ticker[t].get("alt")}
+    if alt_map:
+        alts = list(alt_map)
+        n_alt = 0
+        for i in range(0, len(alts), BATCH_SIZE):
+            got = download_batch(alts[i:i + BATCH_SIZE])
+            for alt_sym, df in got.items():
+                frames[alt_map[alt_sym]] = df
+                by_ticker[alt_map[alt_sym]]["yf_used"] = alt_sym
+                n_alt += 1
+        print(f"  fallback symbols: {n_alt}/{len(alts)} returned bars")
 
     rows: list[list[Any]] = []
     crossings: list[dict[str, Any]] = []
-    counts: dict[str, int] = {spec["code"]: 0 for spec in INDEXES}
+    counts: dict[str, int] = {}
     asof_dates: list[str] = []
 
+    repaired = 0
     for ticker in symbols:
         df_d = frames.get(ticker)
         if df_d is None or df_d.empty:
             continue
         meta = by_ticker[ticker]
+        if fx is not None:
+            # Leveraged and crypto funds move 12%+ in a day for real, so they get only the
+            # unit/split check (an empty currency turns the FX check off).
+            no_fx = meta.get("sector") in ("Leveraged / inverse", "Crypto")
+            df_d, n_breaks = repair_breaks(df_d, fx, "" if no_fx else meta.get("currency", ""))
+            repaired += 1 if n_breaks else 0
         df_w = resample_weekly(df_d)
         if len(df_w) < MIN_WEEKLY_BARS:
             continue
@@ -552,25 +668,49 @@ def build_stocks() -> dict[str, Any]:
             ticker, meta["name"], meta["index"], meta["sector"], meta["currency"], close,
             stat_tuple(b_dlog), stat_tuple(b_dlin), stat_tuple(b_mlog), stat_tuple(b_mlin),
             cross, w0, w1, px,
-        ])
+        ] + [meta.get(f, "") for f in extra_fields])
         if cross:
             crossings.append({
                 "ticker": ticker, "name": meta["name"], "index": meta["index"],
                 "z": ref_z, "label": cross,
             })
+    if fx is not None:
+        print(f"  price breaks repaired in {repaired} series")
+    return rows, crossings, counts, asof_dates
 
-    payload = {
+
+FUND_FIELDS = STOCK_FIELDS + ["kind", "detail"]
+FUND_UNIVERSES = ["t212_etfs.json", "uk_investment_trusts.json"]
+FUND_INDEX = "FUNDS"
+
+
+def build_funds() -> dict[str, Any]:
+    """Every Trading 212 ETF and every AIC investment trust, as one scanner group."""
+    prior_z = prior_scan_z(PUBLIC_DATA / "global_funds.json")
+    universe: list[dict[str, Any]] = []
+    print("Fund universes:")
+    for name in FUND_UNIVERSES:
+        rows = load_fallback(name)
+        print(f"  {name}: {len(rows)} funds")
+        for r in rows:
+            universe.append({**r, "index": FUND_INDEX})
+    fx = load_fx()
+    rows, crossings, counts, asof_dates = scan_universe(universe, prior_z, ["kind", "detail"], fx)
+    kinds: dict[str, int] = {}
+    ki = FUND_FIELDS.index("kind")
+    for r in rows:
+        kinds[r[ki]] = kinds.get(r[ki], 0) + 1
+    return {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "asof": max(asof_dates) if asof_dates else "",
         "window_2500_calendar_days": WINDOW_2500_CAL_DAYS,
-        "counts": counts,
+        "counts": {FUND_INDEX: len(rows), **kinds},
         "total": len(rows),
         "crossings": crossings,
-        "fields": STOCK_FIELDS,
+        "fields": FUND_FIELDS,
         "stat_fields": STAT_TUPLE_FIELDS,
         "rows": rows,
     }
-    return payload
 
 
 # --------------------------------------------------------------------------------------
@@ -597,6 +737,19 @@ def main() -> int:
 
     stocks_payload = build_stocks()
     stock_bytes = write_json(PUBLIC_DATA / "global_stocks.json", stocks_payload)
+
+    # Funds are a separate file so a bad fund scan never blocks the stock scan.
+    n_funds = 0
+    try:
+        funds_payload = build_funds()
+        n_funds = funds_payload["total"]
+        if n_funds >= 1500:
+            fund_bytes = write_json(PUBLIC_DATA / "global_funds.json", funds_payload)
+            print(f"global_funds.json={fund_bytes / 1024:.1f} KB  funds={n_funds} {funds_payload['counts']}")
+        else:
+            print(f"::warning::fund scan returned {n_funds} rows (< 1500); keeping the previous global_funds.json")
+    except Exception as exc:
+        print(f"::warning::fund scan failed ({type(exc).__name__}: {exc}); keeping the previous global_funds.json")
 
     n_countries = macro_payload["counts"]["countries"]
     n_macro = macro_payload["counts"]["macro"]
@@ -625,7 +778,7 @@ def main() -> int:
     write_json(PUBLIC_DATA / "global_status.json", {
         "macro_generated_at": macro_payload["generated_at"],
         "stocks_generated_at": stocks_payload["generated_at"],
-        "counts": {"countries": n_countries, "macro": n_macro, "stocks": n_stocks},
+        "counts": {"countries": n_countries, "macro": n_macro, "stocks": n_stocks, "funds": n_funds},
     })
     return 0
 

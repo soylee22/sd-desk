@@ -1,5 +1,5 @@
 /* SD Desk Global Radar views: Countries (world map + channel table), Macro (bond curves,
-   commodities, crypto) and Scanner (~875 index constituents). Every row opens ChartModal. */
+   commodities, crypto) and Scanner (~875 index constituents plus T212 ETFs and AIC trusts). Every row opens ChartModal. */
 (function (root) {
   "use strict";
 
@@ -9,6 +9,7 @@
 
   const DATA_MACRO = "./data/global_macro.json";
   const DATA_STOCKS = "./data/global_stocks.json";
+  const DATA_FUNDS = "./data/global_funds.json";
   const DATA_MAP = "./data/world_map.json";
 
   const UNMAPPED_FILL = "#111111";
@@ -40,6 +41,7 @@
     { code: "FTSE100", label: "FTSE 100" },
     { code: "SX50E", label: "Euro Stoxx 50" },
     { code: "N225", label: "Nikkei 225" },
+    { code: "FUNDS", label: "ETFs & Trusts" },
   ];
 
   const CURVE_ROWS = [
@@ -167,15 +169,38 @@
 
   async function ensureStocks() {
     if (state.stocks) return state.stocks;
-    const raw = await once("stocks", () => loadJson(DATA_STOCKS));
+    state.stocks = await once("scanMerged", loadScanRows);
+    return state.stocks;
+  }
+
+  async function loadScanRows() {
+    const [raw, funds] = await Promise.all([
+      once("stocks", () => loadJson(DATA_STOCKS)),
+      once("funds", () => loadJson(DATA_FUNDS)).catch(() => null),
+    ]);
+    // Funds (T212 ETFs and AIC trusts) live in their own file with two extra fields.
+    // Merge them into one row list with one field order.
+    const fields = raw.fields.slice();
+    if (funds && Array.isArray(funds.rows)) {
+      funds.fields.forEach((f) => { if (fields.indexOf(f) < 0) fields.push(f); });
+      const pos = funds.fields.map((f) => fields.indexOf(f));
+      funds.rows.forEach((r) => {
+        const out = new Array(fields.length).fill("");
+        r.forEach((v, i) => { out[pos[i]] = v; });
+        raw.rows.push(out);
+      });
+      raw.crossings = (raw.crossings || []).concat(funds.crossings || []);
+      raw.total = raw.rows.length;
+      if (funds.asof && funds.asof > (raw.asof || "")) raw.asof = funds.asof;
+    }
+    raw.fields = fields;
     const F = {};
-    raw.fields.forEach((f, i) => { F[f] = i; });
+    fields.forEach((f, i) => { F[f] = i; });
     const SF = {};
     (raw.stat_fields || ["z", "dz", "r", "n", "trend_pct", "mean_now", "mean_1y", "to_mean_1y_pct", "sd"])
       .forEach((f, i) => { SF[f] = i; });
     raw._F = F;
     raw._SF = SF;
-    state.stocks = raw;
     return raw;
   }
 
@@ -216,7 +241,7 @@
     root.SDModal.open({
       kind: "points",
       title: `${row[F.ticker]} · ${row[F.name]}`,
-      subtitle: `${row[F.index]} · ${row[F.sector] || "-"} · ${row[F.currency]}`,
+      subtitle: `${row[F.kind] ? (row[F.kind] === "IT" ? "Investment trust" : "ETF") : row[F.index]} · ${row[F.detail] || row[F.sector] || "-"} · ${row[F.currency]}`,
       yf: row[F.ticker],
       currency: row[F.currency],
       points: { t0: row[F.w0], t1: row[F.w1], c: row[F.px] },
@@ -441,7 +466,7 @@
     { key: "ticker", label: "Ticker" },
     { key: "name", label: "Name" },
     { key: "index", label: "Index" },
-    { key: "sector", label: "Sector" },
+    { key: "sector", label: "Sector / type" },
     { key: "z", label: "Live Z", num: true },
     { key: "dz", label: "ΔZ", num: true },
     { key: "strip", label: "Channel Strip", nosort: true },
@@ -569,10 +594,10 @@
       const cross = row[F.cross];
       return `<tr class="${weak ? "gv-weak" : ""}" data-scan-tk="${esc(row[F.ticker])}">
         <td class="num-r gv-rank">${i + 1}</td>
-        <td><strong style="color:${weak ? "var(--tv-dim)" : "#fff"}">${esc(row[F.ticker])}</strong></td>
+        <td><strong style="color:${weak ? "var(--tv-dim)" : "#fff"}">${esc(row[F.ticker])}</strong>${row[F.kind] ? ` <span class="gv-kind gv-kind-${row[F.kind] === "IT" ? "it" : "etf"}" title="${row[F.kind] === "IT" ? "Investment trust" : "Exchange-traded fund"}">${esc(row[F.kind])}</span>` : ""}</td>
         <td class="gv-nm" title="${esc(row[F.name])}">${esc(row[F.name])}${cross ? ` <span class="gv-tag gv-tag-cross">${esc(cross)}</span>` : ""}${weak ? ' <span class="gv-tag">weak fit</span>' : ""}</td>
         <td style="color:var(--tv-dim)">${esc(row[F.index])}</td>
-        <td style="color:var(--tv-muted)" class="gv-nm">${esc(row[F.sector] || "-")}</td>
+        <td style="color:var(--tv-muted)" class="gv-nm" title="${esc(row[F.detail] || row[F.sector] || "")}">${esc(row[F.sector] || "-")}</td>
         <td class="num-r z-tag ${weak ? "" : zCls(b.z)}">${signed(b.z)} SD</td>
         <td class="num-r ${b.dz != null ? (b.dz >= 0 ? "up" : "dn") : ""}">${signed(b.dz)}</td>
         <td>${strip(b.z, -5, 5)}</td>
@@ -594,13 +619,13 @@
   function exportCsv() {
     if (!lastScanRows.length) return;
     const F = state.stocks._F;
-    const head = ["ticker", "name", "index", "sector", "currency", "window", "scale",
+    const head = ["ticker", "name", "index", "kind", "sector", "detail", "currency", "window", "scale",
       "sd_position", "delta_z", "pearson_r", "bars", "trend_pct_yr", "close", "mean_now", "mean_1y", "to_mean_1y_pct", "crossing"];
     const win = state.scan.lookback === "2500" ? "2500D" : "Max";
     const sc = state.scan.scale === "log" ? "Log" : "Lin";
     const lines = [head.join(",")].concat(lastScanRows.map((row) => {
       const b = scanBlock(row);
-      return [row[F.ticker], row[F.name], row[F.index], row[F.sector], row[F.currency], win, sc,
+      return [row[F.ticker], row[F.name], row[F.index], row[F.kind], row[F.sector], row[F.detail], row[F.currency], win, sc,
         b.z, b.dz, b.r, b.n, b.trend_pct, row[F.close], b.mean_now, b.mean_1y, b.to_mean_1y_pct, row[F.cross]]
         .map((v) => (v == null ? "" : `"${String(v).replace(/"/g, '""')}"`)).join(",");
     }));

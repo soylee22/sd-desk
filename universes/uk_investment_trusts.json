@@ -1,0 +1,2216 @@
+[
+ {
+  "ticker": "3IN.L",
+  "name": "3i Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure",
+  "currency": "GBX",
+  "isin": "JE00BF5FX167"
+ },
+ {
+  "ticker": "AAIF.L",
+  "name": "Aberdeen Asian Income Fund",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Asia Pacific Equity Income",
+  "currency": "GBX",
+  "isin": "GB00B0P6J834"
+ },
+ {
+  "ticker": "AAS.L",
+  "name": "Aberdeen Asia Focus",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Asia Pacific Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BMF19B58"
+ },
+ {
+  "ticker": "AEET.L",
+  "name": "Parvus Energy Efficiency Trust",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00BN6JYS78"
+ },
+ {
+  "ticker": "AEI.L",
+  "name": "Aberdeen Equity Income Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0006039597"
+ },
+ {
+  "ticker": "AERI.L",
+  "name": "Aquila European Renewables",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "EUR",
+  "isin": "GB00BK6RLF66"
+ },
+ {
+  "ticker": "AEWU.L",
+  "name": "AEW UK REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Commercial",
+  "currency": "GBX",
+  "isin": "GB00BWD24154"
+ },
+ {
+  "ticker": "AFL.L",
+  "name": "Artemis UK Future Leaders",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00B1FL3C76"
+ },
+ {
+  "ticker": "AGT.L",
+  "name": "AVI Global Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBX",
+  "isin": "GB00BLH3CY60"
+ },
+ {
+  "ticker": "AGVI.L",
+  "name": "Aberforth Geared Value & Income Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BPJMQ253"
+ },
+ {
+  "ticker": "AIC.L",
+  "name": "Achilles Investment Company",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GG00BT3GKD08"
+ },
+ {
+  "ticker": "AIE.L",
+  "name": "Ashoka India Equity",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "India / Indian subcontinent",
+  "currency": "GBX",
+  "isin": "GB00BF50VS41"
+ },
+ {
+  "ticker": "AIRE.L",
+  "name": "Alternative Income REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Commercial",
+  "currency": "GBX",
+  "isin": "GB00BDVK7088"
+ },
+ {
+  "ticker": "AJOT.L",
+  "name": "AVI Japan Opportunity Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Japanese Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BD6H5D36"
+ },
+ {
+  "ticker": "ALW.L",
+  "name": "Alliance Witan",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBX",
+  "isin": "GB00B11V7W98"
+ },
+ {
+  "ticker": "ANII.L",
+  "name": "Aberdeen New India Investment Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "India / Indian subcontinent",
+  "currency": "GBX",
+  "isin": "GB0006048770"
+ },
+ {
+  "ticker": "API.L",
+  "name": "abrdn Property Income Trust",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Commercial",
+  "currency": "GBX",
+  "isin": "GB0033875286"
+ },
+ {
+  "ticker": "ARR.L",
+  "name": "Aurora UK Alpha",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "UK All Companies",
+  "currency": "GBX",
+  "isin": "GB0000633262"
+ },
+ {
+  "ticker": "ASL.L",
+  "name": "Aberforth Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB0000066554"
+ },
+ {
+  "ticker": "ASLI.L",
+  "name": "abrdn European Logistics Income",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - Europe",
+  "currency": "GBX",
+  "isin": "GB00BD9PXH49"
+ },
+ {
+  "ticker": "ATR.L",
+  "name": "Schroder Asian Total Return",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Asia Pacific",
+  "currency": "GBX",
+  "isin": "GB0008710799"
+ },
+ {
+  "ticker": "ATT.L",
+  "name": "Allianz Technology Trust",
+  "kind": "IT",
+  "sector": "Technology",
+  "detail": "Technology & Technology Innovation",
+  "currency": "GBX",
+  "isin": "GB00BNG2M159"
+ },
+ {
+  "ticker": "ATY.L",
+  "name": "Athelney Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB0000609296"
+ },
+ {
+  "ticker": "AUSC.L",
+  "name": "Aberdeen UK Smaller Companies Growth",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB0002959582"
+ },
+ {
+  "ticker": "AWEM.L",
+  "name": "Ashoka WhiteOak Emerging Markets",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB00BMZR7D19"
+ },
+ {
+  "ticker": "BAF.L",
+  "name": "British & American",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Equity Income",
+  "currency": "GBX",
+  "isin": "GB0000653112"
+ },
+ {
+  "ticker": "BASC.L",
+  "name": "Brown Advisory US Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "North American Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB0003463402"
+ },
+ {
+  "ticker": "BBOX.L",
+  "name": "Tritax Big Box REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Logistics",
+  "currency": "GBX",
+  "isin": "GB00BG49KP99"
+ },
+ {
+  "ticker": "BEMO.L",
+  "name": "Barings Emerging EMEA Opportunities",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB0032273343"
+ },
+ {
+  "ticker": "BERI.L",
+  "name": "BlackRock Energy and Resources Income",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Commodities & Natural Resources",
+  "currency": "GBX",
+  "isin": "GB00B0N8MF98"
+ },
+ {
+  "ticker": "BGCG.L",
+  "name": "Baillie Gifford China Growth",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "China / Greater China",
+  "currency": "GBX",
+  "isin": "GB0003656021"
+ },
+ {
+  "ticker": "BGEU.L",
+  "name": "Baillie Gifford European Growth",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Europe",
+  "currency": "GBX",
+  "isin": "GB00BMC7T380"
+ },
+ {
+  "ticker": "BGFD.L",
+  "name": "Baillie Gifford Japan Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Japan",
+  "currency": "GBX",
+  "isin": "GB0000485838"
+ },
+ {
+  "ticker": "BGS.L",
+  "name": "Baillie Gifford Shin Nippon",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Japanese Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BFXYH242"
+ },
+ {
+  "ticker": "BGUK.L",
+  "name": "Baillie Gifford UK Growth",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "UK All Companies",
+  "currency": "GBX",
+  "isin": "GB0007913485"
+ },
+ {
+  "ticker": "BHMG.L",
+  "name": "BH Macro",
+  "kind": "IT",
+  "sector": "Alternatives",
+  "detail": "Hedge Funds",
+  "currency": "GBX",
+  "isin": "GG00BQBFY362"
+ },
+ {
+  "ticker": "BHMU.L",
+  "name": "BH Macro USD",
+  "kind": "IT",
+  "sector": "Alternatives",
+  "detail": "Hedge Funds",
+  "currency": "USD",
+  "isin": "GG00BQBFY479"
+ },
+ {
+  "ticker": "BIOG.L",
+  "name": "Biotech Growth Trust",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Healthcare & Biotechnology",
+  "currency": "GBX",
+  "isin": "GB0000385517"
+ },
+ {
+  "ticker": "BIPS.L",
+  "name": "Invesco Bond Income Plus",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Loans & Bonds",
+  "currency": "GBX",
+  "isin": "JE00B6RMDP68"
+ },
+ {
+  "ticker": "BNKR.L",
+  "name": "Bankers",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBX",
+  "isin": "GB00BN4NDR39"
+ },
+ {
+  "ticker": "BOOK.L",
+  "name": "Literacy Capital",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GB00BMF1L080"
+ },
+ {
+  "ticker": "BPCR.L",
+  "name": "BioPharma Credit",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Direct Lending",
+  "currency": "USD",
+  "isin": "GB00BDGKMY29"
+ },
+ {
+  "ticker": "BRAI.L",
+  "name": "BlackRock American Income",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "North America",
+  "currency": "GBX",
+  "isin": "GB00B7W0XJ61"
+ },
+ {
+  "ticker": "BRFI.L",
+  "name": "BlackRock Frontiers",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB00B3SXM832"
+ },
+ {
+  "ticker": "BRGE.L",
+  "name": "BlackRock Greater Europe",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Europe",
+  "currency": "GBX",
+  "isin": "GB00B01RDH75"
+ },
+ {
+  "ticker": "BRIG.L",
+  "name": "BlackRock Income & Growth",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0030961691"
+ },
+ {
+  "ticker": "BRLA.L",
+  "name": "BlackRock Latin American",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Latin America",
+  "currency": "GBX",
+  "isin": "GB0005058408"
+ },
+ {
+  "ticker": "BRSC.L",
+  "name": "BlackRock Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BWQGKH23"
+ },
+ {
+  "ticker": "BRWM.L",
+  "name": "BlackRock World Mining",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Commodities & Natural Resources",
+  "currency": "GBX",
+  "isin": "GB0005774855"
+ },
+ {
+  "ticker": "BSRT.L",
+  "name": "Baker Steel Resources Trust",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Commodities & Natural Resources",
+  "currency": "GBX",
+  "isin": "GG00B6686L20"
+ },
+ {
+  "ticker": "BUT.L",
+  "name": "Brunner",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBX",
+  "isin": "GB0001490001"
+ },
+ {
+  "ticker": "CBA.L",
+  "name": "Ceiba Investments",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - Rest of World",
+  "currency": "GBX",
+  "isin": "GG00BFMDJH11"
+ },
+ {
+  "ticker": "CCJI.L",
+  "name": "Chikara Japan Income & Growth Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Japan",
+  "currency": "GBX",
+  "isin": "GB00BYSRMH16"
+ },
+ {
+  "ticker": "CGI.L",
+  "name": "Canadian General Investments",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "North America",
+  "currency": "CAD",
+  "isin": ""
+ },
+ {
+  "ticker": "CGL.L",
+  "name": "Castelnau Group",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GG00BMWWJM28"
+ },
+ {
+  "ticker": "CGT.L",
+  "name": "Capital Gearing Trust",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB00BT66KP92"
+ },
+ {
+  "ticker": "CHI.L",
+  "name": "CT UK High Income Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB00B1N4G299"
+ },
+ {
+  "ticker": "CHIB.L",
+  "name": "CT UK High Income Trust B",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB00B1N4H594"
+ },
+ {
+  "ticker": "CHRY.L",
+  "name": "Chrysalis Investments",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Growth Capital",
+  "currency": "GBX",
+  "isin": "GG00C0GC7Q38"
+ },
+ {
+  "ticker": "CIP.L",
+  "name": "Channel Islands Property",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Commercial",
+  "currency": "GBX",
+  "isin": "GG00B62DS151"
+ },
+ {
+  "ticker": "CLDN.L",
+  "name": "Caledonia Investments",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB00BTNQ8K38"
+ },
+ {
+  "ticker": "CMPG.L",
+  "name": "CT Global Managed Portfolio Growth",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB00B2PP2527"
+ },
+ {
+  "ticker": "CMPI.L",
+  "name": "CT Global Managed Portfolio Income",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB00B2PP3J36"
+ },
+ {
+  "ticker": "CORD.L",
+  "name": "Corilis Digital Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure",
+  "currency": "GBX",
+  "isin": "GG00BMC7TM77"
+ },
+ {
+  "ticker": "CREI.L",
+  "name": "Custodian Property Income REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Commercial",
+  "currency": "GBX",
+  "isin": "GB00BJFLFT45"
+ },
+ {
+  "ticker": "CRS.L",
+  "name": "Crystal Amber Fund",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GG00B1Z2SL48"
+ },
+ {
+  "ticker": "CTHT.L",
+  "name": "CT Healthcare Trust",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Healthcare & Biotechnology",
+  "currency": "GBX",
+  "isin": "GB00BZCNLL95"
+ },
+ {
+  "ticker": "CTPE.L",
+  "name": "CT Private Equity Trust",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GB0030738271"
+ },
+ {
+  "ticker": "CTUK.L",
+  "name": "CT Progressive Income",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0003463287"
+ },
+ {
+  "ticker": "CTY.L",
+  "name": "City of London Investment Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0001990497"
+ },
+ {
+  "ticker": "CVCE.L",
+  "name": "CVC Income & Growth Euro",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Loans & Bonds",
+  "currency": "EUR",
+  "isin": "JE00B9G79F59"
+ },
+ {
+  "ticker": "CVCG.L",
+  "name": "CVC Income & Growth",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Loans & Bonds",
+  "currency": "GBX",
+  "isin": "JE00B9MRHZ51"
+ },
+ {
+  "ticker": "CYN.L",
+  "name": "City Natural Resources Growth & Income",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Commodities & Natural Resources",
+  "currency": "GBX",
+  "isin": "GB0000353929"
+ },
+ {
+  "ticker": "DGI9.L",
+  "name": "Digital 9 Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure",
+  "currency": "GBX",
+  "isin": "JE00BPH3HM76"
+ },
+ {
+  "ticker": "DIG.L",
+  "name": "Dunedin Income Growth",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0003406096"
+ },
+ {
+  "ticker": "DPA.L",
+  "name": "DP Aircraft I",
+  "kind": "IT",
+  "sector": "Alternatives",
+  "detail": "Leasing",
+  "currency": "USD",
+  "isin": "GG00BBP6HP33"
+ },
+ {
+  "ticker": "DVNO.L",
+  "name": "Develop North",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - Debt",
+  "currency": "GBX",
+  "isin": "GB00BD0ND667"
+ },
+ {
+  "ticker": "EDIN.L",
+  "name": "Edinburgh Investment Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0003052338"
+ },
+ {
+  "ticker": "EGL.L",
+  "name": "Ecofin Global Utilities and Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure Securities",
+  "currency": "GBX",
+  "isin": "GB00BD3V4641"
+ },
+ {
+  "ticker": "EJFI.L",
+  "name": "EJF Investments",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Structured Finance",
+  "currency": "GBX",
+  "isin": "JE00BF0D1M25"
+ },
+ {
+  "ticker": "ENRG.L",
+  "name": "VH Global Energy Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00BNKVP754"
+ },
+ {
+  "ticker": "ESCT.L",
+  "name": "The European Smaller Companies Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "European Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BMCF8689"
+ },
+ {
+  "ticker": "EWI.L",
+  "name": "Edinburgh Worldwide",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BHSRZC82"
+ },
+ {
+  "ticker": "FAIR.L",
+  "name": "Fair Oaks Income",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Structured Finance",
+  "currency": "EUR",
+  "isin": "GG00BS874H38"
+ },
+ {
+  "ticker": "FAS.L",
+  "name": "Fidelity Asian Values",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Asia Pacific Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB0003322319"
+ },
+ {
+  "ticker": "FCIT.L",
+  "name": "F&C Investment Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBX",
+  "isin": "GB00BS88V647"
+ },
+ {
+  "ticker": "FCSS.L",
+  "name": "Fidelity China Special Situations",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "China / Greater China",
+  "currency": "GBX",
+  "isin": "GB00B62Z3C74"
+ },
+ {
+  "ticker": "FEML.L",
+  "name": "Fidelity Emerging Markets",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GG00B4L0PD47"
+ },
+ {
+  "ticker": "FEV.L",
+  "name": "Fidelity European",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Europe",
+  "currency": "GBX",
+  "isin": "GB00BK1PKQ95"
+ },
+ {
+  "ticker": "FGEN.L",
+  "name": "Foresight Environmental Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GG00BJL5FH87"
+ },
+ {
+  "ticker": "FGT.L",
+  "name": "Finsbury Growth & Income Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0007816068"
+ },
+ {
+  "ticker": "FSFL.L",
+  "name": "Foresight Solar Fund",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "JE00BD3QJR55"
+ },
+ {
+  "ticker": "FSV.L",
+  "name": "Fidelity Special Values",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "UK All Companies",
+  "currency": "GBX",
+  "isin": "GB00BWXC7Y93"
+ },
+ {
+  "ticker": "GABI.L",
+  "name": "GCP Asset Backed Income",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Direct Lending",
+  "currency": "GBX",
+  "isin": "JE00BVMWGC49"
+ },
+ {
+  "ticker": "GCL.L",
+  "name": "Geiger Counter",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Commodities & Natural Resources",
+  "currency": "GBX",
+  "isin": "GB00B15FW330"
+ },
+ {
+  "ticker": "GCP.L",
+  "name": "GCP Infrastructure Investments",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure",
+  "currency": "GBX",
+  "isin": "JE00B6173J15"
+ },
+ {
+  "ticker": "GMP.L",
+  "name": "Gabelli Merchant Partners",
+  "kind": "IT",
+  "sector": "Alternatives",
+  "detail": "Hedge Funds",
+  "currency": "USD",
+  "isin": "GB00BD8P0741"
+ },
+ {
+  "ticker": "GOT.L",
+  "name": "Global Opportunities Trust",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB0033862573"
+ },
+ {
+  "ticker": "GPM.L",
+  "name": "Golden Prospect Precious Metals",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Commodities & Natural Resources",
+  "currency": "GBX",
+  "isin": "GG00B1G9T992"
+ },
+ {
+  "ticker": "GRID.L",
+  "name": "Gresham House Energy Storage",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00BFX3K770"
+ },
+ {
+  "ticker": "GRIO.L",
+  "name": "Ground Rents Income Fund",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Residential",
+  "currency": "GBX",
+  "isin": "GB00B715WG26"
+ },
+ {
+  "ticker": "GROW.L",
+  "name": "Molten Ventures",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Growth Capital",
+  "currency": "GBX",
+  "isin": "GB00BY7QYJ50"
+ },
+ {
+  "ticker": "GRP.L",
+  "name": "Greencoat Renewables",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "EUR",
+  "isin": "IE00BF2NR112"
+ },
+ {
+  "ticker": "GSCT.L",
+  "name": "The Global Smaller Companies Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BKLXD974"
+ },
+ {
+  "ticker": "GSF.L",
+  "name": "Gore Street Energy Storage",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00BG0P0V73"
+ },
+ {
+  "ticker": "HAN.L",
+  "name": "Hansa Investment Company (Ord)",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": ""
+ },
+ {
+  "ticker": "HANA.L",
+  "name": "Hansa Investment Company (A share)",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": ""
+ },
+ {
+  "ticker": "HFEL.L",
+  "name": "Henderson Far East Income",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Asia Pacific Equity Income",
+  "currency": "GBX",
+  "isin": "JE00B1GXH751"
+ },
+ {
+  "ticker": "HGT.L",
+  "name": "HgCapital Trust",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GB00BJ0LT190"
+ },
+ {
+  "ticker": "HHI.L",
+  "name": "Henderson High Income",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "UK Equity & Bond Income",
+  "currency": "GBX",
+  "isin": "GB0009580571"
+ },
+ {
+  "ticker": "HICL.L",
+  "name": "HICL Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00BJLP1Y77"
+ },
+ {
+  "ticker": "HOME.L",
+  "name": "Home REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Residential",
+  "currency": "GBX",
+  "isin": "GB00BJP5HK17"
+ },
+ {
+  "ticker": "HRI.L",
+  "name": "Herald Investment Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB0004228648"
+ },
+ {
+  "ticker": "HSL.L",
+  "name": "Henderson Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB0009065060"
+ },
+ {
+  "ticker": "HVPE.L",
+  "name": "HarbourVest Global Private Equity",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GG00BR30MJ80"
+ },
+ {
+  "ticker": "IAD.L",
+  "name": "Invesco Asia Dragon Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Asia Pacific Equity Income",
+  "currency": "GBX",
+  "isin": "GB0004535307"
+ },
+ {
+  "ticker": "IBT.L",
+  "name": "International Biotechnology",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Healthcare & Biotechnology",
+  "currency": "GBX",
+  "isin": "GB0004559349"
+ },
+ {
+  "ticker": "ICGT.L",
+  "name": "ICG Enterprise Trust",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GB0003292009"
+ },
+ {
+  "ticker": "IEM.L",
+  "name": "Impax Environmental Markets",
+  "kind": "IT",
+  "sector": "Thematic",
+  "detail": "Environmental",
+  "currency": "GBX",
+  "isin": "GB0031232498"
+ },
+ {
+  "ticker": "IGC.L",
+  "name": "India Capital Growth Fund",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "India / Indian subcontinent",
+  "currency": "GBX",
+  "isin": "GB00B0P8RJ60"
+ },
+ {
+  "ticker": "IGET.L",
+  "name": "Invesco Global Equity Income Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Equity Income",
+  "currency": "GBX",
+  "isin": "GB00B1DQ6472"
+ },
+ {
+  "ticker": "III.L",
+  "name": "3i Group",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GB00B1YW4409"
+ },
+ {
+  "ticker": "INOV.L",
+  "name": "Schroders Capital Global Innovation Trust",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Growth Capital",
+  "currency": "GBX",
+  "isin": "GB00BVG1CF25"
+ },
+ {
+  "ticker": "INPP.L",
+  "name": "International Public Partnerships",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00B188SR50"
+ },
+ {
+  "ticker": "INV.L",
+  "name": "The Investment Company",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB00BV4FKD05"
+ },
+ {
+  "ticker": "JAGI.L",
+  "name": "JPMorgan Asia Growth & Income",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Asia Pacific Equity Income",
+  "currency": "GBX",
+  "isin": "GB0001320778"
+ },
+ {
+  "ticker": "JAM.L",
+  "name": "JPMorgan American",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "North America",
+  "currency": "GBX",
+  "isin": "GB00BKZGVH64"
+ },
+ {
+  "ticker": "JCGI.L",
+  "name": "JPMorgan China Growth & Income",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "China / Greater China",
+  "currency": "GBX",
+  "isin": "GB0003435012"
+ },
+ {
+  "ticker": "JCH.L",
+  "name": "JPMorgan Claverhouse",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0003422184"
+ },
+ {
+  "ticker": "JEDT.L",
+  "name": "JPMorgan European Discovery",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "European Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BMTS0Z37"
+ },
+ {
+  "ticker": "JEGI.L",
+  "name": "JPMorgan European Growth & Income",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Europe",
+  "currency": "GBX",
+  "isin": "GB00BPR9Y246"
+ },
+ {
+  "ticker": "JEMA.L",
+  "name": "JPMorgan Emerging Europe, Middle East & Africa Securities",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB0032164732"
+ },
+ {
+  "ticker": "JEMI.L",
+  "name": "JPMorgan Emerging Markets Dividend Income",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB00B5ZZY915"
+ },
+ {
+  "ticker": "JFJ.L",
+  "name": "JPMorgan Japanese",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Japan",
+  "currency": "GBX",
+  "isin": "GB0001740025"
+ },
+ {
+  "ticker": "JGGI.L",
+  "name": "JPMorgan Global Growth & Income",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Equity Income",
+  "currency": "GBX",
+  "isin": "GB00BYMKY695"
+ },
+ {
+  "ticker": "JIGI.L",
+  "name": "JPMorgan India Growth & Income",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "India / Indian subcontinent",
+  "currency": "GBX",
+  "isin": "GB0003450359"
+ },
+ {
+  "ticker": "JMGI.L",
+  "name": "JPMorgan Emerging Markets Growth & Income",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB00BMXWN182"
+ },
+ {
+  "ticker": "JPEL.L",
+  "name": "JPEL Private Equity",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "USD",
+  "isin": "GG00BVPBWF31"
+ },
+ {
+  "ticker": "JUGI.L",
+  "name": "JPMorgan UK Small Cap Growth & Income",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BF7L8P11"
+ },
+ {
+  "ticker": "JUSC.L",
+  "name": "JPMorgan US Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "North American Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BJL5F346"
+ },
+ {
+  "ticker": "JZCP.L",
+  "name": "JZ Capital Partners",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GG00BPNZ7G17"
+ },
+ {
+  "ticker": "LBOW.L",
+  "name": "ICG-Longbow Senior Secured UK Property Debt Investments",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - Debt",
+  "currency": "GBX",
+  "isin": "GG00B8C23S81"
+ },
+ {
+  "ticker": "LIVE.L",
+  "name": "Living REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Residential",
+  "currency": "GBX",
+  "isin": "GB00BF0P7H59"
+ },
+ {
+  "ticker": "LMS.L",
+  "name": "LMS Capital",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GB00B12MHD28"
+ },
+ {
+  "ticker": "LSAA.L",
+  "name": "Life Settlement Assets",
+  "kind": "IT",
+  "sector": "Alternatives",
+  "detail": "Insurance & Reinsurance Strategies",
+  "currency": "USD",
+  "isin": "GB00BF1Q4B05"
+ },
+ {
+  "ticker": "LTI.L",
+  "name": "Lindsell Train",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBP",
+  "isin": "GB00BNKDVV71"
+ },
+ {
+  "ticker": "LWDB.L",
+  "name": "Law Debenture Corporation",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0031429219"
+ },
+ {
+  "ticker": "LWI.L",
+  "name": "Lowland",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB00BNXGHS27"
+ },
+ {
+  "ticker": "MAJE.L",
+  "name": "Majedie Investments",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB0005555221"
+ },
+ {
+  "ticker": "MGCI.L",
+  "name": "M&G Credit Income",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Loans & Bonds",
+  "currency": "GBX",
+  "isin": "GB00BFYYL325"
+ },
+ {
+  "ticker": "MIGO.L",
+  "name": "MIGO Opportunities Trust",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB0034365949"
+ },
+ {
+  "ticker": "MMIT.L",
+  "name": "Mobius Investment Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB00BFZ7R980"
+ },
+ {
+  "ticker": "MNKS.L",
+  "name": "Monks",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBX",
+  "isin": "GB0030517261"
+ },
+ {
+  "ticker": "MNL.L",
+  "name": "Manchester & London",
+  "kind": "IT",
+  "sector": "Technology",
+  "detail": "Technology & Technology Innovation",
+  "currency": "GBX",
+  "isin": "GB0002258472"
+ },
+ {
+  "ticker": "MNTN.L",
+  "name": "Schiehallion Fund",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Growth Capital",
+  "currency": "USD",
+  "isin": "GG00BJ0CDD21"
+ },
+ {
+  "ticker": "MPO.L",
+  "name": "Macau Property Opportunities",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - Rest of World",
+  "currency": "GBX",
+  "isin": "GG00BGDYFV61"
+ },
+ {
+  "ticker": "MRC.L",
+  "name": "Mercantile Investment Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "UK All Companies",
+  "currency": "GBX",
+  "isin": "GB00BF4JDH58"
+ },
+ {
+  "ticker": "MRCH.L",
+  "name": "Merchants Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0005800072"
+ },
+ {
+  "ticker": "MTE.L",
+  "name": "Montanaro European Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "European Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BM8H3X05"
+ },
+ {
+  "ticker": "MTU.L",
+  "name": "Montanaro UK Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BZ1H9L86"
+ },
+ {
+  "ticker": "MUT.L",
+  "name": "Murray Income",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0006111123"
+ },
+ {
+  "ticker": "MVI.L",
+  "name": "Marwyn Value Investors",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": ""
+ },
+ {
+  "ticker": "MWY.L",
+  "name": "Mid Wynd International",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBX",
+  "isin": "GB00B6VTTK07"
+ },
+ {
+  "ticker": "MYI.L",
+  "name": "Murray International",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Equity Income",
+  "currency": "GBX",
+  "isin": "GB00BQZCCB79"
+ },
+ {
+  "ticker": "NAIT.L",
+  "name": "North American Income Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "North America",
+  "currency": "GBX",
+  "isin": "GB00BJ00Z303"
+ },
+ {
+  "ticker": "NAS.L",
+  "name": "North Atlantic Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BRDXZ870"
+ },
+ {
+  "ticker": "NAVF.L",
+  "name": "Nippon Active Value Fund",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Japanese Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BKLGLS10"
+ },
+ {
+  "ticker": "NBPE.L",
+  "name": "Neuberger Private Equity Partners",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GG00B1ZBD492"
+ },
+ {
+  "ticker": "NCYF.L",
+  "name": "CQS New City High Yield Fund",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Loans & Bonds",
+  "currency": "GBX",
+  "isin": "JE00B1LZS514"
+ },
+ {
+  "ticker": "NESF.L",
+  "name": "NextEnergy Solar Fund",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GG00BJ0JVY01"
+ },
+ {
+  "ticker": "NSI.L",
+  "name": "New Star Investment Trust",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB0002631041"
+ },
+ {
+  "ticker": "OCI.L",
+  "name": "Oakley Capital Investments",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": ""
+ },
+ {
+  "ticker": "OIG.L",
+  "name": "Oryx International Growth",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GG00B3BTVQ94"
+ },
+ {
+  "ticker": "OIT.L",
+  "name": "Odyssean Investment Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BFFK7H57"
+ },
+ {
+  "ticker": "ONWD.L",
+  "name": "Onward Opportunities",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GG00BMZR1514"
+ },
+ {
+  "ticker": "ORIT.L",
+  "name": "Octopus Renewables Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00BJM02935"
+ },
+ {
+  "ticker": "PCFT.L",
+  "name": "Polar Capital Global Financials",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Financials & Financial Innovation",
+  "currency": "GBX",
+  "isin": "GB00B9XQT119"
+ },
+ {
+  "ticker": "PCGH.L",
+  "name": "Polar Capital Global Healthcare",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Healthcare & Biotechnology",
+  "currency": "GBX",
+  "isin": "GB00B6832P16"
+ },
+ {
+  "ticker": "PCT.L",
+  "name": "Polar Capital Technology",
+  "kind": "IT",
+  "sector": "Technology",
+  "detail": "Technology & Technology Innovation",
+  "currency": "GBX",
+  "isin": "GB00BR3YV268"
+ },
+ {
+  "ticker": "PEY.L",
+  "name": "Partners Group Private Equity",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "EUR",
+  "isin": "GG00B28C2R28"
+ },
+ {
+  "ticker": "PHI.L",
+  "name": "Pacific Horizon Investment Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Asia Pacific",
+  "currency": "GBX",
+  "isin": "GB0006667470"
+ },
+ {
+  "ticker": "PIN.L",
+  "name": "Pantheon International",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GB00BP37WF17"
+ },
+ {
+  "ticker": "PINT.L",
+  "name": "Pantheon Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00BLNNFL88"
+ },
+ {
+  "ticker": "PNL.L",
+  "name": "Personal Assets Trust",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB00BM8B5H06"
+ },
+ {
+  "ticker": "PPET.L",
+  "name": "Patria Private Equity",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "GBX",
+  "isin": "GB0030474687"
+ },
+ {
+  "ticker": "PSDL.L",
+  "name": "Phoenix Spree Deutschland",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - Europe",
+  "currency": "GBX",
+  "isin": "JE00BT7JKP71"
+ },
+ {
+  "ticker": "PSH.L",
+  "name": "Pershing Square Holdings",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "North America",
+  "currency": "GBX",
+  "isin": "GG00BPFJTF46"
+ },
+ {
+  "ticker": "RCOI.L",
+  "name": "Riverstone Credit Opportunities Income",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Direct Lending",
+  "currency": "USD",
+  "isin": "GB00BRBWLX34"
+ },
+ {
+  "ticker": "RCP.L",
+  "name": "RIT Capital Partners",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB0007366395"
+ },
+ {
+  "ticker": "RECI.L",
+  "name": "Real Estate Credit Investments",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - Debt",
+  "currency": "GBX",
+  "isin": "GB00B0HW5366"
+ },
+ {
+  "ticker": "RESI.L",
+  "name": "Residential Secure Income REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Residential",
+  "currency": "GBX",
+  "isin": "GB00BYSX1508"
+ },
+ {
+  "ticker": "RGL.L",
+  "name": "Regional REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Commercial",
+  "currency": "GBX",
+  "isin": "GG00BSY2LD72"
+ },
+ {
+  "ticker": "RICA.L",
+  "name": "Ruffer Investment Company",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB00B018CS46"
+ },
+ {
+  "ticker": "RIII.L",
+  "name": "Rights & Issues Investment Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB0007392078"
+ },
+ {
+  "ticker": "RKW.L",
+  "name": "Rockwood Strategic",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BRRD5L66"
+ },
+ {
+  "ticker": "RMII.L",
+  "name": "RM Infrastructure Income",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Direct Lending",
+  "currency": "GBX",
+  "isin": "GB00BYMTBG55"
+ },
+ {
+  "ticker": "RMMC.L",
+  "name": "River UK Micro Cap",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GG00BNDMJP11"
+ },
+ {
+  "ticker": "RNEW.L",
+  "name": "Ecofin US Renewables Infrastructure",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "USD",
+  "isin": "GB00BLPK4430"
+ },
+ {
+  "ticker": "RSE.L",
+  "name": "Riverstone Energy",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Commodities & Natural Resources",
+  "currency": "GBX",
+  "isin": "GG00BWZ6KH33"
+ },
+ {
+  "ticker": "RTW.L",
+  "name": "RTW Biotech Opportunities",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Healthcare & Biotechnology",
+  "currency": "USD",
+  "isin": "GG00BKTRRM22"
+ },
+ {
+  "ticker": "SAIN.L",
+  "name": "Scottish American",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Equity Income",
+  "currency": "GBX",
+  "isin": "GB0007873697"
+ },
+ {
+  "ticker": "SBO.L",
+  "name": "Schroder British Opportunities",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Growth Capital",
+  "currency": "GBX",
+  "isin": "GB00BN7JZR28"
+ },
+ {
+  "ticker": "SBSI.L",
+  "name": "Schroder BSC Social Impact",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": "GB00BF781319"
+ },
+ {
+  "ticker": "SCF.L",
+  "name": "Schroder Income Growth Fund",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0007915860"
+ },
+ {
+  "ticker": "SCP.L",
+  "name": "Schroder UK Mid Cap Fund",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "UK All Companies",
+  "currency": "GBX",
+  "isin": "GB0006108418"
+ },
+ {
+  "ticker": "SDP.L",
+  "name": "Schroder AsiaPacific Fund",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Asia Pacific",
+  "currency": "GBX",
+  "isin": "GB0007918872"
+ },
+ {
+  "ticker": "SDV.L",
+  "name": "Chelverton UK Dividend Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB0006615826"
+ },
+ {
+  "ticker": "SEC.L",
+  "name": "Strategic Equity Capital",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00B0BDCB21"
+ },
+ {
+  "ticker": "SEIT.L",
+  "name": "SDCL Efficiency Income",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00BGHVZM47"
+ },
+ {
+  "ticker": "SEQI.L",
+  "name": "Sequoia Economic Infrastructure Income",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Infrastructure",
+  "currency": "GBX",
+  "isin": "GG00BV54HY67"
+ },
+ {
+  "ticker": "SERE.L",
+  "name": "Schroder European Real Estate",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - Europe",
+  "currency": "GBX",
+  "isin": "GB00BY7R8K77"
+ },
+ {
+  "ticker": "SHIP.L",
+  "name": "Tufton Assets",
+  "kind": "IT",
+  "sector": "Alternatives",
+  "detail": "Leasing",
+  "currency": "USD",
+  "isin": "GG00BSFVPB94"
+ },
+ {
+  "ticker": "SIHL.L",
+  "name": "Symphony International Holdings",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Private Equity",
+  "currency": "USD",
+  "isin": ""
+ },
+ {
+  "ticker": "SJG.L",
+  "name": "Schroder Japan Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Japan",
+  "currency": "GBX",
+  "isin": "GB0008022849"
+ },
+ {
+  "ticker": "SMIF.L",
+  "name": "TwentyFour Select Monthly Income",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Loans & Bonds",
+  "currency": "GBX",
+  "isin": "GG00BJVDZ946"
+ },
+ {
+  "ticker": "SMT.L",
+  "name": "Scottish Mortgage",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global",
+  "currency": "GBX",
+  "isin": "GB00BLDYK618"
+ },
+ {
+  "ticker": "SOI.L",
+  "name": "Schroder Oriental Income",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Asia Pacific Equity Income",
+  "currency": "GBX",
+  "isin": "GB00B0CRWN59"
+ },
+ {
+  "ticker": "SREI.L",
+  "name": "Schroder Real Estate",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Commercial",
+  "currency": "GBX",
+  "isin": "GB00B01HM147"
+ },
+ {
+  "ticker": "SSIC.L",
+  "name": "Seraphim Space Investment Trust C shares",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Growth Capital",
+  "currency": "GBX",
+  "isin": "GB00BW6HS596"
+ },
+ {
+  "ticker": "SSIT.L",
+  "name": "Seraphim Space Investment Trust",
+  "kind": "IT",
+  "sector": "Private equity",
+  "detail": "Growth Capital",
+  "currency": "GBX",
+  "isin": "GB00BKPG0138"
+ },
+ {
+  "ticker": "SST.L",
+  "name": "Scottish Oriental Smaller Companies",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Asia Pacific Smaller Companies",
+  "currency": "GBX",
+  "isin": "GB00BRBL6574"
+ },
+ {
+  "ticker": "STS.L",
+  "name": "STS Global Income & Growth Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "Global Equity Income",
+  "currency": "GBX",
+  "isin": "GB00B09G3N23"
+ },
+ {
+  "ticker": "SURE.L",
+  "name": "Sure Ventures",
+  "kind": "IT",
+  "sector": "Technology",
+  "detail": "Technology & Technology Innovation",
+  "currency": "GBX",
+  "isin": "GB00BYWYZ460"
+ },
+ {
+  "ticker": "SYNC.L",
+  "name": "Syncona",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Healthcare & Biotechnology",
+  "currency": "GBX",
+  "isin": "GG00B8P59C08"
+ },
+ {
+  "ticker": "TEM.L",
+  "name": "Templeton Emerging Markets",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB00BKPG0S09"
+ },
+ {
+  "ticker": "TFG.L",
+  "name": "Tetragon Financial Group",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "USD",
+  "isin": "GG00B1RMC548"
+ },
+ {
+  "ticker": "TFIF.L",
+  "name": "TwentyFour Income Fund",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Structured Finance",
+  "currency": "GBX",
+  "isin": "GG00B90J5Z95"
+ },
+ {
+  "ticker": "THRL.L",
+  "name": "Target Healthcare REIT",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Healthcare",
+  "currency": "GBX",
+  "isin": "GB00BJGTLF51"
+ },
+ {
+  "ticker": "TMPL.L",
+  "name": "Temple Bar Investment Trust",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Equity Income",
+  "currency": "GBX",
+  "isin": "GB00BMV92D64"
+ },
+ {
+  "ticker": "TORO.L",
+  "name": "Chenavari Toro Income Fund",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Structured Finance",
+  "currency": "EUR",
+  "isin": "GG00BWBSDM98"
+ },
+ {
+  "ticker": "TRIG.L",
+  "name": "Renewables Infrastructure Group",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GG00BBHX2H91"
+ },
+ {
+  "ticker": "TRY.L",
+  "name": "TR Property",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property Securities",
+  "currency": "GBX",
+  "isin": "GB0009064097"
+ },
+ {
+  "ticker": "UEM.L",
+  "name": "Utilico Emerging Markets Trust",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Global Emerging Markets",
+  "currency": "GBX",
+  "isin": "GB00BD45S967"
+ },
+ {
+  "ticker": "UKW.L",
+  "name": "Greencoat UK Wind",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "GBX",
+  "isin": "GB00B8SC6K54"
+ },
+ {
+  "ticker": "USA.L",
+  "name": "Baillie Gifford US Growth",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "North America",
+  "currency": "GBX",
+  "isin": "GB00BDFGHW41"
+ },
+ {
+  "ticker": "USF.L",
+  "name": "US Solar Fund",
+  "kind": "IT",
+  "sector": "Infrastructure",
+  "detail": "Renewable Energy Infrastructure",
+  "currency": "USD",
+  "isin": "GB00BJCWFX49"
+ },
+ {
+  "ticker": "UTL.L",
+  "name": "UIL",
+  "kind": "IT",
+  "sector": "Multi-asset",
+  "detail": "Flexible Investment",
+  "currency": "GBX",
+  "isin": ""
+ },
+ {
+  "ticker": "VEIL.L",
+  "name": "Vietnam Enterprise Investments",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Country Specialist",
+  "currency": "GBX",
+  "isin": ""
+ },
+ {
+  "ticker": "VIP.L",
+  "name": "Value and Indexed Property Income Trust",
+  "kind": "IT",
+  "sector": "Property",
+  "detail": "Property - UK Commercial",
+  "currency": "GBX",
+  "isin": "GB0008484718"
+ },
+ {
+  "ticker": "VNH.L",
+  "name": "VietNam Holding",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Country Specialist",
+  "currency": "GBX",
+  "isin": "GG00BJQZ9H10"
+ },
+ {
+  "ticker": "VOF.L",
+  "name": "VinaCapital Vietnam Opportunity",
+  "kind": "IT",
+  "sector": "Broad market",
+  "detail": "Country Specialist",
+  "currency": "GBX",
+  "isin": "GG00BYXVT888"
+ },
+ {
+  "ticker": "VSL.L",
+  "name": "VPC Specialty Lending Investments",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Direct Lending",
+  "currency": "GBX",
+  "isin": "GB00BVG6X439"
+ },
+ {
+  "ticker": "VTA.L",
+  "name": "Volta Finance",
+  "kind": "IT",
+  "sector": "Bonds and debt",
+  "detail": "Debt - Structured Finance",
+  "currency": "EUR",
+  "isin": "GG00B1GHHH78"
+ },
+ {
+  "ticker": "WINV.L",
+  "name": "Worsley Investors",
+  "kind": "IT",
+  "sector": "Factor / style",
+  "detail": "UK Smaller Companies",
+  "currency": "GBX",
+  "isin": "GG00BHXH0C87"
+ },
+ {
+  "ticker": "WWH.L",
+  "name": "Worldwide Healthcare Trust",
+  "kind": "IT",
+  "sector": "Sector",
+  "detail": "Healthcare & Biotechnology",
+  "currency": "GBX",
+  "isin": "GB00BN455J50"
+ },
+ {
+  "ticker": "WWW.L",
+  "name": "SuperSeed Capital",
+  "kind": "IT",
+  "sector": "Technology",
+  "detail": "Technology & Technology Innovation",
+  "currency": "GBX",
+  "isin": "GG00BL594H32"
+ }
+]
