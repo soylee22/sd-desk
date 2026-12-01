@@ -151,10 +151,11 @@ def fetch_top_20_universe(prior: dict[str, Any]) -> tuple[list[dict[str, Any]], 
             deduped.append(c)
 
         if len(deduped) >= 20:
-            top20 = deduped[:20]
-            for idx, item in enumerate(top20, 1):
+            # Take top 30 investable candidates so we can backfill past <21m IPOs to 20 scannable stocks
+            top_cands = deduped[:30]
+            for idx, item in enumerate(top_cands, 1):
                 item["rank"] = idx
-            return top20, "companiesmarketcap.com (live)"
+            return top_cands, "companiesmarketcap.com (live)"
     except Exception as exc:
         print(f"companiesmarketcap.com scrape failed: {exc}")
 
@@ -320,54 +321,10 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
         {"Close": "last", "High": "max", "Low": "min"}
     ).dropna()
 
-    # Recent IPOs (<21 monthly bars): keep in Top 20 at true rank with live price & NEW IPO badge
+    # Skip recent IPOs with fewer than 21 monthly bars (not scannable under 21M SMA / CTM rules)
     if len(monthly) < SMA_LENGTH:
-        d_tail = data.tail(90)
-        return {
-            "rank": item["rank"],
-            "ticker": ticker,
-            "t212_ticker": t212_ticker,
-            "name": item["name"],
-            "country": item["country"],
-            "currency": currency,
-            "market_cap_bn": item["market_cap_bn"],
-            "mag7": ticker in MAG_7,
-            "asof": asof,
-            "price": round(current_price, 2),
-            "day_chg_pct": round(day_chg_pct, 2),
-            "sma21m": None,
-            "atr21m": None,
-            "pct_sma": None,
-            "atr_dist": None,
-            "zone": -1,
-            "signal": f"NEW IPO ({len(monthly)}m)",
-            "sizing": "--",
-            "zone1": None,
-            "zone2": None,
-            "zone3": None,
-            "sma200w": None,
-            "pct_200w": None,
-            "m_ctm": {"value": None, "signal": None, "regime": None, "direction": None},
-            "w_ctm": {"value": None, "signal": None, "regime": None, "direction": None},
-            "action": "IPO",
-            "months_history": len(monthly),
-            "monthly": {
-                "t": [idx.strftime("%Y-%m-%d") for idx in d_tail.index],
-                "c": [_clean_float(v, 2) for v in d_tail["Close"]],
-                "sma": [None] * len(d_tail),
-                "z1": [None] * len(d_tail),
-                "z2": [None] * len(d_tail),
-                "z3": [None] * len(d_tail),
-                "ctm": [None] * len(d_tail),
-                "sig": [None] * len(d_tail),
-            },
-            "weekly": {
-                "t": [idx.strftime("%Y-%m-%d") for idx in weekly.index],
-                "c": [_clean_float(v, 2) for v in weekly["Close"]],
-                "ctm": [None] * len(weekly),
-                "sig": [None] * len(weekly),
-            },
-        }
+        print(f"  [skip] {ticker}: only {len(monthly)} monthly bars (< {SMA_LENGTH})")
+        return None
 
     m_close = monthly["Close"]
     m_high = monthly["High"]
@@ -481,9 +438,12 @@ def main() -> None:
     print(f"Top 20 investable ({source}): {[x['ticker'] for x in universe]}")
 
     rows: list[dict[str, Any]] = []
+    skipped_short: list[dict[str, Any]] = []
     for item in universe:
+        if len(rows) >= 20:
+            break
         res = scan_ticker(item)
-        if res is None and item["ticker"] in prior_by_tk:
+        if res is None and item["ticker"] in prior_by_tk and prior_by_tk[item["ticker"]].get("sma21m") is not None:
             carried = dict(prior_by_tk[item["ticker"]])
             carried["rank"] = item["rank"]
             carried["market_cap_bn"] = item["market_cap_bn"]
@@ -491,7 +451,18 @@ def main() -> None:
             res = carried
         if res is not None:
             rows.append(res)
+        else:
+            skipped_short.append({
+                "rank": item["rank"],
+                "ticker": item["ticker"],
+                "name": item["name"],
+                "market_cap_bn": item["market_cap_bn"],
+            })
         time.sleep(0.12)
+
+    for i, r in enumerate(rows, 1):
+        r["global_rank"] = r["rank"]
+        r["rank"] = i
 
     prev_tickers = set(prior_by_tk.keys())
     curr_tickers = {r["ticker"] for r in rows}
@@ -515,6 +486,7 @@ def main() -> None:
             "gate": "In Top 20 by Market Cap -> Below 21M SMA (ATR zone) -> Weekly CTM > Signal (up arrow)",
         },
         "membership_changes": {"added": added, "dropped": dropped},
+        "skipped_short_history": skipped_short,
         "counts": {
             "total": len(rows),
             "in_zone": sum(1 for r in rows if r["zone"] >= 1),

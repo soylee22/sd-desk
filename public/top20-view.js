@@ -153,10 +153,12 @@
       cardsHtml += `<div class="t20-picks-empty">All 20 mega-caps sit above their 21-month SMA. Hold cash or index default until a pullback enters zone.</div>`;
     }
 
-    const ipoCount = (state.data.counts && state.data.counts.ipo) || 0;
-    const ipoNote = ipoCount ? ` · ${ipoCount} recent IPO${ipoCount > 1 ? "s" : ""} (<21m history)` : "";
+    const skipped = state.data.skipped_short_history || [];
+    const skipNote = skipped.length
+      ? ` · Excluded (<21m history): ${skipped.map((s) => s.ticker).join(", ")}`
+      : "";
     const gen = state.data.generated_at ? state.data.generated_at.replace("T", " ").slice(0, 16) + " UTC" : "";
-    $("t20Meta").textContent = `${state.data.source || "Top 20"} · ${gen}${ipoNote}`;
+    $("t20Meta").textContent = `${state.data.source || "Top 20"} · ${gen}${skipNote}`;
 
     el.innerHTML = `
       <div class="t20-rules-box">
