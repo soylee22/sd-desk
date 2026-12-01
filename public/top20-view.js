@@ -11,7 +11,8 @@
     sortCol: "rank",     // rank | market_cap_bn | pct_sma | atr_dist | m_ctm | w_ctm | pct_200w
     sortDir: 1,
     selected: null,      // ticker
-    ctmTf: "weekly",     // weekly | monthly
+    ctmTf: "weekly",     // weekly (2Y) | monthly (5Y) — controls both panes together
+    hoverIdx: null,      // synced crosshair bar index across price & CTM panes
     bound: false,
   };
 
@@ -173,6 +174,7 @@
     el.querySelectorAll("[data-pick]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.selected = btn.dataset.pick;
+        state.hoverIdx = null;
         renderTable();
         renderPicksStrip();
         renderInspector();
@@ -233,6 +235,7 @@
     tbody.querySelectorAll(".t20-row").forEach((tr) => {
       tr.addEventListener("click", () => {
         state.selected = tr.dataset.tk;
+        state.hoverIdx = null;
         renderTable();
         renderPicksStrip();
         renderInspector();
@@ -261,13 +264,14 @@
         <span class="t20-act ${actionClass(r.action)}">${esc(r.action)}</span>
       </div>
       <div style="display:flex;align-items:center;gap:4px;">
-        <button type="button" class="tv-tool-btn ${state.ctmTf === "weekly" ? "active" : ""}" data-ctmtf="weekly">Weekly CTM</button>
-        <button type="button" class="tv-tool-btn ${state.ctmTf === "monthly" ? "active" : ""}" data-ctmtf="monthly">Monthly CTM</button>
+        <button type="button" class="tv-tool-btn ${state.ctmTf === "weekly" ? "active" : ""}" data-ctmtf="weekly">Weekly (2Y)</button>
+        <button type="button" class="tv-tool-btn ${state.ctmTf === "monthly" ? "active" : ""}" data-ctmtf="monthly">Monthly (5Y)</button>
       </div>
     `;
     head.querySelectorAll("[data-ctmtf]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.ctmTf = btn.dataset.ctmtf;
+        state.hoverIdx = null;
         renderInspector();
       });
     });
@@ -281,26 +285,95 @@
       <div class="t20-lvl"><span>200W SMA</span><strong>${fmtPx(r.sma200w, r.currency)}</strong></div>
     `;
 
+    drawSyncedCharts(r);
+  }
+
+  function getActiveSeries(r) {
+    return state.ctmTf === "weekly" ? r.weekly : r.monthly;
+  }
+
+  function formatAxisTick(dateStr, isWeekly) {
+    if (!dateStr) return "";
+    if (!isWeekly) return dateStr.slice(0, 4);
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const m = parseInt(dateStr.slice(5, 7), 10) - 1;
+    const yr = dateStr.slice(2, 4);
+    return `${months[m] || ""} '${yr}`;
+  }
+
+  function computeXTicks(dates, isWeekly) {
+    const n = dates.length;
+    if (n <= 1) return [0];
+    const idxs = [];
+    if (!isWeekly) {
+      for (let i = 0; i < n; i++) {
+        if (dates[i].endsWith("-01")) idxs.push(i);
+      }
+      if (!idxs.length || n - 1 - idxs[idxs.length - 1] >= 6) idxs.push(n - 1);
+    } else {
+      // Roughly 5 evenly spaced ticks aligned across both panes
+      const steps = 4;
+      for (let k = 0; k <= steps; k++) {
+        idxs.push(Math.round((k * (n - 1)) / steps));
+      }
+    }
+    return idxs;
+  }
+
+  function drawSyncedCharts(r) {
     drawPriceChart(r);
     drawCtmChart(r);
   }
 
+  function bindCrosshair(svg, r, n, W, padL, padR) {
+    const pw = W - padL - padR;
+    svg.onmousemove = (e) => {
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width) return;
+      const mx = ((e.clientX - rect.left) / rect.width) * W;
+      if (mx < padL || mx > W - padR) {
+        if (state.hoverIdx !== null) {
+          state.hoverIdx = null;
+          drawSyncedCharts(r);
+        }
+        return;
+      }
+      const idx = Math.max(0, Math.min(n - 1, Math.round(((mx - padL) / pw) * (n - 1))));
+      if (idx !== state.hoverIdx) {
+        state.hoverIdx = idx;
+        drawSyncedCharts(r);
+      }
+    };
+    svg.onmouseleave = () => {
+      if (state.hoverIdx !== null) {
+        state.hoverIdx = null;
+        drawSyncedCharts(r);
+      }
+    };
+  }
+
   function drawPriceChart(r) {
     const svg = $("t20PriceSvg");
-    if (!svg || !r.monthly || !r.monthly.t.length) return;
-    const m = r.monthly;
+    const isWeekly = state.ctmTf === "weekly";
+    const src = getActiveSeries(r);
+    if (!svg || !src || !src.t || !src.t.length) return;
     const W = 540, H = 220;
-    const pad = { l: 54, r: 14, t: 16, b: 24 };
+    const pad = { l: 54, r: 14, t: 20, b: 22 };
     const pw = W - pad.l - pad.r;
     const ph = H - pad.t - pad.b;
-    const n = m.t.length;
+    const n = src.t.length;
     const xOf = (i) => pad.l + (i / Math.max(1, n - 1)) * pw;
+
+    const smaArr = src.sma || [];
+    const z1Arr = src.z1 || [];
+    const z2Arr = src.z2 || [];
+    const z3Arr = src.z3 || [];
 
     const vals = [];
     for (let i = 0; i < n; i++) {
-      if (m.c[i] != null) vals.push(m.c[i]);
-      if (m.sma[i] != null) vals.push(m.sma[i]);
-      if (m.z2[i] != null) vals.push(m.z2[i]);
+      if (src.c[i] != null) vals.push(src.c[i]);
+      if (smaArr[i] != null) vals.push(smaArr[i]);
+      if (z2Arr[i] != null) vals.push(z2Arr[i]);
     }
     const yMin = Math.min(...vals) * 0.94;
     const yMax = Math.max(...vals) * 1.05;
@@ -328,62 +401,76 @@
     };
 
     let out = [];
-    // Grid
     for (let k = 0; k <= 4; k++) {
       const v = yMin + ((yMax - yMin) * k) / 4;
       const y = yOf(v);
       out.push(`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#262a34" stroke-width="1" />`);
-      out.push(`<text x="${pad.l - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8c8c8c" font-size="10.5">${v >= 100 ? v.toFixed(0) : v.toFixed(1)}</text>`);
-    }
-    // Year labels
-    for (let i = 0; i < n; i++) {
-      if (m.t[i].endsWith("-01") || i === n - 1) {
-        out.push(`<text x="${xOf(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#707070" font-size="10">${m.t[i].slice(0, 4)}</text>`);
-      }
+      out.push(`<text x="${pad.l - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8c8c8c" font-size="10.5">${v >= 1000 ? Math.round(v).toLocaleString("en-GB") : v >= 100 ? v.toFixed(0) : v.toFixed(1)}</text>`);
     }
 
-    // Shaded ATR accumulation zones below 21M SMA
-    const pZ1 = bandPath(m.sma, m.z1);
-    const pZ2 = bandPath(m.z1, m.z2);
-    const pZ3 = bandPath(m.z2, m.z3);
+    const xTicks = computeXTicks(src.t, isWeekly);
+    xTicks.forEach((i) => {
+      const x = xOf(i);
+      out.push(`<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="#1f232c" stroke-width="1" />`);
+      out.push(`<text x="${x.toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="#707070" font-size="10">${formatAxisTick(src.t[i], isWeekly)}</text>`);
+    });
+
+    const pZ1 = bandPath(smaArr, z1Arr);
+    const pZ2 = bandPath(z1Arr, z2Arr);
+    const pZ3 = bandPath(z2Arr, z3Arr);
     if (pZ1) out.push(`<path d="${pZ1}" fill="#22c55e" opacity="0.10" />`);
     if (pZ2) out.push(`<path d="${pZ2}" fill="#3b82f6" opacity="0.11" />`);
     if (pZ3) out.push(`<path d="${pZ3}" fill="#a855f7" opacity="0.11" />`);
 
-    // Zone lines
-    out.push(`<path d="${linePath(m.z1)}" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,3" opacity="0.65" />`);
-    out.push(`<path d="${linePath(m.z2)}" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3,3" opacity="0.55" />`);
-    out.push(`<path d="${linePath(m.sma)}" fill="none" stroke="#f59e0b" stroke-width="1.8" />`);
-    out.push(`<path d="${linePath(m.c)}" fill="none" stroke="#ffffff" stroke-width="2" />`);
+    out.push(`<path d="${linePath(z1Arr)}" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,3" opacity="0.65" />`);
+    out.push(`<path d="${linePath(z2Arr)}" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3,3" opacity="0.55" />`);
+    out.push(`<path d="${linePath(smaArr)}" fill="none" stroke="#f59e0b" stroke-width="1.8" />`);
+    out.push(`<path d="${linePath(src.c)}" fill="none" stroke="#ffffff" stroke-width="2" />`);
 
-    // Latest price dot
-    const lastY = yOf(r.price);
-    const lastX = xOf(n - 1);
-    const belowSma = r.sma21m != null && r.price < r.sma21m;
-    out.push(`<circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${belowSma ? "#22c55e" : "#ffffff"}" stroke="#000" stroke-width="1" />`);
-    const priceCaption = r.action === "IPO"
-      ? `Post-IPO daily close (${r.months_history || 0}m listed · needs 21m for SMA)`
-      : "Monthly Close (white) · 21M SMA (amber) · -1/-2/-3 ATR Zones";
-    out.push(`<text x="${pad.l + 6}" y="${pad.t + 10}" fill="#8c8c8c" font-size="10.5">${priceCaption}</text>`);
+    const hi = state.hoverIdx != null && state.hoverIdx < n ? state.hoverIdx : null;
+    const activeI = hi != null ? hi : n - 1;
+    const pxVal = src.c[activeI];
+    const smaVal = smaArr[activeI];
+    const pctVal = pxVal != null && smaVal != null && smaVal > 0 ? ((pxVal - smaVal) / smaVal) * 100 : null;
+
+    if (hi != null) {
+      const hx = xOf(hi);
+      out.push(`<line x1="${hx.toFixed(1)}" y1="${pad.t}" x2="${hx.toFixed(1)}" y2="${H - pad.b}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" opacity="0.75" />`);
+      if (pxVal != null) {
+        out.push(`<circle cx="${hx.toFixed(1)}" cy="${yOf(pxVal).toFixed(1)}" r="4" fill="#ffffff" stroke="#000" stroke-width="1.2" />`);
+      }
+      if (smaVal != null) {
+        out.push(`<circle cx="${hx.toFixed(1)}" cy="${yOf(smaVal).toFixed(1)}" r="3.2" fill="#f59e0b" stroke="#000" stroke-width="1" />`);
+      }
+    } else if (pxVal != null) {
+      const belowSma = smaVal != null && pxVal < smaVal;
+      out.push(`<circle cx="${xOf(n - 1).toFixed(1)}" cy="${yOf(pxVal).toFixed(1)}" r="3.5" fill="${belowSma ? "#22c55e" : "#ffffff"}" stroke="#000" stroke-width="1" />`);
+    }
+
+    const tfLabel = isWeekly ? "Weekly Close (2Y)" : "Monthly Close (5Y)";
+    const hdrTxt = hi != null
+      ? `${src.t[hi]} · Close ${fmtPx(pxVal, r.currency)} · 21M SMA ${fmtPx(smaVal, r.currency)} (${fmtSigned(pctVal, 1)})`
+      : `${tfLabel} (white) · 21M SMA (amber) · -1/-2/-3 ATR Zones`;
+    out.push(`<text x="${pad.l + 4}" y="${pad.t - 6}" fill="${hi != null ? "#ffffff" : "#8c8c8c"}" font-size="10.5" font-weight="${hi != null ? "600" : "400"}">${hdrTxt}</text>`);
 
     svg.innerHTML = out.join("");
+    bindCrosshair(svg, r, n, W, pad.l, pad.r);
   }
 
   function drawCtmChart(r) {
     const svg = $("t20CtmSvg");
     if (!svg) return;
     const isWeekly = state.ctmTf === "weekly";
-    const src = isWeekly ? r.weekly : r.monthly;
+    const src = getActiveSeries(r);
     const W = 540, H = 165;
-    if (!src || !src.t.length || !src.ctm.some((v) => v != null)) {
+    if (!src || !src.t || !src.t.length || !src.ctm.some((v) => v != null)) {
       svg.innerHTML = `
         <rect x="0" y="0" width="${W}" height="${H}" fill="#000000" />
-        <text x="${W / 2}" y="${H / 2 - 4}" text-anchor="middle" fill="#8c8c8c" font-size="12">Chande Trend Meter warming up (${r.months_history || 0} months listed)</text>
-        <text x="${W / 2}" y="${H / 2 + 14}" text-anchor="middle" fill="#707070" font-size="11">Requires 54 bars for full BB 12/24/36/48 + StdDev 48 calculation</text>
+        <text x="${W / 2}" y="${H / 2 - 4}" text-anchor="middle" fill="#8c8c8c" font-size="12">Chande Trend Meter warming up</text>
       `;
       return;
     }
-    const pad = { l: 54, r: 14, t: 18, b: 24 };
+    const pad = { l: 54, r: 14, t: 20, b: 22 };
     const pw = W - pad.l - pad.r;
     const ph = H - pad.t - pad.b;
     const n = src.t.length;
@@ -391,7 +478,6 @@
     const yOf = (v) => pad.t + ph - (Math.max(0, Math.min(100, v)) / 100) * ph;
 
     let out = [];
-    // Regime washes (80-100 strong up, 60-80 up, 20-60 base, 0-20 downtrend)
     out.push(`<rect x="${pad.l}" y="${yOf(100).toFixed(1)}" width="${pw}" height="${(yOf(80) - yOf(100)).toFixed(1)}" fill="#089981" opacity="0.11" />`);
     out.push(`<rect x="${pad.l}" y="${yOf(60).toFixed(1)}" width="${pw}" height="${(yOf(20) - yOf(60)).toFixed(1)}" fill="#f59e0b" opacity="0.06" />`);
     out.push(`<rect x="${pad.l}" y="${yOf(20).toFixed(1)}" width="${pw}" height="${(yOf(0) - yOf(20)).toFixed(1)}" fill="#f23645" opacity="0.12" />`);
@@ -402,9 +488,11 @@
       out.push(`<text x="${pad.l - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8c8c8c" font-size="10">${v}</text>`);
     });
 
-    // X labels (4 evenly spaced dates)
-    [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n - 1].forEach((i) => {
-      out.push(`<text x="${xOf(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#707070" font-size="10">${src.t[i].slice(0, 7)}</text>`);
+    const xTicks = computeXTicks(src.t, isWeekly);
+    xTicks.forEach((i) => {
+      const x = xOf(i);
+      out.push(`<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="#1f232c" stroke-width="1" />`);
+      out.push(`<text x="${x.toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="#707070" font-size="10">${formatAxisTick(src.t[i], isWeekly)}</text>`);
     });
 
     const linePath = (arr) => {
@@ -419,16 +507,30 @@
     out.push(`<path d="${linePath(src.sig)}" fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.85" />`);
     out.push(`<path d="${linePath(src.ctm)}" fill="none" stroke="#38bdf8" stroke-width="2" />`);
 
-    const obj = isWeekly ? r.w_ctm : r.m_ctm;
-    const latestCtm = obj && obj.value != null ? obj.value : null;
-    if (latestCtm != null) {
-      out.push(`<circle cx="${xOf(n - 1).toFixed(1)}" cy="${yOf(latestCtm).toFixed(1)}" r="3.5" fill="${ctmColor(latestCtm)}" stroke="#000" stroke-width="1" />`);
+    const hi = state.hoverIdx != null && state.hoverIdx < n ? state.hoverIdx : null;
+    const activeI = hi != null ? hi : n - 1;
+    const cVal = src.ctm[activeI];
+    const sVal = src.sig[activeI];
+    const dirArrow = cVal != null && sVal != null ? (cVal > sVal + 0.1 ? "↑" : cVal < sVal - 0.1 ? "↓" : "→") : "";
+
+    if (hi != null) {
+      const hx = xOf(hi);
+      out.push(`<line x1="${hx.toFixed(1)}" y1="${pad.t}" x2="${hx.toFixed(1)}" y2="${H - pad.b}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" opacity="0.75" />`);
+      if (cVal != null) {
+        out.push(`<circle cx="${hx.toFixed(1)}" cy="${yOf(cVal).toFixed(1)}" r="4" fill="${ctmColor(cVal)}" stroke="#000" stroke-width="1.2" />`);
+      }
+    } else if (cVal != null) {
+      out.push(`<circle cx="${xOf(n - 1).toFixed(1)}" cy="${yOf(cVal).toFixed(1)}" r="3.5" fill="${ctmColor(cVal)}" stroke="#000" stroke-width="1" />`);
     }
-    const label = isWeekly ? "Weekly CTM (18m tactical gate)" : "Monthly CTM (5y strategic regime)";
-    const statusTxt = latestCtm != null ? `${latestCtm.toFixed(0)} vs sig ${obj.signal != null ? obj.signal.toFixed(0) : "--"} (${obj.regime})` : "Insufficient history";
-    out.push(`<text x="${pad.l + 6}" y="${pad.t - 5}" fill="#dbdbdb" font-size="10.5" font-weight="600">${label}: ${statusTxt}</text>`);
+
+    const label = isWeekly ? "Weekly CTM (tactical gate)" : "Monthly CTM (strategic regime)";
+    const statusTxt = cVal != null
+      ? `${cVal.toFixed(0)} ${dirArrow} vs sig ${sVal != null ? sVal.toFixed(0) : "--"}`
+      : "No reading";
+    out.push(`<text x="${pad.l + 4}" y="${pad.t - 6}" fill="#dbdbdb" font-size="10.5" font-weight="600">${hi != null ? src.t[hi] + " · " : ""}${label}: ${statusTxt}</text>`);
 
     svg.innerHTML = out.join("");
+    bindCrosshair(svg, r, n, W, pad.l, pad.r);
   }
 
   function bind() {

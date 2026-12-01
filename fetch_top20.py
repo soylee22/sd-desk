@@ -390,10 +390,23 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
         "sig": [_clean_float(v, 1) for v in m_sig_s.reindex(m_tail.index)],
     }
 
-    w_tail = weekly.tail(78)
+    w_tail = weekly.tail(104)
+    # Project monthly 21M SMA and -1/-2/-3 ATR bands onto each weekly date (stepped like PineScript request.security("M"))
+    m_bands = pd.DataFrame({
+        "sma": sma_s,
+        "z1": sma_s - atr_s,
+        "z2": sma_s - 2.0 * atr_s,
+        "z3": sma_s - 3.0 * atr_s,
+    })
+    # Shift monthly index to month-start or ffill from prior completed month-end, then fill current live month with latest
+    w_bands = m_bands.reindex(m_bands.index.union(w_tail.index)).sort_index().ffill().bfill().reindex(w_tail.index)
     w_hist = {
         "t": [idx.strftime("%Y-%m-%d") for idx in w_tail.index],
         "c": [_clean_float(v, 2) for v in w_tail["Close"]],
+        "sma": [_clean_float(v, 2) for v in w_bands["sma"]],
+        "z1": [_clean_float(v, 2) for v in w_bands["z1"]],
+        "z2": [_clean_float(v, 2) for v in w_bands["z2"]],
+        "z3": [_clean_float(v, 2) for v in w_bands["z3"]],
         "ctm": [_clean_float(v, 1) for v in w_ctm_s.reindex(w_tail.index)],
         "sig": [_clean_float(v, 1) for v in w_sig_s.reindex(w_tail.index)],
     }
