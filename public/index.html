@@ -355,6 +355,9 @@
               <span class="tv-sep"></span>
               <button class="tv-tool-btn active" data-swda-calc="dca" title="Monthly payday contribution + optional gilt reserve">Monthly Payday</button>
               <button class="tv-tool-btn" data-swda-calc="lumpsum" title="Fresh lump sum: 100% below +1.5 SD, or 50/50 12m when stretched">Fresh Lump Sum</button>
+              <span class="tv-sep"></span>
+              <button class="tv-tool-btn" data-swda-rule="zones" title="Planner follows the zone rules: buy 100%, park in IGL5/CSH2, 50/50 lump staging">Zone Rules</button>
+              <button class="tv-tool-btn active" data-swda-rule="tilt" title="Planner sends new money to the sleeve below the tilt target (base - 10 x Z)">Tilt Target</button>
             </div>
             <div class="tv-subbar-group">
               <button class="tv-tool-btn active" data-swda-hyst="dual" title="Anti-whipsaw: enter Caution >= +1.50 SD, exit <= +0.50 SD (checked 1st trading day monthly)">Dual Hysteresis</button>
@@ -401,14 +404,16 @@
                     <label><span>Monthly Contribution (£)</span><span id="swdaMonthlyFmt">£1,000</span></label>
                     <input type="number" id="swdaMonthly" value="1000" min="0" step="100" />
                   </div>
-                  <div class="field">
-                    <label><span>Existing Parked IGL5 / CSH2 Reserve (£)</span></label>
-                    <input type="number" id="swdaReserve" value="0" min="0" step="500" />
+                  <div id="swdaZoneOnly">
+                    <div class="field">
+                      <label><span>Existing Parked IGL5 / CSH2 Reserve (£)</span></label>
+                      <input type="number" id="swdaReserve" value="0" min="0" step="500" />
+                    </div>
+                    <label class="checkbox-row">
+                      <input type="checkbox" id="swdaUseCaution" checked />
+                      <span>Enable optional gilt caution park when Z &gt;= +1.50 SD</span>
+                    </label>
                   </div>
-                  <label class="checkbox-row">
-                    <input type="checkbox" id="swdaUseCaution" checked />
-                    <span>Enable optional gilt caution park when Z &gt;= +1.50 SD</span>
-                  </label>
                 </div>
 
                 <div id="swdaLsInputs" style="display:none;">
@@ -447,6 +452,34 @@
                     <div><strong>4. Hot lump-sum guardrail:</strong> Never hold a lump sum 100% in cash waiting indefinitely for Z &lt;= 0.0. When stretched (&gt;= +1.5 SD), put 50% in immediately and drip 50% over 12 months (sweeping early if Z &lt;= 0.0 hits first).</div>
                   </div>
                 </div>
+
+                <div class="tv-sec-title" style="margin-top:16px;">Stock / Bond Tilt Target (Base - 10 x Z)</div>
+                <div class="field">
+                  <label><span>Stocks Held Now (£)</span><span id="swdaTiltStocksFmt">£80,000</span></label>
+                  <input type="number" id="swdaTiltStocks" value="80000" min="0" step="1000" />
+                </div>
+                <div class="field">
+                  <label><span>Bonds Held Now (£)</span><span id="swdaTiltBondsFmt">£20,000</span></label>
+                  <input type="number" id="swdaTiltBonds" value="20000" min="0" step="1000" />
+                </div>
+                <div class="field">
+                  <label><span>Base Stock Share at Z = 0 (%)</span><span id="swdaTiltBaseFmt">80%</span></label>
+                  <input type="number" id="swdaTiltBase" value="80" min="40" max="100" step="5" />
+                </div>
+                <div class="formula-strip" id="swdaTiltTag">Loading tilt target...</div>
+                <div class="alloc-bar" id="swdaTiltBar"></div>
+                <table class="tv-table">
+                  <thead>
+                    <tr>
+                      <th>Sleeve</th>
+                      <th class="num-r">Target %</th>
+                      <th class="num-r">Target (£)</th>
+                      <th class="num-r">Change (£)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="swdaTiltBody"></tbody>
+                </table>
+                <div class="swda-rule-box" id="swdaTiltNote"></div>
               </div>
             </div>
           </div>

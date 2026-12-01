@@ -9,11 +9,30 @@
     windowKey: "2500",   // "2500" (10Y Roll, recommended) | "1250" (5Y Roll) | "max" (Max)
     calcMode: "dca",     // "dca" (Monthly Payday + Reserve) | "lumpsum" (Fresh Lump Sum 100% vs 50/50 12m)
     hysteresis: "dual",  // "dual" (anti-whipsaw monthly state) | "live" (live Z preview)
+    rule: "tilt",        // "tilt" (new money to the sleeve below the tilt target) | "zones" (zone rules)
     chart: null,
     bound: false,
   };
 
   const $ = (id) => document.getElementById(id);
+
+  // Per-browser memory for the planner inputs. Storage can be blocked, so every access is guarded.
+  const STORE_KEY = "sdDeskSwdaPlanner";
+  const SAVED_IDS = ["swdaTiltStocks", "swdaTiltBonds", "swdaTiltBase", "swdaMonthly", "swdaLump"];
+  function loadSaved() {
+    try {
+      const s = JSON.parse(root.localStorage.getItem(STORE_KEY) || "{}");
+      SAVED_IDS.forEach((id) => { if (s[id] !== undefined && $(id)) $(id).value = s[id]; });
+      if (s.rule === "tilt" || s.rule === "zones") ui.rule = s.rule;
+    } catch (e) { /* storage unavailable: keep defaults */ }
+  }
+  function saveInputs() {
+    try {
+      const s = { rule: ui.rule };
+      SAVED_IDS.forEach((id) => { if ($(id)) s[id] = $(id).value; });
+      root.localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    } catch (e) { /* storage unavailable */ }
+  }
   const fmtGbp0 = (v) => {
     const n = Math.round(Number(v || 0));
     return (n < 0 ? "-£" : "£") + Math.abs(n).toLocaleString("en-GB");
@@ -139,12 +158,68 @@
     }, preserveZoom);
   }
 
+  // Tilt planner: send new money to the sleeve below the tilt target first, the rest to the other sleeve.
+  // Any gap the new money cannot close waits for the yearly (December) rebalance, as in the backtest.
+  function renderTiltCalculator(sig, isLs) {
+    const base = Math.max(40, Math.min(100, Number($("swdaTiltBase")?.value) || 80));
+    const S = Math.max(0, Number($("swdaTiltStocks")?.value) || 0);
+    const B = Math.max(0, Number($("swdaTiltBonds")?.value) || 0);
+    const N = isLs ? Math.max(0, Number($("swdaLump")?.value) || 0) : Math.max(0, Number($("swdaMonthly")?.value) || 0);
+    if (isLs && $("swdaLumpFmt")) $("swdaLumpFmt").textContent = fmtGbp0(N);
+    if (!isLs && $("swdaMonthlyFmt")) $("swdaMonthlyFmt").textContent = fmtGbp0(N);
+
+    // Payday uses the monthly check Z. A lump sum goes in now, so it uses the live Z.
+    const z = isLs ? sig.zLive : Number(sig.win.last_check_z || 0);
+    const t = tiltTarget(z, base) / 100;
+    const T = S + B + N;
+    const buyS = Math.max(0, Math.min(N, t * T - S));
+    const buyB = N - buyS;
+    const gap = t * T - (S + buyS); // + = stocks still under target, - = over target
+    const eqPct = N > 0 ? (buyS / N) * 100 : 0;
+    const bdPct = N > 0 ? (buyB / N) * 100 : 0;
+    const zSrc = isLs ? `live Z ${fmtZ(z)}` : `${sig.win.last_check_date || "--"} check Z ${fmtZ(z)}`;
+
+    let gapTxt = "On target after this money";
+    if (gap > 1) gapTxt = `Stocks still ${fmtGbp0(gap)} under target: the December rebalance moves it from bonds`;
+    else if (gap < -1) gapTxt = `Stocks ${fmtGbp0(-gap)} over target: the December rebalance moves it to bonds`;
+
+    if ($("swdaEffTag")) {
+      $("swdaEffTag").textContent = `Tilt target ${(t * 100).toFixed(1)}% stocks (${zSrc}): put ${fmtGbp0(buyS)} in SWDA and ${fmtGbp0(buyB)} in bonds · ${gapTxt}`;
+    }
+    if ($("swdaAllocBar")) {
+      const segs = [];
+      if (eqPct > 0.1) segs.push(`<div class="alloc-seg" style="width:${eqPct.toFixed(1)}%;background:#38BDF8;" title="SWDA: ${eqPct.toFixed(1)}%"></div>`);
+      if (bdPct > 0.1) segs.push(`<div class="alloc-seg" style="width:${bdPct.toFixed(1)}%;background:#a78bfa;" title="Bonds: ${bdPct.toFixed(1)}%"></div>`);
+      $("swdaAllocBar").innerHTML = segs.join("");
+    }
+    if ($("swdaCalcBody")) {
+      $("swdaCalcBody").innerHTML = `
+        <tr>
+          <td><span class="sym-dot" style="margin-right:7px;background:#38BDF8"></span><strong style="color:#fff">SWDA / VWRP / VALL</strong><div style="font-size:11px;color:var(--tv-dim);margin-left:15px;">Holds ${fmtGbp0(S)} now · target ${fmtGbp0(t * T)} after this money</div></td>
+          <td class="num-r" style="font-weight:700;color:#fff;">${eqPct.toFixed(1)}%</td>
+          <td class="num-r up" style="font-weight:700;">${fmtGbp0(buyS)}</td>
+        </tr>
+        <tr>
+          <td><span class="sym-dot" style="margin-right:7px;background:#a78bfa"></span><strong style="color:#fff">Bonds (VGGS / IBTM)</strong><div style="font-size:11px;color:var(--tv-dim);margin-left:15px;">Holds ${fmtGbp0(B)} now · target ${fmtGbp0((1 - t) * T)} after this money</div></td>
+          <td class="num-r" style="font-weight:700;color:#fff;">${bdPct.toFixed(1)}%</td>
+          <td class="num-r" style="font-weight:700;color:var(--tv-text);">${fmtGbp0(buyB)}</td>
+        </tr>
+      `;
+    }
+  }
+
   function renderCalculator(sig) {
     const isLs = ui.calcMode === "lumpsum";
     const dcaBox = $("swdaDcaInputs");
     const lsBox = $("swdaLsInputs");
     if (dcaBox) dcaBox.style.display = isLs ? "none" : "block";
     if (lsBox) lsBox.style.display = isLs ? "block" : "none";
+    const zoneOnly = $("swdaZoneOnly");
+    if (zoneOnly) zoneOnly.style.display = ui.rule === "tilt" ? "none" : "block";
+    if (ui.rule === "tilt") {
+      renderTiltCalculator(sig, isLs);
+      return;
+    }
 
     let eqNow = 0;
     let parkNow = 0;
@@ -229,6 +304,72 @@
     }
   }
 
+  // Stock/bond tilt: target stock share = base - 10 x Z, kept within [base - 20, min(base + 15, 100)].
+  // The decision uses the last monthly check Z. The live Z shows where the next check would put the target.
+  function tiltTarget(z, base) {
+    const lo = base - 20;
+    const hi = Math.min(base + 15, 100);
+    return Math.max(lo, Math.min(hi, base - 10 * Number(z || 0)));
+  }
+
+  function renderTilt(sig) {
+    const S = Math.max(0, Number($("swdaTiltStocks")?.value) || 0);
+    const B = Math.max(0, Number($("swdaTiltBonds")?.value) || 0);
+    const value = S + B;
+    const base = Math.max(40, Math.min(100, Number($("swdaTiltBase")?.value) || 80));
+    if ($("swdaTiltStocksFmt")) $("swdaTiltStocksFmt").textContent = fmtGbp0(S);
+    if ($("swdaTiltBondsFmt")) $("swdaTiltBondsFmt").textContent = fmtGbp0(B);
+    if ($("swdaTiltBaseFmt")) $("swdaTiltBaseFmt").textContent = `${base}%`;
+    const curPct = value > 0 ? (S / value) * 100 : 0;
+    const fmtChg = (v) => (Math.abs(v) < 1 ? "£0" : (v > 0 ? "+" : "-") + fmtGbp0(Math.abs(v)));
+
+    const zCheck = Number(sig.win.last_check_z || 0);
+    const eqPct = tiltTarget(zCheck, base);
+    const livePct = tiltTarget(sig.zLive, base);
+    const bdPct = 100 - eqPct;
+    const winLabel = ui.windowKey === "2500" ? "10Y Roll" : (ui.windowKey === "1250" ? "5Y Roll" : "Max");
+
+    if ($("swdaTiltTag")) {
+      $("swdaTiltTag").textContent = `${winLabel} check ${sig.win.last_check_date || "--"}: Z ${fmtZ(zCheck)} gives ${eqPct.toFixed(1)}% stocks / ${bdPct.toFixed(1)}% bonds · You hold ${curPct.toFixed(1)}% stocks · Live Z ${fmtZ(sig.zLive)} gives ${livePct.toFixed(1)}% stocks at the next check`;
+    }
+    if ($("swdaTiltBar")) {
+      $("swdaTiltBar").innerHTML =
+        `<div class="alloc-seg" style="width:${eqPct.toFixed(1)}%;background:#38BDF8;" title="Stocks: ${eqPct.toFixed(1)}%"></div>` +
+        (bdPct > 0.1 ? `<div class="alloc-seg" style="width:${bdPct.toFixed(1)}%;background:#a78bfa;" title="Bonds: ${bdPct.toFixed(1)}%"></div>` : "");
+    }
+    if ($("swdaTiltBody")) {
+      $("swdaTiltBody").innerHTML = `
+        <tr>
+          <td><span class="sym-dot" style="margin-right:7px;background:#38BDF8"></span><strong style="color:#fff">Stocks (SWDA, or WDGA hedged)</strong><div style="font-size:11px;color:var(--tv-dim);margin-left:15px;">Range ${base - 20}% to ${Math.min(base + 15, 100)}%</div></td>
+          <td class="num-r" style="font-weight:700;color:#fff;">${eqPct.toFixed(1)}%</td>
+          <td class="num-r up" style="font-weight:700;">${fmtGbp0(value * eqPct / 100)}</td>
+          <td class="num-r" style="font-weight:700;color:#fff;">${fmtChg(value * eqPct / 100 - S)}</td>
+        </tr>
+        <tr>
+          <td><span class="sym-dot" style="margin-right:7px;background:#a78bfa"></span><strong style="color:#fff">Bonds (VGGS with SWDA, or IBTM with WDGA)</strong><div style="font-size:11px;color:var(--tv-dim);margin-left:15px;">The rest of the portfolio</div></td>
+          <td class="num-r" style="font-weight:700;color:#fff;">${bdPct.toFixed(1)}%</td>
+          <td class="num-r" style="font-weight:700;color:var(--tv-text);">${fmtGbp0(value * bdPct / 100)}</td>
+          <td class="num-r" style="font-weight:700;color:#fff;">${fmtChg(value * bdPct / 100 - B)}</td>
+        </tr>
+      `;
+    }
+    if ($("swdaTiltNote")) {
+      const warn = ui.windowKey === "2500"
+        ? ""
+        : `<div style="color:#f59e0b;font-weight:600;"><strong>Window warning:</strong> the backtest supports only the 10Y Roll line. The ${winLabel} line lost against a fixed mix in the backtest.</div>`;
+      $("swdaTiltNote").innerHTML = `
+        <strong>How the tilt ran in the backtest</strong>
+        <div class="swda-rule-list">
+          ${warn}
+          <div><strong>1. Rule:</strong> each month, set the stock target to base - 10 x Z (80% base: 60% to 95%). Send each payment to the sleeve below its target (the planner does this in Tilt Target mode). Rebalance to the target once a year, in December: the Change column shows that trade.</div>
+          <div><strong>2. Result, 1982 to 2026:</strong> 25 rolling 20-year windows, against a fixed mix at the tilt's own average stock share. WDGA + IBTM on the 10Y line: +0.63pp a year, ahead in 72% of windows. SWDA + VGGS on the 10Y line: -0.09pp a year, ahead in 52%. The 5Y and expanding lines lost in both setups.</div>
+          <div><strong>3. Cost:</strong> the tilt adds stocks while Z stays low in a long bear market, so its worst fall was deeper than the matched fixed mix (for example -37% against -31%).</div>
+          <div><strong>4. Scope:</strong> backtest on world index data from 1972 (research/dca_routing.py). SWDA's own line starts in 2009, so one SD here is a smaller price gap than in the test.</div>
+        </div>
+      `;
+    }
+  }
+
   function render(preserveZoom) {
     const data = root.SD_DESK_DATA_LIVE ? root.SD_DESK_DATA_LIVE() : root.SD_DESK_DATA;
     const swdaData = data && data.swda_signals;
@@ -277,7 +418,10 @@
       const pendHtml = sig.pendingSwitch
         ? `<div style="margin-top:4px;color:#34d399;font-weight:600;">${sig.pendingSwitch}</div>`
         : "";
-      actionBanner.innerHTML = `<strong style="color:#fff;">Guidance:</strong> ${sig.actionCopy}${pendHtml}`;
+      const tiltHtml = ui.rule === "tilt"
+        ? `<div style="margin-top:4px;color:#a78bfa;font-weight:600;">Planner is in Tilt Target mode: new money follows the tilt target, not the zone guidance above. Switch to Zone Rules to use the zones.</div>`
+        : "";
+      actionBanner.innerHTML = `<strong style="color:#fff;">Guidance:</strong> ${sig.actionCopy}${pendHtml}${tiltHtml}`;
     }
 
     const swBody = $("swdaSwitchBody");
@@ -303,6 +447,7 @@
 
     renderChart(swdaData, preserveZoom);
     renderCalculator(sig);
+    renderTilt(sig);
   }
 
   function bind() {
@@ -336,18 +481,31 @@
       });
     });
 
-    document.querySelectorAll("[data-swda-lump]").forEach((b) => {
+    loadSaved();
+    document.querySelectorAll("[data-swda-rule]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.swdaRule === ui.rule);
       b.addEventListener("click", () => {
-        if ($("swdaLump")) $("swdaLump").value = b.dataset.swdaLump;
+        document.querySelectorAll("[data-swda-rule]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        ui.rule = b.dataset.swdaRule;
+        saveInputs();
         render(true);
       });
     });
 
-    ["swdaMonthly", "swdaReserve", "swdaUseCaution", "swdaLump"].forEach((id) => {
+    document.querySelectorAll("[data-swda-lump]").forEach((b) => {
+      b.addEventListener("click", () => {
+        if ($("swdaLump")) $("swdaLump").value = b.dataset.swdaLump;
+        saveInputs();
+        render(true);
+      });
+    });
+
+    ["swdaMonthly", "swdaReserve", "swdaUseCaution", "swdaLump", "swdaTiltStocks", "swdaTiltBonds", "swdaTiltBase"].forEach((id) => {
       const el = $(id);
       if (el) {
-        el.addEventListener("input", () => render(true));
-        el.addEventListener("change", () => render(true));
+        el.addEventListener("input", () => { saveInputs(); render(true); });
+        el.addEventListener("change", () => { saveInputs(); render(true); });
       }
     });
 
