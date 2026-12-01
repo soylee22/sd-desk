@@ -66,6 +66,9 @@
     scan: {
       index: "ALL", q: "", sector: "", rmin: 0.7, lookback: "2500", scale: "log",
       zones: new Set(), sort: "z", dir: 1, shown: 300,
+      // Tick-box filters. Each set holds the values the viewer unticked.
+      f: { kind: new Set(), type: new Set(), venue: new Set(), cls: new Set(),
+           hideHedged: false, hideEsg: false, minYears: 0 },
     },
   };
   let lastScanRows = [];
@@ -467,6 +470,7 @@
     { key: "name", label: "Name" },
     { key: "index", label: "Index" },
     { key: "sector", label: "Sector / type" },
+    { key: "hist", label: "History", num: true },
     { key: "z", label: "Live Z", num: true },
     { key: "dz", label: "ΔZ", num: true },
     { key: "strip", label: "Channel Strip", nosort: true },
@@ -482,10 +486,116 @@
     return tupleToBlock(row[F[statKey(state.scan)]], SF);
   }
 
+  /* Row characteristics for the History column and the tick-box filters */
+  const YEAR_MS = 365.25 * 86400000;
+  function histYears(row) {
+    const F = state.stocks._F;
+    const a = Date.parse(row[F.w0]);
+    const b = Date.parse(row[F.w1]);
+    return Number.isFinite(a) && Number.isFinite(b) ? (b - a) / YEAR_MS : null;
+  }
+  function kindOf(row) {
+    const k = row[state.stocks._F.kind];
+    return k === "ETF" ? "ETF" : k === "IT" ? "Trust" : "Stock";
+  }
+  function venueOf(row) {
+    const t = String(row[state.stocks._F.ticker]);
+    const dot = t.lastIndexOf(".");
+    const suf = dot > 0 ? t.slice(dot + 1).toUpperCase() : "";
+    if (suf === "L") return "London";
+    if (suf === "T") return "Tokyo";
+    if (["DE", "AS", "PA", "MI", "SW", "MC", "BR", "HE", "IR", "LS", "VI", "F"].indexOf(suf) >= 0) return "Europe";
+    return suf ? "Other" : "US";
+  }
+  function classOf(row) {
+    if (kindOf(row) !== "ETF") return null;
+    const n = String(row[state.stocks._F.name]);
+    if (/\(acc\)|\bacc\b|accumulat/i.test(n)) return "Accumulating";
+    if (/\(dist\)|\bdist\b|distribut|\(inc\)|\(dis\)/i.test(n)) return "Distributing";
+    return "Not stated";
+  }
+  const isHedged = (row) => /hedged/i.test(String(row[state.stocks._F.name]));
+  const isEsg = (row) => /\b(esg|sri|paris|pab|ctb|climate|screened|sustainab|responsible|low carbon|social|green)/i.test(String(row[state.stocks._F.name]));
+
+  function passFilters(row) {
+    const f = state.scan.f;
+    const kind = kindOf(row);
+    if (f.kind.has(kind)) return false;
+    if (kind !== "Stock" && f.type.has(row[state.stocks._F.sector])) return false;
+    if (f.venue.has(venueOf(row))) return false;
+    const cls = classOf(row);
+    if (cls && f.cls.has(cls)) return false;
+    if (f.hideHedged && kind !== "Stock" && isHedged(row)) return false;
+    if (f.hideEsg && kind !== "Stock" && isEsg(row)) return false;
+    if (f.minYears > 0) {
+      const y = histYears(row);
+      if (y == null || y < f.minYears) return false;
+    }
+    return true;
+  }
+  function activeFilterCount() {
+    const f = state.scan.f;
+    return f.kind.size + f.type.size + f.venue.size + f.cls.size
+      + (f.hideHedged ? 1 : 0) + (f.hideEsg ? 1 : 0) + (f.minYears > 0 ? 1 : 0);
+  }
+
+  function tabRows() {
+    const F = state.stocks._F;
+    return state.stocks.rows.filter((row) => state.scan.index === "ALL" || row[F.index] === state.scan.index);
+  }
+
+  function renderFilters() {
+    const host = $("scanFilters");
+    const btn = $("scanFilterBtn");
+    if (!host || !btn) return;
+    const n = activeFilterCount();
+    btn.innerHTML = `Filters${n ? ` <span class="gv-count">${n}</span>` : ""}`;
+    btn.classList.toggle("active", n > 0);
+    if (host.hidden) return;
+    const rows = tabRows();
+    const f = state.scan.f;
+    const tally = (fn) => {
+      const m = new Map();
+      rows.forEach((r) => { const v = fn(r); if (v != null) m.set(v, (m.get(v) || 0) + 1); });
+      return m;
+    };
+    const group = (title, key, counts, order) => {
+      const vals = (order || Array.from(counts.keys()).sort()).filter((v) => counts.has(v));
+      if (vals.length < 2 && !(vals.length === 1 && f[key].has(vals[0]))) return "";
+      return `<fieldset class="gv-fgroup"><legend>${title}</legend>${vals.map((v) =>
+        `<label class="gv-fopt"><input type="checkbox" data-fgroup="${key}" data-fval="${esc(v)}"${f[key].has(v) ? "" : " checked"}> ${esc(v)} <span class="gv-fn">${counts.get(v)}</span></label>`).join("")}</fieldset>`;
+    };
+    const funds = rows.filter((r) => kindOf(r) !== "Stock");
+    const typeCounts = new Map();
+    funds.forEach((r) => { const v = r[state.stocks._F.sector]; if (v) typeCounts.set(v, (typeCounts.get(v) || 0) + 1); });
+    host.innerHTML = `
+      <div class="gv-fgrid">
+        ${group("Kind", "kind", tally(kindOf), ["Stock", "ETF", "Trust"])}
+        ${funds.length ? group("Fund type", "type", typeCounts) : ""}
+        ${group("Listing", "venue", tally(venueOf), ["London", "Europe", "US", "Tokyo", "Other"])}
+        ${group("ETF share class", "cls", tally(classOf), ["Accumulating", "Distributing", "Not stated"])}
+        <fieldset class="gv-fgroup"><legend>Fund features</legend>
+          <label class="gv-fopt"><input type="checkbox" data-fflag="hideHedged"${f.hideHedged ? " checked" : ""}> Hide currency-hedged <span class="gv-fn">${funds.filter(isHedged).length}</span></label>
+          <label class="gv-fopt"><input type="checkbox" data-fflag="hideEsg"${f.hideEsg ? " checked" : ""}> Hide ESG / screened / climate <span class="gv-fn">${funds.filter(isEsg).length}</span></label>
+        </fieldset>
+        <fieldset class="gv-fgroup"><legend>Data history</legend>
+          <select class="gv-input" id="scanMinHist" aria-label="Minimum data history">
+            ${[[0, "Any length"], [3, "3+ years"], [5, "5+ years"], [10, "10+ years"], [15, "15+ years"], [20, "20+ years"]].map(([v, l]) =>
+              `<option value="${v}"${f.minYears === v ? " selected" : ""}>${l}</option>`).join("")}
+          </select>
+        </fieldset>
+      </div>
+      <div class="gv-factions">
+        <button class="tv-tool-btn" type="button" data-fall="on">Tick all</button>
+        <button class="tv-tool-btn" type="button" data-freset>Reset filters</button>
+      </div>`;
+  }
+
   function scanBase() {
     const F = state.stocks._F;
     return state.stocks.rows.filter((row) => {
       if (state.scan.index !== "ALL" && row[F.index] !== state.scan.index) return false;
+      if (!passFilters(row)) return false;
       const b = scanBlock(row);
       if (!b) return false;
       return (b.r == null ? -2 : b.r) >= state.scan.rmin;
@@ -510,6 +620,7 @@
     const F = state.stocks._F;
     if (key === "ticker" || key === "name" || key === "index" || key === "sector") return row[F[key]];
     if (key === "close") return row[F.close];
+    if (key === "hist") return histYears(row);
     const b = scanBlock(row);
     return b ? b[key] : null;
   }
@@ -562,10 +673,19 @@
     }).join("");
   }
 
+  function histCell(row) {
+    const y = histYears(row);
+    if (y == null) return `<td class="num-r" style="color:var(--tv-dim)">-</td>`;
+    const since = String(row[state.stocks._F.w0]).slice(0, 4);
+    const col = y < 3 ? "var(--tv-amber)" : y < 5 ? "var(--tv-muted)" : "var(--tv-text)";
+    return `<td class="num-r" style="color:${col}" title="Weekly data from ${esc(row[state.stocks._F.w0])} to ${esc(row[state.stocks._F.w1])}">${y.toFixed(1)}y <span class="gv-since">${since}</span></td>`;
+  }
+
   function renderScanner() {
     const F = state.stocks._F;
     renderScanTabs();
     renderCrossings();
+    renderFilters();
     const base = scanBase();
     renderSectorOptions(base);
     renderChips(base);
@@ -598,6 +718,7 @@
         <td class="gv-nm" title="${esc(row[F.name])}">${esc(row[F.name])}${cross ? ` <span class="gv-tag gv-tag-cross">${esc(cross)}</span>` : ""}${weak ? ' <span class="gv-tag">weak fit</span>' : ""}</td>
         <td style="color:var(--tv-dim)">${esc(row[F.index])}</td>
         <td style="color:var(--tv-muted)" class="gv-nm" title="${esc(row[F.detail] || row[F.sector] || "")}">${esc(row[F.sector] || "-")}</td>
+        ${histCell(row)}
         <td class="num-r z-tag ${weak ? "" : zCls(b.z)}">${signed(b.z)} SD</td>
         <td class="num-r ${b.dz != null ? (b.dz >= 0 ? "up" : "dn") : ""}">${signed(b.dz)}</td>
         <td>${strip(b.z, -5, 5)}</td>
@@ -619,13 +740,15 @@
   function exportCsv() {
     if (!lastScanRows.length) return;
     const F = state.stocks._F;
-    const head = ["ticker", "name", "index", "kind", "sector", "detail", "currency", "window", "scale",
+    const head = ["ticker", "name", "index", "kind", "sector", "detail", "currency", "history_years", "data_from", "window", "scale",
       "sd_position", "delta_z", "pearson_r", "bars", "trend_pct_yr", "close", "mean_now", "mean_1y", "to_mean_1y_pct", "crossing"];
     const win = state.scan.lookback === "2500" ? "2500D" : "Max";
     const sc = state.scan.scale === "log" ? "Log" : "Lin";
     const lines = [head.join(",")].concat(lastScanRows.map((row) => {
       const b = scanBlock(row);
-      return [row[F.ticker], row[F.name], row[F.index], row[F.kind], row[F.sector], row[F.detail], row[F.currency], win, sc,
+      const hy = histYears(row);
+      return [row[F.ticker], row[F.name], row[F.index], row[F.kind], row[F.sector], row[F.detail], row[F.currency],
+        hy == null ? null : hy.toFixed(1), row[F.w0], win, sc,
         b.z, b.dz, b.r, b.n, b.trend_pct, row[F.close], b.mean_now, b.mean_1y, b.to_mean_1y_pct, row[F.cross]]
         .map((v) => (v == null ? "" : `"${String(v).replace(/"/g, '""')}"`)).join(",");
     }));
@@ -724,6 +847,37 @@
     });
     $("scanSector").addEventListener("change", (ev) => {
       state.scan.sector = ev.target.value;
+      state.scan.shown = 300;
+      renderScanner();
+    });
+    $("scanFilterBtn").addEventListener("click", () => {
+      const host = $("scanFilters");
+      host.hidden = !host.hidden;
+      $("scanFilterBtn").setAttribute("aria-expanded", String(!host.hidden));
+      renderFilters();
+    });
+    $("scanFilters").addEventListener("change", (ev) => {
+      const t = ev.target;
+      const f = state.scan.f;
+      if (t.dataset.fgroup) {
+        const set = f[t.dataset.fgroup];
+        if (t.checked) set.delete(t.dataset.fval); else set.add(t.dataset.fval);
+      } else if (t.dataset.fflag) {
+        f[t.dataset.fflag] = t.checked;
+      } else if (t.id === "scanMinHist") {
+        f.minYears = Number(t.value);
+      } else return;
+      state.scan.shown = 300;
+      renderScanner();
+    });
+    $("scanFilters").addEventListener("click", (ev) => {
+      const f = state.scan.f;
+      if (ev.target.closest("[data-fall]")) {
+        ["kind", "type", "venue", "cls"].forEach((k) => f[k].clear());
+      } else if (ev.target.closest("[data-freset]")) {
+        ["kind", "type", "venue", "cls"].forEach((k) => f[k].clear());
+        f.hideHedged = false; f.hideEsg = false; f.minYears = 0;
+      } else return;
       state.scan.shown = 300;
       renderScanner();
     });

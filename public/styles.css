@@ -1590,3 +1590,15 @@ body.sd-modal-lock { overflow: hidden; }
 .gv-kind { display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; line-height: 15px; vertical-align: 1px; }
 .gv-kind-etf { background: rgba(41, 98, 255, 0.18); color: #7aa2ff; }
 .gv-kind-it { background: rgba(245, 158, 11, 0.18); color: #f5b544; }
+
+/* Scanner tick-box filters and History column */
+.gv-filters { padding: 10px 12px 12px; border-bottom: 1px solid var(--tv-border); background: var(--tv-bg-hover); }
+.gv-filters[hidden] { display: none; }
+.gv-fgrid { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.gv-fgroup { border: none; margin: 0; padding: 0; min-width: 150px; }
+.gv-fgroup legend { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tv-dim); padding: 0 0 4px; }
+.gv-fopt { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--tv-text); padding: 2px 0; cursor: pointer; white-space: nowrap; }
+.gv-fopt input { accent-color: var(--tv-blue); margin: 0; }
+.gv-fn { color: var(--tv-dim); font-size: 11px; margin-left: auto; padding-left: 8px; }
+.gv-factions { display: flex; gap: 8px; margin-top: 10px; }
+.gv-since { color: var(--tv-dim); font-size: 10.5px; margin-left: 3px; }
