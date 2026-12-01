@@ -570,7 +570,7 @@
     }
   }
 
-  const GLOBAL_VIEWS = ["countries", "macro", "scanner", "dispatch"];
+  const GLOBAL_VIEWS = ["countries", "macro", "scanner", "top20", "dispatch"];
 
   function switchView(viewName, extraArg) {
     state.view = viewName;
@@ -583,6 +583,7 @@
       else if (viewName === "normalised") renderNormalised(true);
       else if (viewName === "lumpsum") renderSolver();
       else if (viewName === "swda" && window.SDSwda) window.SDSwda.render(false);
+      else if (viewName === "top20" && window.SDTop20) window.SDTop20.activate(false);
       else if (viewName === "dispatch" && window.SDDispatch) window.SDDispatch.activate(extraArg || null);
       else if (viewName === "portfolio") {
         if (!state.t212) syncT212(false);
@@ -705,6 +706,7 @@
           const resp = await fetch("./data/market_data.json?t=" + Date.now(), { cache: "no-store" });
           if (resp.ok) { state.data = await resp.json(); renderAll(false); }
         }
+        if (state.view === "top20" && window.SDTop20) await window.SDTop20.activate(true);
       } finally { btn.disabled = false; btn.textContent = "Refresh"; }
     });
 
@@ -774,6 +776,7 @@
     bindUI();
     if (window.SDGlobal) window.SDGlobal.bind();
     if (window.SDSwda) window.SDSwda.bind();
+    if (window.SDTop20) window.SDTop20.bind();
     if (window.SDDispatch) window.SDDispatch.bind();
     updateClock();
     setInterval(updateClock, 1000);
@@ -782,6 +785,7 @@
     const applyHashRoute = () => {
       const m = (location.hash || "").match(/^#dispatch(?:\/(\d{4}-\d{2}-\d{2}))?$/);
       if (m) switchView("dispatch", m[1] || null);
+      else if (location.hash === "#top20") switchView("top20");
     };
     window.addEventListener("hashchange", applyHashRoute);
     applyHashRoute();

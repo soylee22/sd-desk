@@ -1,0 +1,450 @@
+/* SD Desk Top 20 Rotation View: Global Top 20 Investable Market Cap + 21-Month SMA ATR Zones + Monthly/Weekly Chande Trend Meter (CTM). */
+(function (root) {
+  "use strict";
+
+  const DATA_URL = "./data/top20_sma.json";
+
+  const state = {
+    data: null,
+    loading: false,
+    filter: "all",       // all | zone | deploy | mag7
+    sortCol: "rank",     // rank | market_cap_bn | pct_sma | atr_dist | m_ctm | w_ctm | pct_200w
+    sortDir: 1,
+    selected: null,      // ticker
+    ctmTf: "weekly",     // weekly | monthly
+    bound: false,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function fmtPx(val, cur) {
+    if (val == null || !Number.isFinite(val)) return "--";
+    const sym = cur === "EUR" ? "€" : cur === "GBX" ? "" : cur === "CHF" ? "CHF " : cur === "DKK" ? "kr " : "$";
+    const suf = cur === "GBX" ? "p" : "";
+    return `${sym}${val.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${suf}`;
+  }
+
+  function fmtSigned(val, d) {
+    if (val == null || !Number.isFinite(val)) return "--";
+    return `${val >= 0 ? "+" : ""}${val.toFixed(d == null ? 1 : d)}%`;
+  }
+
+  function zoneClass(z) {
+    if (z === 4) return "t20-z4";
+    if (z === 3) return "t20-z3";
+    if (z === 2) return "t20-z2";
+    if (z === 1) return "t20-z1";
+    return "t20-z0";
+  }
+
+  function actionClass(act) {
+    if (act === "DEPLOY") return "t20-act-deploy";
+    if (act === "OVERRIDE") return "t20-act-override";
+    if (act === "WAIT") return "t20-act-wait";
+    return "t20-act-hold";
+  }
+
+  function ctmColor(v) {
+    if (v == null) return "#707070";
+    if (v >= 80) return "#089981";
+    if (v >= 60) return "#22c55e";
+    if (v >= 45) return "#eab308";
+    if (v >= 20) return "#f59e0b";
+    return "#f23645";
+  }
+
+  function renderCtmBadge(obj) {
+    if (!obj || obj.value == null) return `<span style="color:var(--tv-dim)">--</span>`;
+    const col = ctmColor(obj.value);
+    const arrow = obj.direction === "up"
+      ? ` <span style="color:#22c55e;font-weight:700;">&#8593;</span>`
+      : obj.direction === "down"
+        ? ` <span style="color:#f23645;font-weight:700;">&#8595;</span>`
+        : "";
+    return `<span style="color:${col};font-weight:600;">${Math.round(obj.value)}</span>${arrow}`;
+  }
+
+  async function ensureLoaded(force) {
+    if (state.data && !force) return state.data;
+    if (state.loading) return null;
+    state.loading = true;
+    const body = $("t20Body");
+    if (body && !state.data) {
+      body.innerHTML = `<tr><td colspan="12" style="padding:24px;text-align:center;color:var(--tv-muted);">Loading Top 20 21M SMA &amp; CTM scan...</td></tr>`;
+    }
+    try {
+      const resp = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      state.data = await resp.json();
+      if (!state.selected && state.data.rows && state.data.rows.length) {
+        state.selected = (state.data.picks && state.data.picks[0])
+          || (state.data.watching && state.data.watching[0])
+          || state.data.rows[0].ticker;
+      }
+    } catch (err) {
+      if (body) {
+        body.innerHTML = `<tr><td colspan="12" style="padding:24px;text-align:center;color:var(--tv-red);">Failed to load Top 20 data (${esc(err.message)}).</td></tr>`;
+      }
+    } finally {
+      state.loading = false;
+    }
+    return state.data;
+  }
+
+  function filteredRows() {
+    if (!state.data || !state.data.rows) return [];
+    let rows = state.data.rows.slice();
+    if (state.filter === "zone") rows = rows.filter((r) => r.zone >= 1);
+    else if (state.filter === "deploy") rows = rows.filter((r) => r.action === "DEPLOY" || r.action === "OVERRIDE");
+    else if (state.filter === "mag7") rows = rows.filter((r) => r.mag7);
+
+    const col = state.sortCol;
+    const dir = state.sortDir;
+    rows.sort((a, b) => {
+      const val = (r) => {
+        if (col === "m_ctm") return r.m_ctm && r.m_ctm.value != null ? r.m_ctm.value : 999;
+        if (col === "w_ctm") return r.w_ctm && r.w_ctm.value != null ? r.w_ctm.value : 999;
+        if (col === "pct_200w") return r.pct_200w != null ? r.pct_200w : 999;
+        return r[col] != null ? r[col] : 999;
+      };
+      return (val(a) - val(b)) * dir;
+    });
+    return rows;
+  }
+
+  function renderPicksStrip() {
+    const el = $("t20PicksStrip");
+    if (!el || !state.data) return;
+    const rowsByTk = new Map(state.data.rows.map((r) => [r.ticker, r]));
+    const picks = (state.data.picks || []).map((tk) => rowsByTk.get(tk)).filter(Boolean);
+    const watching = (state.data.watching || []).map((tk) => rowsByTk.get(tk)).filter(Boolean);
+
+    const makeCard = (r, kind) => `
+      <button type="button" class="t20-pick-card ${kind === "deploy" ? "deploy" : "watch"} ${state.selected === r.ticker ? "selected" : ""}" data-pick="${esc(r.ticker)}">
+        <div class="t20-pick-top">
+          <span class="t20-pick-tk">${esc(r.ticker)}${r.mag7 ? " &#9733;" : ""}</span>
+          <span class="t20-badge ${zoneClass(r.zone)}">${esc(r.signal)} · ${esc(r.sizing)}</span>
+        </div>
+        <div class="t20-pick-meta">
+          <span>${fmtSigned(r.pct_sma, 1)} vs 21M</span>
+          <span>M-CTM ${renderCtmBadge(r.m_ctm)}</span>
+          <span>W-CTM ${renderCtmBadge(r.w_ctm)}</span>
+        </div>
+      </button>
+    `;
+
+    let cardsHtml = "";
+    if (picks.length) {
+      cardsHtml += `<div class="t20-picks-label up">TONIGHT'S PICKS (${picks.length})</div>`;
+      cardsHtml += `<div class="t20-picks-cards">${picks.map((r) => makeCard(r, "deploy")).join("")}</div>`;
+    } else {
+      cardsHtml += `<div class="t20-picks-label dim">TONIGHT'S PICKS: NONE PASS STRICT GATE (IN ZONE + W-CTM &#8593;)</div>`;
+    }
+    if (watching.length) {
+      cardsHtml += `<div class="t20-picks-label warn">IN ZONE · WAITING FOR W-CTM &#8593; (${watching.length})</div>`;
+      cardsHtml += `<div class="t20-picks-cards">${watching.map((r) => makeCard(r, "watch")).join("")}</div>`;
+    }
+    if (!picks.length && !watching.length) {
+      cardsHtml += `<div class="t20-picks-empty">All 20 mega-caps sit above their 21-month SMA. Hold cash or index default until a pullback enters zone.</div>`;
+    }
+
+    const skipped = state.data.skipped_short_history || [];
+    const skipNote = skipped.length
+      ? `Backfilled past <21m history: ${skipped.map((s) => `${s.ticker} (#${s.rank})`).join(", ")}.`
+      : "";
+    const gen = state.data.generated_at ? state.data.generated_at.replace("T", " ").slice(0, 16) + " UTC" : "";
+    $("t20Meta").textContent = `${state.data.source || "Top 20"} · ${gen}${skipNote ? " · " + skipNote : ""}`;
+
+    el.innerHTML = `
+      <div class="t20-rules-box">
+        <div class="t20-rules-title">Decision Tree</div>
+        <div class="t20-rule-step"><span>1</span> In global Top 20 investable market cap (drop out = sell)</div>
+        <div class="t20-rule-step"><span>2</span> Price below 21M SMA (1x to 4x ATR zone sizing)</div>
+        <div class="t20-rule-step"><span>3</span> Weekly CTM &#8593; above 6W signal = DEPLOY (&#8595; = WAIT)</div>
+      </div>
+      <div class="t20-picks-wrap">${cardsHtml}</div>
+    `;
+
+    el.querySelectorAll("[data-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selected = btn.dataset.pick;
+        renderTable();
+        renderPicksStrip();
+        renderInspector();
+      });
+    });
+  }
+
+  function renderTable() {
+    const tbody = $("t20Body");
+    if (!tbody || !state.data) return;
+    const rows = filteredRows();
+    $("t20Count").textContent = `${rows.length} of ${state.data.rows.length} · ${state.data.counts.in_zone} in zone · ${state.data.counts.deploy} strict deploy`;
+
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="12" style="padding:20px;text-align:center;color:var(--tv-muted);">No stocks match the active filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows.map((r) => {
+      const sel = state.selected === r.ticker ? " selected" : "";
+      const pctCls = r.pct_sma < 0 ? "up" : "dim-num";
+      const chgCls = r.day_chg_pct >= 0 ? "up" : "dn";
+      const p200 = r.pct_200w != null ? fmtSigned(r.pct_200w, 1) : "--";
+      const p200Cls = r.pct_200w != null && r.pct_200w < 0 ? "up" : "dim-num";
+      return `
+        <tr class="t20-row${sel}" data-tk="${esc(r.ticker)}">
+          <td class="num-r" style="color:var(--tv-dim)">${r.rank}</td>
+          <td>
+            <div class="t20-sym-cell">
+              <strong style="color:var(--tv-white)">${esc(r.ticker)}</strong>
+              ${r.mag7 ? `<span class="t20-star" title="Magnificent 7">&#9733;</span>` : ""}
+              ${r.new_in_top20 ? `<span class="t20-new">NEW</span>` : ""}
+            </div>
+            <div class="t20-name-sub">${esc(r.name)} · ${esc(r.country)}</div>
+          </td>
+          <td class="num-r" style="color:var(--tv-muted)">$${Math.round(r.market_cap_bn || 0).toLocaleString("en-GB")}B</td>
+          <td class="num-r">
+            <div>${fmtPx(r.price, r.currency)}</div>
+            <div class="${chgCls}" style="font-size:10.5px;">${fmtSigned(r.day_chg_pct, 2)}</div>
+          </td>
+          <td class="num-r" style="color:var(--tv-muted)">${fmtPx(r.sma21m, r.currency)}</td>
+          <td class="num-r ${pctCls}" style="font-weight:600;">${fmtSigned(r.pct_sma, 1)}</td>
+          <td class="num-r" style="color:var(--tv-muted)">${r.atr_dist >= 0 ? "+" : ""}${r.atr_dist.toFixed(2)}</td>
+          <td><span class="t20-badge ${zoneClass(r.zone)}">${esc(r.signal)}</span> <span style="color:var(--tv-dim);font-size:11px;">${esc(r.sizing)}</span></td>
+          <td class="num-r">${renderCtmBadge(r.m_ctm)}</td>
+          <td class="num-r">${renderCtmBadge(r.w_ctm)}</td>
+          <td class="num-r ${p200Cls}">${p200}</td>
+          <td><span class="t20-act ${actionClass(r.action)}">${esc(r.action)}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    tbody.querySelectorAll(".t20-row").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        state.selected = tr.dataset.tk;
+        renderTable();
+        renderPicksStrip();
+        renderInspector();
+      });
+    });
+
+    // Update header sort indicators
+    document.querySelectorAll("#t20Head th[data-sort]").forEach((th) => {
+      th.classList.toggle("sort-asc", th.dataset.sort === state.sortCol && state.sortDir === 1);
+      th.classList.toggle("sort-desc", th.dataset.sort === state.sortCol && state.sortDir === -1);
+    });
+  }
+
+  function renderInspector() {
+    if (!state.data || !state.data.rows) return;
+    const r = state.data.rows.find((x) => x.ticker === state.selected) || state.data.rows[0];
+    if (!r) return;
+
+    const head = $("t20InspHead");
+    const levels = $("t20InspLevels");
+    head.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:#fff;font-size:15px;">${esc(r.ticker)}</strong>
+        <span style="color:var(--tv-muted);font-size:12px;">${esc(r.name)} · #${r.rank} · $${Math.round(r.market_cap_bn || 0).toLocaleString("en-GB")}B</span>
+        <span class="t20-badge ${zoneClass(r.zone)}">${esc(r.signal)} (${esc(r.sizing)})</span>
+        <span class="t20-act ${actionClass(r.action)}">${esc(r.action)}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;">
+        <button type="button" class="tv-tool-btn ${state.ctmTf === "weekly" ? "active" : ""}" data-ctmtf="weekly">Weekly CTM</button>
+        <button type="button" class="tv-tool-btn ${state.ctmTf === "monthly" ? "active" : ""}" data-ctmtf="monthly">Monthly CTM</button>
+      </div>
+    `;
+    head.querySelectorAll("[data-ctmtf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.ctmTf = btn.dataset.ctmtf;
+        renderInspector();
+      });
+    });
+
+    levels.innerHTML = `
+      <div class="t20-lvl"><span>Price</span><strong>${fmtPx(r.price, r.currency)}</strong></div>
+      <div class="t20-lvl"><span>21M SMA</span><strong style="color:#f59e0b">${fmtPx(r.sma21m, r.currency)}</strong></div>
+      <div class="t20-lvl"><span>-1 ATR (2x)</span><strong style="color:#38bdf8">${fmtPx(r.zone1, r.currency)}</strong></div>
+      <div class="t20-lvl"><span>-2 ATR (3x)</span><strong style="color:#a78bfa">${fmtPx(r.zone2, r.currency)}</strong></div>
+      <div class="t20-lvl"><span>-3 ATR (4x)</span><strong style="color:#f23645">${fmtPx(r.zone3, r.currency)}</strong></div>
+      <div class="t20-lvl"><span>200W SMA</span><strong>${fmtPx(r.sma200w, r.currency)}</strong></div>
+    `;
+
+    drawPriceChart(r);
+    drawCtmChart(r);
+  }
+
+  function drawPriceChart(r) {
+    const svg = $("t20PriceSvg");
+    if (!svg || !r.monthly || !r.monthly.t.length) return;
+    const m = r.monthly;
+    const W = 540, H = 220;
+    const pad = { l: 54, r: 14, t: 16, b: 24 };
+    const pw = W - pad.l - pad.r;
+    const ph = H - pad.t - pad.b;
+    const n = m.t.length;
+    const xOf = (i) => pad.l + (i / Math.max(1, n - 1)) * pw;
+
+    const vals = [];
+    for (let i = 0; i < n; i++) {
+      if (m.c[i] != null) vals.push(m.c[i]);
+      if (m.sma[i] != null) vals.push(m.sma[i]);
+      if (m.z2[i] != null) vals.push(m.z2[i]);
+    }
+    const yMin = Math.min(...vals) * 0.94;
+    const yMax = Math.max(...vals) * 1.05;
+    const yOf = (v) => pad.t + ph - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
+
+    const linePath = (arr) => {
+      let d = "";
+      for (let i = 0; i < n; i++) {
+        if (arr[i] == null) continue;
+        d += `${d ? "L" : "M"}${xOf(i).toFixed(1)},${yOf(arr[i]).toFixed(1)} `;
+      }
+      return d;
+    };
+
+    const bandPath = (topArr, botArr) => {
+      const top = [], bot = [];
+      for (let i = 0; i < n; i++) {
+        if (topArr[i] != null && botArr[i] != null) {
+          top.push(`${xOf(i).toFixed(1)},${yOf(topArr[i]).toFixed(1)}`);
+          bot.unshift(`${xOf(i).toFixed(1)},${yOf(botArr[i]).toFixed(1)}`);
+        }
+      }
+      if (top.length < 2) return "";
+      return `M${top.join(" L")} L${bot.join(" L")} Z`;
+    };
+
+    let out = [];
+    // Grid
+    for (let k = 0; k <= 4; k++) {
+      const v = yMin + ((yMax - yMin) * k) / 4;
+      const y = yOf(v);
+      out.push(`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#262a34" stroke-width="1" />`);
+      out.push(`<text x="${pad.l - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8c8c8c" font-size="10.5">${v >= 100 ? v.toFixed(0) : v.toFixed(1)}</text>`);
+    }
+    // Year labels
+    for (let i = 0; i < n; i++) {
+      if (m.t[i].endsWith("-01") || i === n - 1) {
+        out.push(`<text x="${xOf(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#707070" font-size="10">${m.t[i].slice(0, 4)}</text>`);
+      }
+    }
+
+    // Shaded ATR accumulation zones below 21M SMA
+    const pZ1 = bandPath(m.sma, m.z1);
+    const pZ2 = bandPath(m.z1, m.z2);
+    const pZ3 = bandPath(m.z2, m.z3);
+    if (pZ1) out.push(`<path d="${pZ1}" fill="#22c55e" opacity="0.10" />`);
+    if (pZ2) out.push(`<path d="${pZ2}" fill="#3b82f6" opacity="0.11" />`);
+    if (pZ3) out.push(`<path d="${pZ3}" fill="#a855f7" opacity="0.11" />`);
+
+    // Zone lines
+    out.push(`<path d="${linePath(m.z1)}" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,3" opacity="0.65" />`);
+    out.push(`<path d="${linePath(m.z2)}" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3,3" opacity="0.55" />`);
+    out.push(`<path d="${linePath(m.sma)}" fill="none" stroke="#f59e0b" stroke-width="1.8" />`);
+    out.push(`<path d="${linePath(m.c)}" fill="none" stroke="#ffffff" stroke-width="2" />`);
+
+    // Latest price dot
+    const lastY = yOf(r.price);
+    const lastX = xOf(n - 1);
+    out.push(`<circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${r.price < r.sma21m ? "#22c55e" : "#ffffff"}" stroke="#000" stroke-width="1" />`);
+    out.push(`<text x="${pad.l + 6}" y="${pad.t + 10}" fill="#8c8c8c" font-size="10.5">Monthly Close (white) · 21M SMA (amber) · -1/-2/-3 ATR Zones</text>`);
+
+    svg.innerHTML = out.join("");
+  }
+
+  function drawCtmChart(r) {
+    const svg = $("t20CtmSvg");
+    if (!svg) return;
+    const isWeekly = state.ctmTf === "weekly";
+    const src = isWeekly ? r.weekly : r.monthly;
+    if (!src || !src.t.length) return;
+    const W = 540, H = 165;
+    const pad = { l: 54, r: 14, t: 18, b: 24 };
+    const pw = W - pad.l - pad.r;
+    const ph = H - pad.t - pad.b;
+    const n = src.t.length;
+    const xOf = (i) => pad.l + (i / Math.max(1, n - 1)) * pw;
+    const yOf = (v) => pad.t + ph - (Math.max(0, Math.min(100, v)) / 100) * ph;
+
+    let out = [];
+    // Regime washes (80-100 strong up, 60-80 up, 20-60 base, 0-20 downtrend)
+    out.push(`<rect x="${pad.l}" y="${yOf(100).toFixed(1)}" width="${pw}" height="${(yOf(80) - yOf(100)).toFixed(1)}" fill="#089981" opacity="0.11" />`);
+    out.push(`<rect x="${pad.l}" y="${yOf(60).toFixed(1)}" width="${pw}" height="${(yOf(20) - yOf(60)).toFixed(1)}" fill="#f59e0b" opacity="0.06" />`);
+    out.push(`<rect x="${pad.l}" y="${yOf(20).toFixed(1)}" width="${pw}" height="${(yOf(0) - yOf(20)).toFixed(1)}" fill="#f23645" opacity="0.12" />`);
+
+    [0, 20, 60, 80, 100].forEach((v) => {
+      const y = yOf(v);
+      out.push(`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#262a34" stroke-width="1" stroke-dasharray="${v === 20 || v === 60 || v === 80 ? "2,3" : ""}" />`);
+      out.push(`<text x="${pad.l - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8c8c8c" font-size="10">${v}</text>`);
+    });
+
+    // X labels (4 evenly spaced dates)
+    [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n - 1].forEach((i) => {
+      out.push(`<text x="${xOf(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#707070" font-size="10">${src.t[i].slice(0, 7)}</text>`);
+    });
+
+    const linePath = (arr) => {
+      let d = "";
+      for (let i = 0; i < n; i++) {
+        if (arr[i] == null) continue;
+        d += `${d ? "L" : "M"}${xOf(i).toFixed(1)},${yOf(arr[i]).toFixed(1)} `;
+      }
+      return d;
+    };
+
+    out.push(`<path d="${linePath(src.sig)}" fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.85" />`);
+    out.push(`<path d="${linePath(src.ctm)}" fill="none" stroke="#38bdf8" stroke-width="2" />`);
+
+    const obj = isWeekly ? r.w_ctm : r.m_ctm;
+    const latestCtm = obj && obj.value != null ? obj.value : null;
+    if (latestCtm != null) {
+      out.push(`<circle cx="${xOf(n - 1).toFixed(1)}" cy="${yOf(latestCtm).toFixed(1)}" r="3.5" fill="${ctmColor(latestCtm)}" stroke="#000" stroke-width="1" />`);
+    }
+    const label = isWeekly ? "Weekly CTM (18m tactical gate)" : "Monthly CTM (5y strategic regime)";
+    const statusTxt = latestCtm != null ? `${latestCtm.toFixed(0)} vs sig ${obj.signal != null ? obj.signal.toFixed(0) : "--"} (${obj.regime})` : "Insufficient history";
+    out.push(`<text x="${pad.l + 6}" y="${pad.t - 5}" fill="#dbdbdb" font-size="10.5" font-weight="600">${label}: ${statusTxt}</text>`);
+
+    svg.innerHTML = out.join("");
+  }
+
+  function bind() {
+    if (state.bound) return;
+    state.bound = true;
+
+    document.querySelectorAll("[data-t20-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.t20Filter;
+        document.querySelectorAll("[data-t20-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll("#t20Head th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const col = th.dataset.sort;
+        if (state.sortCol === col) state.sortDir *= -1;
+        else {
+          state.sortCol = col;
+          state.sortDir = col === "market_cap_bn" || col === "atr_dist" ? -1 : 1;
+        }
+        renderTable();
+      });
+    });
+  }
+
+  async function activate(force) {
+    bind();
+    await ensureLoaded(Boolean(force));
+    if (!state.data) return;
+    renderPicksStrip();
+    renderTable();
+    renderInspector();
+  }
+
+  root.SDTop20 = { bind, activate };
+})(window);

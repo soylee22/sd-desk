@@ -53,6 +53,7 @@
         <button class="tv-tool-btn" data-view="countries">Countries</button>
         <button class="tv-tool-btn" data-view="macro">Macro</button>
         <button class="tv-tool-btn" data-view="scanner">Scanner</button>
+        <button class="tv-tool-btn" data-view="top20">Top 20</button>
         <button class="tv-tool-btn" data-view="dispatch">Dispatch</button>
       </div>
 
@@ -93,6 +94,9 @@
       </button>
       <button class="tv-rail-btn" data-view="scanner" title="Global Stock Channel Scanner">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/><path d="M8 11h6"/></svg>
+      </button>
+      <button class="tv-rail-btn" data-view="top20" title="Top 20 Rotation (21M SMA + CTM)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18h16"/><path d="M4 13c3-4 6-4 9-1s5-5 7-7"/><circle cx="13" cy="12" r="2"/></svg>
       </button>
       <button class="tv-rail-btn" data-view="dispatch" title="Daily Macro Dispatch">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/><path d="M19 8h1a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3"/><line x1="8" y1="9" x2="15" y2="9"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
@@ -607,7 +611,64 @@
           </div>
         </section>
 
-        <!-- VIEW 9: DAILY MACRO DISPATCH (FT-STYLE LONG-FORM ARCHIVE) -->
+        <!-- VIEW 9: TOP 20 ROTATION (21-MONTH SMA + ATR ZONES + CTM) -->
+        <section class="view-panel" id="view-top20">
+          <div class="tv-subbar">
+            <div class="tv-subbar-group">
+              <span style="color:var(--tv-white);font-weight:700;letter-spacing:0.03em;">TOP 20 · 21M SMA + CTM</span>
+              <span class="tv-sep"></span>
+              <button class="tv-tool-btn active" data-t20-filter="all">All 20</button>
+              <button class="tv-tool-btn" data-t20-filter="zone">In Zone (&lt;21M)</button>
+              <button class="tv-tool-btn" data-t20-filter="deploy">Strict Picks (W&#8593;)</button>
+              <button class="tv-tool-btn" data-t20-filter="mag7">Mag 7 &#9733;</button>
+            </div>
+            <div class="tv-subbar-group">
+              <span class="gv-count-tag" id="t20Count"></span>
+            </div>
+          </div>
+
+          <div class="t20-scroll">
+            <div class="t20-picks-strip" id="t20PicksStrip"></div>
+
+            <div class="t20-split">
+              <div class="t20-table-pane">
+                <table class="tv-table t20-table">
+                  <thead id="t20Head">
+                    <tr>
+                      <th class="num-r sortable" data-sort="rank">#</th>
+                      <th>Company</th>
+                      <th class="num-r sortable" data-sort="market_cap_bn">Cap</th>
+                      <th class="num-r">Price</th>
+                      <th class="num-r">21M SMA</th>
+                      <th class="num-r sortable" data-sort="pct_sma">% 21M</th>
+                      <th class="num-r sortable" data-sort="atr_dist">ATR</th>
+                      <th>Zone / Size</th>
+                      <th class="num-r sortable" data-sort="m_ctm" title="Monthly Chande Trend Meter (strategic regime)">M-CTM</th>
+                      <th class="num-r sortable" data-sort="w_ctm" title="Weekly Chande Trend Meter (tactical knife-catching gate)">W-CTM</th>
+                      <th class="num-r sortable" data-sort="pct_200w">% 200W</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="t20Body"></tbody>
+                </table>
+              </div>
+
+              <div class="t20-inspector">
+                <div class="t20-insp-head" id="t20InspHead"></div>
+                <div class="t20-insp-levels" id="t20InspLevels"></div>
+                <div class="t20-chart-box">
+                  <svg id="t20PriceSvg" viewBox="0 0 540 220" class="t20-svg"></svg>
+                </div>
+                <div class="t20-chart-box">
+                  <svg id="t20CtmSvg" viewBox="0 0 540 165" class="t20-svg"></svg>
+                </div>
+                <div class="t20-insp-foot" id="t20Meta"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 10: DAILY MACRO DISPATCH (FT-STYLE LONG-FORM ARCHIVE) -->
         <section class="view-panel" id="view-dispatch">
           <div class="tv-subbar">
             <div class="tv-subbar-group">
@@ -718,6 +779,7 @@
   <script src="./chart-modal.js"></script>
   <script src="./global-views.js"></script>
   <script src="./swda-view.js"></script>
+  <script src="./top20-view.js"></script>
   <script src="./dispatch-view.js"></script>
   <script src="./app.js"></script>
   <script src="./data-status.js"></script>
