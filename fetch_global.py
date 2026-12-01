@@ -600,16 +600,21 @@ def scan_universe(universe: list[dict[str, Any]], prior_z: dict[str, float],
         frames.update(got)
         print(f"  batch {i // BATCH_SIZE + 1}/{math.ceil(len(symbols) / BATCH_SIZE)}: "
               f"{len(got)}/{len(batch)} tickers returned bars")
-    missing = [t for t in symbols if t not in frames]
-    if missing and len(missing) < len(symbols):
-        # Yahoo drops some symbols under load. One slower retry pass picks most of them up.
-        time.sleep(5.0)
+    # Yahoo drops symbols under load. Up to three slower retry passes pick most of them up.
+    for attempt, pause in enumerate((15.0, 30.0, 45.0), start=1):
+        missing = [t for t in symbols if t not in frames]
+        if not missing or len(missing) == len(symbols):
+            break
+        time.sleep(pause)
         n_retry = 0
-        for i in range(0, len(missing), BATCH_SIZE // 2):
-            got = download_batch(missing[i:i + BATCH_SIZE // 2])
+        for i in range(0, len(missing), 25):
+            got = download_batch(missing[i:i + 25])
             frames.update(got)
             n_retry += len(got)
-        print(f"  retry pass: {n_retry}/{len(missing)} missing tickers returned bars")
+            time.sleep(1.0)
+        print(f"  retry pass {attempt}: {n_retry}/{len(missing)} missing tickers returned bars")
+        if n_retry == 0:
+            break
     alt_map = {by_ticker[t]["alt"]: t for t in symbols
                if t not in frames and by_ticker[t].get("alt")}
     if alt_map:
@@ -664,6 +669,7 @@ def scan_universe(universe: list[dict[str, Any]], prior_z: dict[str, float],
         asof_dates.append(df_d.index[-1].strftime("%Y-%m-%d"))
         counts[meta["index"]] = counts.get(meta["index"], 0) + 1
 
+        meta["asof"] = df_d.index[-1].strftime("%Y-%m-%d")
         rows.append([
             ticker, meta["name"], meta["index"], meta["sector"], meta["currency"], close,
             stat_tuple(b_dlog), stat_tuple(b_dlin), stat_tuple(b_mlog), stat_tuple(b_mlin),
@@ -679,14 +685,16 @@ def scan_universe(universe: list[dict[str, Any]], prior_z: dict[str, float],
     return rows, crossings, counts, asof_dates
 
 
-FUND_FIELDS = STOCK_FIELDS + ["kind", "detail"]
+FUND_FIELDS = STOCK_FIELDS + ["kind", "detail", "asof"]
+FUND_CARRY_DAYS = 10  # keep a fund's previous row this long when Yahoo skips it
 FUND_UNIVERSES = ["t212_etfs.json", "uk_investment_trusts.json"]
 FUND_INDEX = "FUNDS"
 
 
 def build_funds() -> dict[str, Any]:
     """Every Trading 212 ETF and every AIC investment trust, as one scanner group."""
-    prior_z = prior_scan_z(PUBLIC_DATA / "global_funds.json")
+    prior_path = PUBLIC_DATA / "global_funds.json"
+    prior_z = prior_scan_z(prior_path)
     universe: list[dict[str, Any]] = []
     print("Fund universes:")
     for name in FUND_UNIVERSES:
@@ -695,7 +703,24 @@ def build_funds() -> dict[str, Any]:
         for r in rows:
             universe.append({**r, "index": FUND_INDEX})
     fx = load_fx()
-    rows, crossings, counts, asof_dates = scan_universe(universe, prior_z, ["kind", "detail"], fx)
+    rows, crossings, counts, asof_dates = scan_universe(universe, prior_z, ["kind", "detail", "asof"], fx)
+
+    # Carry forward yesterday's row for any fund Yahoo skipped today, for up to 10 days.
+    prior = read_prior(prior_path) or {}
+    if prior.get("fields") == FUND_FIELDS and rows:
+        have = {r[0] for r in rows}
+        wanted = {u["ticker"] for u in universe}
+        ai = FUND_FIELDS.index("asof")
+        ci = FUND_FIELDS.index("cross")
+        cutoff = (datetime.now(timezone.utc) - pd.Timedelta(days=FUND_CARRY_DAYS)).strftime("%Y-%m-%d")
+        carried = 0
+        for r in prior.get("rows", []):
+            if r[0] in wanted and r[0] not in have and (r[ai] or "") >= cutoff:
+                r = list(r)
+                r[ci] = None  # a stale row cannot report a fresh band crossing
+                rows.append(r)
+                carried += 1
+        print(f"  carried forward from the previous scan: {carried}")
     kinds: dict[str, int] = {}
     ki = FUND_FIELDS.index("kind")
     for r in rows:
