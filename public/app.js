@@ -583,7 +583,7 @@
       else if (viewName === "normalised") renderNormalised(true);
       else if (viewName === "lumpsum") renderSolver();
       else if (viewName === "swda" && window.SDSwda) window.SDSwda.render(false);
-      else if (viewName === "top20" && window.SDTop20) window.SDTop20.activate(false);
+      else if (viewName === "top20" && window.SDTop20) window.SDTop20.activate(false, extraArg || null);
       else if (viewName === "dispatch" && window.SDDispatch) window.SDDispatch.activate(extraArg || null);
       else if (viewName === "portfolio") {
         if (!state.t212) syncT212(false);
@@ -785,7 +785,8 @@
     const applyHashRoute = () => {
       const m = (location.hash || "").match(/^#dispatch(?:\/(\d{4}-\d{2}-\d{2}))?$/);
       if (m) switchView("dispatch", m[1] || null);
-      else if (location.hash === "#top20") switchView("top20");
+      else if (location.hash === "#top20/etfs") switchView("top20", "etfs");
+      else if (location.hash === "#top20") switchView("top20", "stocks");
     };
     window.addEventListener("hashchange", applyHashRoute);
     applyHashRoute();

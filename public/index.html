@@ -611,16 +611,19 @@
           </div>
         </section>
 
-        <!-- VIEW 9: TOP 20 ROTATION (21-MONTH SMA + ATR ZONES + CTM) -->
+        <!-- VIEW 9: TOP 20 ROTATION + CORE ETFS (21-MONTH SMA + ATR ZONES + CTM) -->
         <section class="view-panel" id="view-top20">
           <div class="tv-subbar">
             <div class="tv-subbar-group">
-              <span style="color:var(--tv-white);font-weight:700;letter-spacing:0.03em;">TOP 20 · 21M SMA + CTM</span>
+              <span style="color:var(--tv-white);font-weight:700;letter-spacing:0.03em;">21M SMA + CTM</span>
               <span class="tv-sep"></span>
-              <button class="tv-tool-btn active" data-t20-filter="all">All 20</button>
+              <button class="tv-tool-btn active" data-t20-sheet="stocks">Top 20 Stocks</button>
+              <button class="tv-tool-btn" data-t20-sheet="etfs">Core ETFs (7)</button>
+              <span class="tv-sep"></span>
+              <button class="tv-tool-btn active" data-t20-filter="all">All</button>
               <button class="tv-tool-btn" data-t20-filter="zone">In Zone (&lt;21M)</button>
               <button class="tv-tool-btn" data-t20-filter="deploy">Strict Picks (W&#8593;)</button>
-              <button class="tv-tool-btn" data-t20-filter="mag7">Mag 7 &#9733;</button>
+              <button class="tv-tool-btn" data-t20-filter="mag7" id="t20Mag7Btn">Mag 7 &#9733;</button>
             </div>
             <div class="tv-subbar-group">
               <span class="gv-count-tag" id="t20Count"></span>
@@ -636,8 +639,8 @@
                   <thead id="t20Head">
                     <tr>
                       <th class="num-r sortable" data-sort="rank">#</th>
-                      <th>Company</th>
-                      <th class="num-r sortable" data-sort="market_cap_bn">Cap</th>
+                      <th id="t20Col2">Company</th>
+                      <th class="num-r sortable" data-sort="market_cap_bn" id="t20Col3">Cap</th>
                       <th class="num-r">Price</th>
                       <th class="num-r">21M SMA</th>
                       <th class="num-r sortable" data-sort="pct_sma">% 21M</th>

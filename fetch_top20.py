@@ -26,6 +26,17 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / "public" / "data" / "top20_sma.json"
+MARKET_DATA_JSON = ROOT / "public" / "data" / "market_data.json"
+
+CORE_ETFS = [
+    {"rank": 1, "id": "CSP1", "ticker": "CSP1.L", "name": "iShares Core S&P 500 (Acc)", "role": "US Large Cap", "currency": "GBX", "splice_mode": None},
+    {"rank": 2, "id": "CUKX", "ticker": "CUKX.L", "name": "iShares Core FTSE 100 (Acc)", "role": "UK Large Cap", "currency": "GBX", "splice_mode": None},
+    {"rank": 3, "id": "SJPA", "ticker": "SJPA.L", "name": "iShares Core MSCI Japan IMI (Acc)", "role": "Japan", "currency": "GBX", "splice_mode": None},
+    {"rank": 4, "id": "AVSG", "ticker": "AVSG.L", "name": "Avantis Global Small Cap Value (Acc)", "role": "Global SCV", "currency": "GBP", "splice_mode": "market_data_avsg"},
+    {"rank": 5, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
+    {"rank": 6, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
+    {"rank": 7, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
+]
 
 INVESTABLE_COUNTRIES = {
     "USA", "UK", "Netherlands", "France", "Germany", "Ireland",
@@ -285,34 +296,45 @@ def _guess_currency(ticker: str) -> str:
     return "USD"
 
 
-def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
-    ticker = item["ticker"]
+def _download_ohlc(ticker: str, period: str = "7y") -> pd.DataFrame:
     data = pd.DataFrame()
     for attempt in range(3):
         try:
-            data = yf.download(ticker, period="7y", interval="1d", progress=False, auto_adjust=True)
+            data = yf.download(ticker, period=period, interval="1d", progress=False, auto_adjust=True)
             if data is not None and len(data) >= 2:
                 break
         except Exception:
             pass
         time.sleep(0.8 * (attempt + 1))
-
     if data is None or len(data) < 2:
-        print(f"  [skip] {ticker}: no Yahoo price history")
-        return None
-
+        return pd.DataFrame()
     if isinstance(data.columns, pd.MultiIndex):
         data.columns = [c[0] if isinstance(c, tuple) else c for c in data.columns]
-
     data = data[["Open", "High", "Low", "Close"]].dropna()
-    if len(data) < 2:
-        return None
+    if data.index.tz is not None:
+        data.index = data.index.tz_localize(None)
+    return data
 
+
+def _compute_metrics_from_ohlc(
+    data: pd.DataFrame,
+    *,
+    rank: int,
+    ticker: str,
+    t212_ticker: str,
+    name: str,
+    country: str,
+    currency: str,
+    market_cap_bn: float = 0.0,
+    mag7: bool = False,
+    role: str | None = None,
+    spliced_note: str | None = None,
+) -> dict[str, Any] | None:
+    if data is None or len(data) < 2:
+        return None
     current_price = float(data["Close"].iloc[-1])
     asof = data.index[-1].strftime("%Y-%m-%d")
     day_chg_pct = ((current_price / float(data["Close"].iloc[-2])) - 1.0) * 100.0
-    currency = _guess_currency(ticker)
-    t212_ticker = T212_TICKER_MAP.get(ticker, ticker)
 
     monthly = data[["Close", "High", "Low"]].resample("ME").agg(
         {"Close": "last", "High": "max", "Low": "min"}
@@ -321,7 +343,6 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
         {"Close": "last", "High": "max", "Low": "min"}
     ).dropna()
 
-    # Skip recent IPOs with fewer than 21 monthly bars (not scannable under 21M SMA / CTM rules)
     if len(monthly) < SMA_LENGTH:
         print(f"  [skip] {ticker}: only {len(monthly)} monthly bars (< {SMA_LENGTH})")
         return None
@@ -391,14 +412,12 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
     }
 
     w_tail = weekly.tail(104)
-    # Project monthly 21M SMA and -1/-2/-3 ATR bands onto each weekly date (stepped like PineScript request.security("M"))
     m_bands = pd.DataFrame({
         "sma": sma_s,
         "z1": sma_s - atr_s,
         "z2": sma_s - 2.0 * atr_s,
         "z3": sma_s - 3.0 * atr_s,
     })
-    # Shift monthly index to month-start or ffill from prior completed month-end, then fill current live month with latest
     w_bands = m_bands.reindex(m_bands.index.union(w_tail.index)).sort_index().ffill().bfill().reindex(w_tail.index)
     w_hist = {
         "t": [idx.strftime("%Y-%m-%d") for idx in w_tail.index],
@@ -412,14 +431,16 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
     }
 
     return {
-        "rank": item["rank"],
+        "rank": rank,
         "ticker": ticker,
         "t212_ticker": t212_ticker,
-        "name": item["name"],
-        "country": item["country"],
+        "name": name,
+        "country": country,
+        "role": role,
+        "spliced_note": spliced_note,
         "currency": currency,
-        "market_cap_bn": item["market_cap_bn"],
-        "mag7": ticker in MAG_7,
+        "market_cap_bn": market_cap_bn,
+        "mag7": mag7,
         "asof": asof,
         "price": round(current_price, 2),
         "day_chg_pct": round(day_chg_pct, 2),
@@ -442,6 +463,97 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
         "monthly": m_hist,
         "weekly": w_hist,
     }
+
+
+def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
+    ticker = item["ticker"]
+    data = _download_ohlc(ticker, period="7y")
+    if data.empty:
+        print(f"  [skip] {ticker}: no Yahoo price history")
+        return None
+    return _compute_metrics_from_ohlc(
+        data,
+        rank=item["rank"],
+        ticker=ticker,
+        t212_ticker=T212_TICKER_MAP.get(ticker, ticker),
+        name=item["name"],
+        country=item["country"],
+        currency=_guess_currency(ticker),
+        market_cap_bn=item["market_cap_bn"],
+        mag7=ticker in MAG_7,
+    )
+
+
+def _splice_ohlc_with_proxy(native: pd.DataFrame, proxy: pd.DataFrame) -> pd.DataFrame:
+    """Back-splice native ETF OHLC using an older proxy scaled to match native on first overlap."""
+    if native.empty:
+        return proxy
+    if proxy.empty:
+        return native
+    first_dt = native.index[0]
+    pre = proxy.loc[proxy.index < first_dt].copy()
+    if pre.empty:
+        return native
+    # Scale proxy on exact overlap date (or nearest prior bar) so price level is continuous
+    overlap = proxy.loc[proxy.index >= first_dt]
+    if not overlap.empty:
+        ref_proxy = float(overlap["Close"].iloc[0])
+    else:
+        ref_proxy = float(pre["Close"].iloc[-1])
+    ref_native = float(native["Close"].iloc[0])
+    if ref_proxy <= 0 or ref_native <= 0:
+        return native
+    ratio = ref_native / ref_proxy
+    for col in ("Open", "High", "Low", "Close"):
+        pre[col] = pre[col] * ratio
+    combined = pd.concat([pre, native]).sort_index()
+    return combined[~combined.index.duplicated(keep="last")]
+
+
+def scan_core_etfs() -> list[dict[str, Any]]:
+    """Scan Lee's 5 main SD Desk ETFs plus SWDA and VWRP (back-spliced where needed)."""
+    md_avsg = None
+    if MARKET_DATA_JSON.exists():
+        try:
+            md = json.loads(MARKET_DATA_JSON.read_text(encoding="utf-8"))
+            av = md.get("assets", {}).get("AVSG", {}).get("series", {}).get("1D")
+            if av and av.get("t") and av.get("c"):
+                idx = pd.to_datetime(av["t"])
+                c = pd.Series(av["c"], index=idx, dtype=float)
+                md_avsg = pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c}).dropna()
+        except Exception as exc:
+            print(f"  AVSG market_data splice read warning: {exc}")
+
+    etf_rows: list[dict[str, Any]] = []
+    for e in CORE_ETFS:
+        native = _download_ohlc(e["ticker"], period="10y")
+        spliced_note = None
+        mode = e.get("splice_mode")
+        if mode == "market_data_avsg" and md_avsg is not None:
+            native = _splice_ohlc_with_proxy(native, md_avsg)
+            spliced_note = "Spliced pre-Dec 2024 via 70/30 DFSVX+DISVX GBP"
+        elif isinstance(mode, str) and mode.startswith("yf_splice:"):
+            proxy_sym = mode.split(":", 1)[1]
+            proxy = _download_ohlc(proxy_sym, period="10y")
+            if not proxy.empty:
+                native = _splice_ohlc_with_proxy(native, proxy)
+                spliced_note = f"Back-spliced via {proxy_sym.replace('.L', '')}"
+
+        res = _compute_metrics_from_ohlc(
+            native,
+            rank=e["rank"],
+            ticker=e["id"],
+            t212_ticker=e["id"],
+            name=e["name"],
+            country=e["role"],
+            currency=e["currency"],
+            role=e["role"],
+            spliced_note=spliced_note,
+        )
+        if res is not None:
+            etf_rows.append(res)
+        time.sleep(0.12)
+    return etf_rows
 
 
 def main() -> None:
@@ -489,6 +601,13 @@ def main() -> None:
     watching = [r for r in rows if r["action"] in ("WAIT", "OVERRIDE")]
     watching.sort(key=lambda r: (-r["zone"], r["pct_sma"]))
 
+    print("\nScanning Core ETFs (5 SD Desk + SWDA + VWRP)...")
+    etf_rows = scan_core_etfs()
+    etf_picks = [r for r in etf_rows if r["action"] == "DEPLOY"]
+    etf_picks.sort(key=lambda r: (-r["zone"], r["m_ctm"]["value"] if r["m_ctm"]["value"] is not None else 999.0))
+    etf_watching = [r for r in etf_rows if r["action"] == "WAIT"]
+    etf_watching.sort(key=lambda r: (-r["zone"], r["pct_sma"]))
+
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": source,
@@ -511,20 +630,28 @@ def main() -> None:
         "picks": [r["ticker"] for r in picks],
         "watching": [r["ticker"] for r in watching],
         "rows": rows,
+        "etfs": {
+            "counts": {
+                "total": len(etf_rows),
+                "in_zone": sum(1 for r in etf_rows if r["zone"] >= 1),
+                "deploy": len(etf_picks),
+                "wait": len(etf_watching),
+            },
+            "picks": [r["ticker"] for r in etf_picks],
+            "watching": [r["ticker"] for r in etf_watching],
+            "rows": etf_rows,
+        },
     }
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
-    print(f"\nWrote {OUT_JSON} ({OUT_JSON.stat().st_size:,} bytes, {len(rows)} stocks)")
-    print(f"In zone: {payload['counts']['in_zone']} | Deploy: {payload['picks']} | Wait: {payload['watching']} | New IPOs: {payload['counts']['ipo']}")
-    print("\n--- LIVE TOP 20 SCAN (ALL INVESTABLE INCL. TAIWAN & S. KOREA) ---")
-    print(f"{'#':>2s} {'Ticker':10s} {'T212':6s} {'Cap$B':>6s} {'Price':>10s} {'21M SMA':>10s} {'%21M':>7s} {'Zone':14s} {'M-CTM':>7s} {'W-CTM':>7s} {'Action':8s}")
-    for r in rows:
+    print(f"\nWrote {OUT_JSON} ({OUT_JSON.stat().st_size:,} bytes, {len(rows)} stocks + {len(etf_rows)} ETFs)")
+    print(f"Stocks in zone: {payload['counts']['in_zone']} | ETFs in zone: {payload['etfs']['counts']['in_zone']}")
+    print("\n--- CORE ETFS (21M SMA + CTM) ---")
+    for r in etf_rows:
         mc = f"{r['m_ctm']['value']:.0f}{'↑' if r['m_ctm']['direction']=='up' else '↓' if r['m_ctm']['direction']=='down' else ''}" if r['m_ctm']['value'] is not None else "--"
         wc = f"{r['w_ctm']['value']:.0f}{'↑' if r['w_ctm']['direction']=='up' else '↓' if r['w_ctm']['direction']=='down' else ''}" if r['w_ctm']['value'] is not None else "--"
-        sma_s = f"{r['sma21m']:10.2f}" if r['sma21m'] is not None else "        --"
-        pct_s = f"{r['pct_sma']:+6.1f}%" if r['pct_sma'] is not None else "     --"
-        print(f"{r['rank']:2d} {r['ticker']:10s} {r['t212_ticker']:6s} {r['market_cap_bn']:6.0f} {r['price']:10.2f} {sma_s} {pct_s} {r['signal']:14s} {mc:>7s} {wc:>7s} {r['action']:8s}")
+        print(f"  {r['ticker']:5s} ({r['role']:14s}) | {r['price']:8.2f} {r['currency']:3s} | 21M={r['sma21m']:8.2f} ({r['pct_sma']:+5.1f}%) | M-CTM={mc:4s} | W-CTM={wc:4s} | {r['months_history']:3d}m | {r['spliced_note'] or 'native'}")
 
 
 if __name__ == "__main__":

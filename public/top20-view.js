@@ -7,6 +7,7 @@
   const state = {
     data: null,
     loading: false,
+    sheet: "stocks",     // stocks | etfs
     filter: "all",       // all | zone | deploy | mag7
     sortCol: "rank",     // rank | market_cap_bn | pct_sma | atr_dist | m_ctm | w_ctm | pct_200w
     sortDir: 1,
@@ -23,9 +24,22 @@
   function fmtPx(val, cur) {
     if (val == null || !Number.isFinite(val)) return "--";
     if (cur === "KRW") return `₩${Math.round(val).toLocaleString("en-GB")}`;
+    if (cur === "GBP") return `£${val.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const sym = cur === "EUR" ? "€" : cur === "GBX" ? "" : cur === "CHF" ? "CHF " : cur === "DKK" ? "kr " : "$";
     const suf = cur === "GBX" ? "p" : "";
     return `${sym}${val.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${suf}`;
+  }
+
+  function activeBucket() {
+    if (!state.data) return { rows: [], picks: [], watching: [], counts: { total: 0, in_zone: 0, deploy: 0 } };
+    if (state.sheet === "etfs" && state.data.etfs) return state.data.etfs;
+    return state.data;
+  }
+
+  function pickDefaultSelection() {
+    const b = activeBucket();
+    if (!b.rows || !b.rows.length) return null;
+    return (b.picks && b.picks[0]) || (b.watching && b.watching[0]) || b.rows[0].ticker;
   }
 
   function fmtSigned(val, d) {
@@ -82,10 +96,8 @@
       const resp = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.data = await resp.json();
-      if (!state.selected && state.data.rows && state.data.rows.length) {
-        state.selected = (state.data.picks && state.data.picks[0])
-          || (state.data.watching && state.data.watching[0])
-          || state.data.rows[0].ticker;
+      if (!state.selected) {
+        state.selected = pickDefaultSelection();
       }
     } catch (err) {
       if (body) {
@@ -98,11 +110,12 @@
   }
 
   function filteredRows() {
-    if (!state.data || !state.data.rows) return [];
-    let rows = state.data.rows.slice();
+    const b = activeBucket();
+    if (!b.rows) return [];
+    let rows = b.rows.slice();
     if (state.filter === "zone") rows = rows.filter((r) => r.zone >= 1);
     else if (state.filter === "deploy") rows = rows.filter((r) => r.action === "DEPLOY" || r.action === "OVERRIDE");
-    else if (state.filter === "mag7") rows = rows.filter((r) => r.mag7);
+    else if (state.filter === "mag7" && state.sheet === "stocks") rows = rows.filter((r) => r.mag7);
 
     const col = state.sortCol;
     const dir = state.sortDir;
@@ -121,9 +134,11 @@
   function renderPicksStrip() {
     const el = $("t20PicksStrip");
     if (!el || !state.data) return;
-    const rowsByTk = new Map(state.data.rows.map((r) => [r.ticker, r]));
-    const picks = (state.data.picks || []).map((tk) => rowsByTk.get(tk)).filter(Boolean);
-    const watching = (state.data.watching || []).map((tk) => rowsByTk.get(tk)).filter(Boolean);
+    const isEtf = state.sheet === "etfs";
+    const b = activeBucket();
+    const rowsByTk = new Map((b.rows || []).map((r) => [r.ticker, r]));
+    const picks = (b.picks || []).map((tk) => rowsByTk.get(tk)).filter(Boolean);
+    const watching = (b.watching || []).map((tk) => rowsByTk.get(tk)).filter(Boolean);
 
     const makeCard = (r, kind) => `
       <button type="button" class="t20-pick-card ${kind === "deploy" ? "deploy" : "watch"} ${state.selected === r.ticker ? "selected" : ""}" data-pick="${esc(r.ticker)}">
@@ -144,27 +159,37 @@
       cardsHtml += `<div class="t20-picks-label up">TONIGHT'S PICKS (${picks.length})</div>`;
       cardsHtml += `<div class="t20-picks-cards">${picks.map((r) => makeCard(r, "deploy")).join("")}</div>`;
     } else {
-      cardsHtml += `<div class="t20-picks-label dim">TONIGHT'S PICKS: NONE PASS STRICT GATE (IN ZONE + W-CTM &#8593;)</div>`;
+      cardsHtml += `<div class="t20-picks-label dim">${isEtf ? "CORE ETFS: NONE BELOW 21M SMA WITH W-CTM &#8593;" : "TONIGHT'S PICKS: NONE PASS STRICT GATE (IN ZONE + W-CTM &#8593;)"}</div>`;
     }
     if (watching.length) {
       cardsHtml += `<div class="t20-picks-label warn">IN ZONE · WAITING FOR W-CTM &#8593; (${watching.length})</div>`;
       cardsHtml += `<div class="t20-picks-cards">${watching.map((r) => makeCard(r, "watch")).join("")}</div>`;
     }
     if (!picks.length && !watching.length) {
-      cardsHtml += `<div class="t20-picks-empty">All 20 mega-caps sit above their 21-month SMA. Hold cash or index default until a pullback enters zone.</div>`;
+      cardsHtml += `<div class="t20-picks-empty">${isEtf
+        ? "All 7 core ETFs sit above their 21-month SMA. Diversified index ETFs normally enter zone only during broader market pullbacks; compare Weekly CTM for relative momentum cooling."
+        : "All 20 mega-caps sit above their 21-month SMA. Hold cash or index default until a pullback enters zone."}</div>`;
     }
 
-    const skipped = state.data.skipped_short_history || [];
-    const skipNote = skipped.length
-      ? ` · Excluded (<21m history): ${skipped.map((s) => s.ticker).join(", ")}`
-      : "";
     const gen = state.data.generated_at ? state.data.generated_at.replace("T", " ").slice(0, 16) + " UTC" : "";
-    $("t20Meta").textContent = `${state.data.source || "Top 20"} · ${gen}${skipNote}`;
+    if (isEtf) {
+      $("t20Meta").textContent = `LSE GBP / GBX total return · ${gen} · Back-spliced: AVSG (DFSVX+DISVX), IGL5 (IGLS), VWRP (VWRL).`;
+    } else {
+      const skipped = state.data.skipped_short_history || [];
+      const skipNote = skipped.length
+        ? ` · Excluded (<21m history): ${skipped.map((s) => s.ticker).join(", ")}`
+        : "";
+      $("t20Meta").textContent = `${state.data.source || "Top 20"} · ${gen}${skipNote}`;
+    }
+
+    const rule1 = isEtf
+      ? "Core 5 SD Desk sleeves (CSP1, CUKX, SJPA, AVSG, IGL5) + SWDA &amp; VWRP"
+      : "In global Top 20 investable market cap (drop out = sell)";
 
     el.innerHTML = `
       <div class="t20-rules-box">
-        <div class="t20-rules-title">Decision Tree</div>
-        <div class="t20-rule-step"><span>1</span> In global Top 20 investable market cap (drop out = sell)</div>
+        <div class="t20-rules-title">${isEtf ? "ETF 21M SMA Overlay" : "Decision Tree"}</div>
+        <div class="t20-rule-step"><span>1</span> ${rule1}</div>
         <div class="t20-rule-step"><span>2</span> Price below 21M SMA (1x to 4x ATR zone sizing)</div>
         <div class="t20-rule-step"><span>3</span> Weekly CTM &#8593; above 6W signal = DEPLOY (&#8595; = WAIT)</div>
       </div>
@@ -185,11 +210,16 @@
   function renderTable() {
     const tbody = $("t20Body");
     if (!tbody || !state.data) return;
+    const isEtf = state.sheet === "etfs";
+    const b = activeBucket();
     const rows = filteredRows();
-    $("t20Count").textContent = `${rows.length} of ${state.data.rows.length} · ${state.data.counts.in_zone} in zone · ${state.data.counts.deploy} strict deploy`;
+    if ($("t20Col2")) $("t20Col2").textContent = isEtf ? "ETF" : "Company";
+    if ($("t20Col3")) $("t20Col3").textContent = isEtf ? "Sleeve" : "Cap";
+    if ($("t20Mag7Btn")) $("t20Mag7Btn").style.display = isEtf ? "none" : "";
+    $("t20Count").textContent = `${rows.length} of ${(b.rows || []).length} · ${b.counts.in_zone} in zone · ${b.counts.deploy} strict deploy`;
 
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="12" style="padding:20px;text-align:center;color:var(--tv-muted);">No stocks match the active filter.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12" style="padding:20px;text-align:center;color:var(--tv-muted);">No ${isEtf ? "ETFs" : "stocks"} match the active filter.</td></tr>`;
       return;
     }
 
@@ -200,9 +230,15 @@
       const p200 = r.pct_200w != null ? fmtSigned(r.pct_200w, 1) : "--";
       const p200Cls = r.pct_200w != null && r.pct_200w < 0 ? "up" : "dim-num";
       const atrStr = r.atr_dist != null ? `${r.atr_dist >= 0 ? "+" : ""}${r.atr_dist.toFixed(2)}` : "--";
-      const t212Tag = r.t212_ticker && r.t212_ticker !== r.ticker
+      const t212Tag = !isEtf && r.t212_ticker && r.t212_ticker !== r.ticker
         ? `<span class="t20-t212" title="Trading 212 ISA ticker">T212:${esc(r.t212_ticker)}</span>`
         : "";
+      const spliceTag = isEtf && r.spliced_note
+        ? `<span class="t20-t212" title="${esc(r.spliced_note)}">SPLICED</span>`
+        : "";
+      const col3Html = isEtf
+        ? `<td class="num-r" style="color:var(--tv-muted);white-space:nowrap;">${esc(r.role || r.country)}</td>`
+        : `<td class="num-r" style="color:var(--tv-muted)">$${Math.round(r.market_cap_bn || 0).toLocaleString("en-GB")}B</td>`;
       return `
         <tr class="t20-row${sel}" data-tk="${esc(r.ticker)}">
           <td class="num-r" style="color:var(--tv-dim)">${r.rank}</td>
@@ -211,11 +247,12 @@
               <strong style="color:var(--tv-white)">${esc(r.ticker)}</strong>
               ${r.mag7 ? `<span class="t20-star" title="Magnificent 7">&#9733;</span>` : ""}
               ${t212Tag}
+              ${spliceTag}
               ${r.new_in_top20 ? `<span class="t20-new">NEW</span>` : ""}
             </div>
-            <div class="t20-name-sub">${esc(r.name)} · ${esc(r.country)}</div>
+            <div class="t20-name-sub">${esc(r.name)}${isEtf ? "" : " · " + esc(r.country)}</div>
           </td>
-          <td class="num-r" style="color:var(--tv-muted)">$${Math.round(r.market_cap_bn || 0).toLocaleString("en-GB")}B</td>
+          ${col3Html}
           <td class="num-r">
             <div>${fmtPx(r.price, r.currency)}</div>
             <div class="${chgCls}" style="font-size:10.5px;">${fmtSigned(r.day_chg_pct, 2)}</div>
@@ -250,16 +287,20 @@
   }
 
   function renderInspector() {
-    if (!state.data || !state.data.rows) return;
-    const r = state.data.rows.find((x) => x.ticker === state.selected) || state.data.rows[0];
+    const b = activeBucket();
+    if (!b.rows || !b.rows.length) return;
+    const r = b.rows.find((x) => x.ticker === state.selected) || b.rows[0];
     if (!r) return;
 
     const head = $("t20InspHead");
     const levels = $("t20InspLevels");
+    const subMeta = state.sheet === "etfs"
+      ? `${esc(r.name)} · ${esc(r.role || r.country)}${r.spliced_note ? " · " + esc(r.spliced_note) : ""}`
+      : `${esc(r.name)} · #${r.rank} · $${Math.round(r.market_cap_bn || 0).toLocaleString("en-GB")}B`;
     head.innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="color:#fff;font-size:15px;">${esc(r.ticker)}</strong>
-        <span style="color:var(--tv-muted);font-size:12px;">${esc(r.name)} · #${r.rank} · $${Math.round(r.market_cap_bn || 0).toLocaleString("en-GB")}B</span>
+        <span style="color:var(--tv-muted);font-size:12px;">${subMeta}</span>
         <span class="t20-badge ${zoneClass(r.zone)}">${esc(r.signal)} (${esc(r.sizing)})</span>
         <span class="t20-act ${actionClass(r.action)}">${esc(r.action)}</span>
       </div>
@@ -533,9 +574,31 @@
     bindCrosshair(svg, r, n, W, pad.l, pad.r);
   }
 
+  function switchSheet(sheetName) {
+    state.sheet = sheetName === "etfs" ? "etfs" : "stocks";
+    if (state.sheet === "etfs" && state.filter === "mag7") {
+      state.filter = "all";
+      document.querySelectorAll("[data-t20-filter]").forEach((b) => b.classList.toggle("active", b.dataset.t20Filter === "all"));
+    }
+    state.sortCol = "rank";
+    state.sortDir = 1;
+    state.hoverIdx = null;
+    state.selected = pickDefaultSelection();
+    document.querySelectorAll("[data-t20-sheet]").forEach((b) => b.classList.toggle("active", b.dataset.t20Sheet === state.sheet));
+    if (state.data) {
+      renderPicksStrip();
+      renderTable();
+      renderInspector();
+    }
+  }
+
   function bind() {
     if (state.bound) return;
     state.bound = true;
+
+    document.querySelectorAll("[data-t20-sheet]").forEach((btn) => {
+      btn.addEventListener("click", () => switchSheet(btn.dataset.t20Sheet));
+    });
 
     document.querySelectorAll("[data-t20-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -558,14 +621,21 @@
     });
   }
 
-  async function activate(force) {
+  async function activate(force, sheetArg) {
     bind();
+    if (sheetArg === "etfs" || sheetArg === "stocks") {
+      state.sheet = sheetArg;
+      document.querySelectorAll("[data-t20-sheet]").forEach((b) => b.classList.toggle("active", b.dataset.t20Sheet === state.sheet));
+    }
     await ensureLoaded(Boolean(force));
     if (!state.data) return;
+    if (!activeBucket().rows.some((r) => r.ticker === state.selected)) {
+      state.selected = pickDefaultSelection();
+    }
     renderPicksStrip();
     renderTable();
     renderInspector();
   }
 
-  root.SDTop20 = { bind, activate };
+  root.SDTop20 = { bind, activate, switchSheet };
 })(window);
