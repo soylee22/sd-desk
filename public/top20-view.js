@@ -21,6 +21,7 @@
 
   function fmtPx(val, cur) {
     if (val == null || !Number.isFinite(val)) return "--";
+    if (cur === "KRW") return `₩${Math.round(val).toLocaleString("en-GB")}`;
     const sym = cur === "EUR" ? "€" : cur === "GBX" ? "" : cur === "CHF" ? "CHF " : cur === "DKK" ? "kr " : "$";
     const suf = cur === "GBX" ? "p" : "";
     return `${sym}${val.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${suf}`;
@@ -36,6 +37,7 @@
     if (z === 3) return "t20-z3";
     if (z === 2) return "t20-z2";
     if (z === 1) return "t20-z1";
+    if (z === -1) return "t20-zipo";
     return "t20-z0";
   }
 
@@ -43,6 +45,7 @@
     if (act === "DEPLOY") return "t20-act-deploy";
     if (act === "OVERRIDE") return "t20-act-override";
     if (act === "WAIT") return "t20-act-wait";
+    if (act === "IPO") return "t20-act-ipo";
     return "t20-act-hold";
   }
 
@@ -150,12 +153,10 @@
       cardsHtml += `<div class="t20-picks-empty">All 20 mega-caps sit above their 21-month SMA. Hold cash or index default until a pullback enters zone.</div>`;
     }
 
-    const skipped = state.data.skipped_short_history || [];
-    const skipNote = skipped.length
-      ? `Backfilled past <21m history: ${skipped.map((s) => `${s.ticker} (#${s.rank})`).join(", ")}.`
-      : "";
+    const ipoCount = (state.data.counts && state.data.counts.ipo) || 0;
+    const ipoNote = ipoCount ? ` · ${ipoCount} recent IPO${ipoCount > 1 ? "s" : ""} (<21m history)` : "";
     const gen = state.data.generated_at ? state.data.generated_at.replace("T", " ").slice(0, 16) + " UTC" : "";
-    $("t20Meta").textContent = `${state.data.source || "Top 20"} · ${gen}${skipNote ? " · " + skipNote : ""}`;
+    $("t20Meta").textContent = `${state.data.source || "Top 20"} · ${gen}${ipoNote}`;
 
     el.innerHTML = `
       <div class="t20-rules-box">
@@ -190,10 +191,14 @@
 
     tbody.innerHTML = rows.map((r) => {
       const sel = state.selected === r.ticker ? " selected" : "";
-      const pctCls = r.pct_sma < 0 ? "up" : "dim-num";
+      const pctCls = r.pct_sma != null && r.pct_sma < 0 ? "up" : "dim-num";
       const chgCls = r.day_chg_pct >= 0 ? "up" : "dn";
       const p200 = r.pct_200w != null ? fmtSigned(r.pct_200w, 1) : "--";
       const p200Cls = r.pct_200w != null && r.pct_200w < 0 ? "up" : "dim-num";
+      const atrStr = r.atr_dist != null ? `${r.atr_dist >= 0 ? "+" : ""}${r.atr_dist.toFixed(2)}` : "--";
+      const t212Tag = r.t212_ticker && r.t212_ticker !== r.ticker
+        ? `<span class="t20-t212" title="Trading 212 ISA ticker">T212:${esc(r.t212_ticker)}</span>`
+        : "";
       return `
         <tr class="t20-row${sel}" data-tk="${esc(r.ticker)}">
           <td class="num-r" style="color:var(--tv-dim)">${r.rank}</td>
@@ -201,6 +206,7 @@
             <div class="t20-sym-cell">
               <strong style="color:var(--tv-white)">${esc(r.ticker)}</strong>
               ${r.mag7 ? `<span class="t20-star" title="Magnificent 7">&#9733;</span>` : ""}
+              ${t212Tag}
               ${r.new_in_top20 ? `<span class="t20-new">NEW</span>` : ""}
             </div>
             <div class="t20-name-sub">${esc(r.name)} · ${esc(r.country)}</div>
@@ -212,8 +218,8 @@
           </td>
           <td class="num-r" style="color:var(--tv-muted)">${fmtPx(r.sma21m, r.currency)}</td>
           <td class="num-r ${pctCls}" style="font-weight:600;">${fmtSigned(r.pct_sma, 1)}</td>
-          <td class="num-r" style="color:var(--tv-muted)">${r.atr_dist >= 0 ? "+" : ""}${r.atr_dist.toFixed(2)}</td>
-          <td><span class="t20-badge ${zoneClass(r.zone)}">${esc(r.signal)}</span> <span style="color:var(--tv-dim);font-size:11px;">${esc(r.sizing)}</span></td>
+          <td class="num-r" style="color:var(--tv-muted)">${atrStr}</td>
+          <td><span class="t20-badge ${zoneClass(r.zone)}">${esc(r.signal)}</span> <span style="color:var(--tv-dim);font-size:11px;">${r.sizing !== "--" ? esc(r.sizing) : ""}</span></td>
           <td class="num-r">${renderCtmBadge(r.m_ctm)}</td>
           <td class="num-r">${renderCtmBadge(r.w_ctm)}</td>
           <td class="num-r ${p200Cls}">${p200}</td>
@@ -351,8 +357,12 @@
     // Latest price dot
     const lastY = yOf(r.price);
     const lastX = xOf(n - 1);
-    out.push(`<circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${r.price < r.sma21m ? "#22c55e" : "#ffffff"}" stroke="#000" stroke-width="1" />`);
-    out.push(`<text x="${pad.l + 6}" y="${pad.t + 10}" fill="#8c8c8c" font-size="10.5">Monthly Close (white) · 21M SMA (amber) · -1/-2/-3 ATR Zones</text>`);
+    const belowSma = r.sma21m != null && r.price < r.sma21m;
+    out.push(`<circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${belowSma ? "#22c55e" : "#ffffff"}" stroke="#000" stroke-width="1" />`);
+    const priceCaption = r.action === "IPO"
+      ? `Post-IPO daily close (${r.months_history || 0}m listed · needs 21m for SMA)`
+      : "Monthly Close (white) · 21M SMA (amber) · -1/-2/-3 ATR Zones";
+    out.push(`<text x="${pad.l + 6}" y="${pad.t + 10}" fill="#8c8c8c" font-size="10.5">${priceCaption}</text>`);
 
     svg.innerHTML = out.join("");
   }
@@ -362,8 +372,15 @@
     if (!svg) return;
     const isWeekly = state.ctmTf === "weekly";
     const src = isWeekly ? r.weekly : r.monthly;
-    if (!src || !src.t.length) return;
     const W = 540, H = 165;
+    if (!src || !src.t.length || !src.ctm.some((v) => v != null)) {
+      svg.innerHTML = `
+        <rect x="0" y="0" width="${W}" height="${H}" fill="#000000" />
+        <text x="${W / 2}" y="${H / 2 - 4}" text-anchor="middle" fill="#8c8c8c" font-size="12">Chande Trend Meter warming up (${r.months_history || 0} months listed)</text>
+        <text x="${W / 2}" y="${H / 2 + 14}" text-anchor="middle" fill="#707070" font-size="11">Requires 54 bars for full BB 12/24/36/48 + StdDev 48 calculation</text>
+      `;
+      return;
+    }
     const pad = { l: 54, r: 14, t: 18, b: 24 };
     const pw = W - pad.l - pad.r;
     const ph = H - pad.t - pad.b;

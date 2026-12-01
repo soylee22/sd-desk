@@ -2,10 +2,13 @@
 """Top 20 Rotation Strategy Scanner (21-Month SMA + ATR Zones + Chande Trend Meter).
 
 Scrapes companiesmarketcap.com for the global Top 20 investable companies by market cap
-(USA, UK, Netherlands, France, Germany, Ireland, Denmark, Switzerland), computes the
-21-month SMA, 21-month ATR accumulation zones, 200-week SMA, and Monthly/Weekly Chande
-Trend Meter (CTM) with 6-period signal-line direction arrows, and writes
+(USA, UK, Netherlands, France, Germany, Ireland, Denmark, Switzerland, Taiwan, South Korea),
+computes the 21-month SMA, 21-month ATR accumulation zones, 200-week SMA, and Monthly/Weekly
+Chande Trend Meter (CTM) with 6-period signal-line direction arrows, and writes
 public/data/top20_sma.json for the SD Desk Top 20 view.
+
+Recent IPOs in the Top 20 with fewer than 21 monthly bars (e.g. SPCX, ANT) are kept at
+their true rank with live price and a NEW IPO (<21M) badge rather than silently dropped.
 """
 from __future__ import annotations
 
@@ -25,7 +28,8 @@ ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / "public" / "data" / "top20_sma.json"
 
 INVESTABLE_COUNTRIES = {
-    "USA", "UK", "Netherlands", "France", "Germany", "Ireland", "Denmark", "Switzerland",
+    "USA", "UK", "Netherlands", "France", "Germany", "Ireland",
+    "Denmark", "Switzerland", "Taiwan", "South Korea",
 }
 COUNTRY_ALIASES = {
     "USA": "USA", "United States": "USA",
@@ -36,6 +40,8 @@ COUNTRY_ALIASES = {
     "Denmark": "Denmark",
     "Switzerland": "Switzerland",
     "Ireland": "Ireland",
+    "Taiwan": "Taiwan",
+    "S. Korea": "South Korea", "South Korea": "South Korea", "Korea": "South Korea",
 }
 COUNTRY_TICKER_SUFFIX = {
     "UK": ".L",
@@ -44,33 +50,38 @@ COUNTRY_TICKER_SUFFIX = {
     "Germany": ".DE",
     "Denmark": ".CO",
     "Switzerland": ".SW",
+    "South Korea": ".KS",
+}
+# Map primary full-history Yahoo tickers to their Trading 212 ISA ticker where different
+T212_TICKER_MAP = {
+    "005930.KS": "SMSN",
+    "000660.KS": "SKHY",
 }
 MAG_7 = {"AAPL", "MSFT", "NVDA", "GOOG", "GOOGL", "AMZN", "META", "TSLA"}
 SMA_LENGTH = 21
 ATR_LENGTH = 21
 
-# Fallback list if companiesmarketcap.com is temporarily unreachable and no prior cache exists
 FALLBACK_TOP_20 = [
-    {"ticker": "NVDA", "name": "NVIDIA", "country": "USA", "market_cap_bn": 0.0},
     {"ticker": "AAPL", "name": "Apple", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "MSFT", "name": "Microsoft", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "NVDA", "name": "NVIDIA", "country": "USA", "market_cap_bn": 0.0},
     {"ticker": "GOOG", "name": "Alphabet (Google)", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "MSFT", "name": "Microsoft", "country": "USA", "market_cap_bn": 0.0},
     {"ticker": "AMZN", "name": "Amazon", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "AVGO", "name": "Broadcom", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "META", "name": "Meta Platforms", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "TSM", "name": "TSMC", "country": "Taiwan", "market_cap_bn": 0.0},
+    {"ticker": "SPCX", "name": "SpaceX", "country": "USA", "market_cap_bn": 0.0},
     {"ticker": "TSLA", "name": "Tesla", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "BRK-B", "name": "Berkshire Hathaway", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "META", "name": "Meta Platforms", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "AVGO", "name": "Broadcom", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "ANT", "name": "Anthropic", "country": "USA", "market_cap_bn": 0.0},
     {"ticker": "LLY", "name": "Eli Lilly", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "BRK-B", "name": "Berkshire Hathaway", "country": "USA", "market_cap_bn": 0.0},
     {"ticker": "WMT", "name": "Walmart", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "005930.KS", "name": "Samsung", "country": "South Korea", "market_cap_bn": 0.0},
     {"ticker": "JPM", "name": "JPMorgan Chase", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "MU", "name": "Micron Technology", "country": "USA", "market_cap_bn": 0.0},
     {"ticker": "V", "name": "Visa", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "ORCL", "name": "Oracle", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "XOM", "name": "Exxon Mobil", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "MA", "name": "Mastercard", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "ASML.AS", "name": "ASML", "country": "Netherlands", "market_cap_bn": 0.0},
-    {"ticker": "JNJ", "name": "Johnson & Johnson", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "COST", "name": "Costco", "country": "USA", "market_cap_bn": 0.0},
-    {"ticker": "PLTR", "name": "Palantir", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "AMD", "name": "AMD", "country": "USA", "market_cap_bn": 0.0},
+    {"ticker": "000660.KS", "name": "SK Hynix", "country": "South Korea", "market_cap_bn": 0.0},
 ]
 
 
@@ -78,6 +89,9 @@ def _normalise_ticker(ticker: str, country: str) -> str:
     t = ticker.strip().upper()
     if t.startswith("BRK."):
         t = t.replace("BRK.", "BRK-")
+    # TSMC trades on NYSE as TSM (already full-history USD ADR on Yahoo & T212)
+    if country == "Taiwan" and t == "TSM":
+        return "TSM"
     if country in COUNTRY_TICKER_SUFFIX:
         suf = COUNTRY_TICKER_SUFFIX[country]
         if not t.endswith(suf) and "." not in t:
@@ -110,11 +124,12 @@ def fetch_top_20_universe(prior: dict[str, Any]) -> tuple[list[dict[str, Any]], 
         candidates: list[dict[str, Any]] = []
         for row in re.split(r"</tr>", html):
             name_m = re.search(r'class="company-name"[^>]*>([^<]+)<', row)
-            tk_m = re.search(r'class="company-code"[^>]*>(?:<span[^>]*>[^<]*</span>)?([A-Z0-9.\-]+)<', row)
+            tk_m = re.search(r'class="company-code"[^>]*>(?:<span[^>]*>[^<]*</span>)?([^<]+)<', row)
             cap_m = re.search(r'<td[^>]*class="td-right"[^>]*data-sort="(\d+)"[^>]*>\s*<span[^>]*>\$', row)
-            cty_m = re.search(r'<span class="responsive-hidden">([A-Za-z ]+)</span>', row)
+            cty_m = re.search(r'<span class="responsive-hidden">([^<]+)</span>', row)
             if name_m and tk_m and cap_m and cty_m:
-                country = COUNTRY_ALIASES.get(cty_m.group(1).strip(), cty_m.group(1).strip())
+                cty_raw = cty_m.group(1).strip()
+                country = COUNTRY_ALIASES.get(cty_raw, cty_raw)
                 if country not in INVESTABLE_COUNTRIES:
                     continue
                 tk_yf = _normalise_ticker(tk_m.group(1), country)
@@ -126,30 +141,26 @@ def fetch_top_20_universe(prior: dict[str, Any]) -> tuple[list[dict[str, Any]], 
                     "market_cap_bn": round(float(cap_m.group(1)) / 1e9, 1),
                 })
 
-        # Deduplicate dual share classes (e.g. GOOG / GOOGL) keeping highest cap entry
         seen: set[str] = set()
         deduped: list[dict[str, Any]] = []
         candidates.sort(key=lambda x: -x["market_cap_bn"])
         for c in candidates:
-            key = c["ticker"]
-            if key in seen:
+            if c["ticker"] in seen:
                 continue
-            seen.add(key)
+            seen.add(c["ticker"])
             deduped.append(c)
 
         if len(deduped) >= 20:
-            # Return top 30 investable candidates so we can backfill to 20 scannable stocks (>=21m history)
-            top_cands = deduped[:30]
-            for idx, item in enumerate(top_cands, 1):
+            top20 = deduped[:20]
+            for idx, item in enumerate(top20, 1):
                 item["rank"] = idx
-            return top_cands, "companiesmarketcap.com (live)"
+            return top20, "companiesmarketcap.com (live)"
     except Exception as exc:
         print(f"companiesmarketcap.com scrape failed: {exc}")
 
-    # Fall back to prior saved universe if available
     prior_rows = prior.get("rows") or []
     if len(prior_rows) >= 15:
-        carried = [
+        return [
             {
                 "rank": i + 1,
                 "ticker": r["ticker"],
@@ -158,20 +169,13 @@ def fetch_top_20_universe(prior: dict[str, Any]) -> tuple[list[dict[str, Any]], 
                 "market_cap_bn": r.get("market_cap_bn", 0.0),
             }
             for i, r in enumerate(prior_rows[:20])
-        ]
-        return carried, "cached prior universe"
+        ], "cached prior universe"
 
-    fb = [dict(x, rank=i + 1) for i, x in enumerate(FALLBACK_TOP_20)]
-    return fb, "static fallback"
+    return [dict(x, rank=i + 1) for i, x in enumerate(FALLBACK_TOP_20)], "static fallback"
 
 
 def calculate_ctm_series(ohlc: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-    """Chande Trend Meter (Monthly Investor preset, exact PineScript port).
-
-    Combines 4 Bollinger Band position scores (12/24/36/48 x H/L/C), RSI(14),
-    48-period bounded atan StdDev score, and 3-period channel position into a
-    0-100 composite smoothed with EMA(3) and signal line EMA(6).
-    """
+    """Chande Trend Meter (Monthly Investor preset, exact PineScript port)."""
     closes = ohlc["Close"].astype(float)
     highs = ohlc["High"].astype(float)
     lows = ohlc["Low"].astype(float)
@@ -266,37 +270,104 @@ def _clean_float(v: Any, digits: int = 2) -> float | None:
     return round(float(v), digits)
 
 
+def _guess_currency(ticker: str) -> str:
+    if ticker.endswith(".L"):
+        return "GBX"
+    if ticker.endswith((".AS", ".PA", ".DE")):
+        return "EUR"
+    if ticker.endswith(".CO"):
+        return "DKK"
+    if ticker.endswith(".SW"):
+        return "CHF"
+    if ticker.endswith(".KS"):
+        return "KRW"
+    return "USD"
+
+
 def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
     ticker = item["ticker"]
     data = pd.DataFrame()
     for attempt in range(3):
         try:
             data = yf.download(ticker, period="7y", interval="1d", progress=False, auto_adjust=True)
-            if data is not None and len(data) >= 100:
+            if data is not None and len(data) >= 2:
                 break
         except Exception:
             pass
         time.sleep(0.8 * (attempt + 1))
 
-    if data is None or len(data) < 100:
-        print(f"  [skip] {ticker}: insufficient history")
+    if data is None or len(data) < 2:
+        print(f"  [skip] {ticker}: no Yahoo price history")
         return None
 
     if isinstance(data.columns, pd.MultiIndex):
         data.columns = [c[0] if isinstance(c, tuple) else c for c in data.columns]
 
     data = data[["Open", "High", "Low", "Close"]].dropna()
+    if len(data) < 2:
+        return None
+
     current_price = float(data["Close"].iloc[-1])
     asof = data.index[-1].strftime("%Y-%m-%d")
-    day_chg_pct = ((current_price / float(data["Close"].iloc[-2])) - 1.0) * 100.0 if len(data) >= 2 else 0.0
+    day_chg_pct = ((current_price / float(data["Close"].iloc[-2])) - 1.0) * 100.0
+    currency = _guess_currency(ticker)
+    t212_ticker = T212_TICKER_MAP.get(ticker, ticker)
 
-    # Monthly OHLC (calendar month-end)
     monthly = data[["Close", "High", "Low"]].resample("ME").agg(
         {"Close": "last", "High": "max", "Low": "min"}
     ).dropna()
+    weekly = data[["Close", "High", "Low"]].resample("W").agg(
+        {"Close": "last", "High": "max", "Low": "min"}
+    ).dropna()
+
+    # Recent IPOs (<21 monthly bars): keep in Top 20 at true rank with live price & NEW IPO badge
     if len(monthly) < SMA_LENGTH:
-        print(f"  [skip] {ticker}: fewer than {SMA_LENGTH} monthly bars")
-        return None
+        d_tail = data.tail(90)
+        return {
+            "rank": item["rank"],
+            "ticker": ticker,
+            "t212_ticker": t212_ticker,
+            "name": item["name"],
+            "country": item["country"],
+            "currency": currency,
+            "market_cap_bn": item["market_cap_bn"],
+            "mag7": ticker in MAG_7,
+            "asof": asof,
+            "price": round(current_price, 2),
+            "day_chg_pct": round(day_chg_pct, 2),
+            "sma21m": None,
+            "atr21m": None,
+            "pct_sma": None,
+            "atr_dist": None,
+            "zone": -1,
+            "signal": f"NEW IPO ({len(monthly)}m)",
+            "sizing": "--",
+            "zone1": None,
+            "zone2": None,
+            "zone3": None,
+            "sma200w": None,
+            "pct_200w": None,
+            "m_ctm": {"value": None, "signal": None, "regime": None, "direction": None},
+            "w_ctm": {"value": None, "signal": None, "regime": None, "direction": None},
+            "action": "IPO",
+            "months_history": len(monthly),
+            "monthly": {
+                "t": [idx.strftime("%Y-%m-%d") for idx in d_tail.index],
+                "c": [_clean_float(v, 2) for v in d_tail["Close"]],
+                "sma": [None] * len(d_tail),
+                "z1": [None] * len(d_tail),
+                "z2": [None] * len(d_tail),
+                "z3": [None] * len(d_tail),
+                "ctm": [None] * len(d_tail),
+                "sig": [None] * len(d_tail),
+            },
+            "weekly": {
+                "t": [idx.strftime("%Y-%m-%d") for idx in weekly.index],
+                "c": [_clean_float(v, 2) for v in weekly["Close"]],
+                "ctm": [None] * len(weekly),
+                "sig": [None] * len(weekly),
+            },
+        }
 
     m_close = monthly["Close"]
     m_high = monthly["High"]
@@ -314,10 +385,6 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
     if atr <= 0 or np.isnan(atr) or np.isnan(sma):
         return None
 
-    # Weekly OHLC & 200-week SMA
-    weekly = data[["Close", "High", "Low"]].resample("W").agg(
-        {"Close": "last", "High": "max", "Low": "min"}
-    ).dropna()
     sma200w = float(weekly["Close"].rolling(200).mean().iloc[-1]) if len(weekly) >= 200 else None
     pct_200w = ((current_price - sma200w) / sma200w) * 100.0 if sma200w else None
 
@@ -327,7 +394,7 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
     w_ctm = ctm_summary(w_ctm_s, w_sig_s)
 
     pct_from_sma = ((current_price - sma) / sma) * 100.0
-    atr_dist = (sma - current_price) / atr  # positive = below SMA (deeper pullback), negative = above SMA
+    atr_dist = (sma - current_price) / atr
 
     zone1 = sma - atr
     zone2 = sma - 2.0 * atr
@@ -344,7 +411,6 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
     else:
         signal, sizing, zone_num = "HOLD ONLY", "0x", 0
 
-    # Strict decision tree action
     is_brk_override = (zone_num >= 1 and ticker == "BRK-B" and w_ctm["direction"] != "up")
     if zone_num >= 1 and w_ctm["direction"] == "up":
         action = "DEPLOY"
@@ -355,7 +421,6 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
     else:
         action = "HOLD"
 
-    # Build compact chart histories (last 60 monthly bars, last 78 weekly bars)
     m_tail = monthly.tail(60)
     m_hist = {
         "t": [idx.strftime("%Y-%m") for idx in m_tail.index],
@@ -376,21 +441,10 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
         "sig": [_clean_float(v, 1) for v in w_sig_s.reindex(w_tail.index)],
     }
 
-    # Currency guess by suffix
-    if ticker.endswith(".L"):
-        currency = "GBX"
-    elif ticker.endswith((".AS", ".PA", ".DE")):
-        currency = "EUR"
-    elif ticker.endswith(".CO"):
-        currency = "DKK"
-    elif ticker.endswith(".SW"):
-        currency = "CHF"
-    else:
-        currency = "USD"
-
     return {
         "rank": item["rank"],
         "ticker": ticker,
+        "t212_ticker": t212_ticker,
         "name": item["name"],
         "country": item["country"],
         "currency": currency,
@@ -414,6 +468,7 @@ def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
         "m_ctm": m_ctm,
         "w_ctm": w_ctm,
         "action": action,
+        "months_history": len(monthly),
         "monthly": m_hist,
         "weekly": w_hist,
     }
@@ -423,13 +478,10 @@ def main() -> None:
     prior = _load_prior()
     prior_by_tk = {r["ticker"]: r for r in (prior.get("rows") or [])}
     universe, source = fetch_top_20_universe(prior)
-    print(f"Top 20 universe ({source}): {[x['ticker'] for x in universe]}")
+    print(f"Top 20 investable ({source}): {[x['ticker'] for x in universe]}")
 
     rows: list[dict[str, Any]] = []
-    skipped_short: list[dict[str, Any]] = []
     for item in universe:
-        if len(rows) >= 20:
-            break
         res = scan_ticker(item)
         if res is None and item["ticker"] in prior_by_tk:
             carried = dict(prior_by_tk[item["ticker"]])
@@ -439,16 +491,8 @@ def main() -> None:
             res = carried
         if res is not None:
             rows.append(res)
-        else:
-            skipped_short.append({"rank": item["rank"], "ticker": item["ticker"], "name": item["name"], "market_cap_bn": item["market_cap_bn"]})
         time.sleep(0.12)
 
-    # Re-assign clean 1..20 scannable rank while preserving raw global investable rank
-    for i, r in enumerate(rows, 1):
-        r["global_rank"] = r["rank"]
-        r["rank"] = i
-
-    # Detect Top 20 membership changes vs prior run
     prev_tickers = set(prior_by_tk.keys())
     curr_tickers = {r["ticker"] for r in rows}
     added = sorted(curr_tickers - prev_tickers) if prev_tickers else []
@@ -456,7 +500,6 @@ def main() -> None:
     for r in rows:
         r["new_in_top20"] = r["ticker"] in added
 
-    # Build TONIGHT'S PICKS (strict: zone >= 1 and w_ctm.direction == 'up', sorted by zone desc, m_ctm asc)
     picks = [r for r in rows if r["action"] == "DEPLOY"]
     picks.sort(key=lambda r: (-r["zone"], r["m_ctm"]["value"] if r["m_ctm"]["value"] is not None else 999.0))
     watching = [r for r in rows if r["action"] in ("WAIT", "OVERRIDE")]
@@ -472,13 +515,13 @@ def main() -> None:
             "gate": "In Top 20 by Market Cap -> Below 21M SMA (ATR zone) -> Weekly CTM > Signal (up arrow)",
         },
         "membership_changes": {"added": added, "dropped": dropped},
-        "skipped_short_history": skipped_short,
         "counts": {
             "total": len(rows),
             "in_zone": sum(1 for r in rows if r["zone"] >= 1),
             "deploy": len(picks),
             "wait": sum(1 for r in rows if r["action"] == "WAIT"),
             "override": sum(1 for r in rows if r["action"] == "OVERRIDE"),
+            "ipo": sum(1 for r in rows if r["action"] == "IPO"),
         },
         "picks": [r["ticker"] for r in picks],
         "watching": [r["ticker"] for r in watching],
@@ -488,13 +531,15 @@ def main() -> None:
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     print(f"\nWrote {OUT_JSON} ({OUT_JSON.stat().st_size:,} bytes, {len(rows)} stocks)")
-    print(f"In zone: {payload['counts']['in_zone']} | Strict picks (W up): {payload['picks']} | Watching (W down): {payload['watching']}")
-    print("\n--- LIVE TOP 20 SCAN ---")
-    print(f"{'#':>2s} {'Ticker':8s} {'Cap$B':>6s} {'Price':>8s} {'21M SMA':>8s} {'%21M':>7s} {'Zone':11s} {'M-CTM':>7s} {'W-CTM':>7s} {'Action':8s}")
+    print(f"In zone: {payload['counts']['in_zone']} | Deploy: {payload['picks']} | Wait: {payload['watching']} | New IPOs: {payload['counts']['ipo']}")
+    print("\n--- LIVE TOP 20 SCAN (ALL INVESTABLE INCL. TAIWAN & S. KOREA) ---")
+    print(f"{'#':>2s} {'Ticker':10s} {'T212':6s} {'Cap$B':>6s} {'Price':>10s} {'21M SMA':>10s} {'%21M':>7s} {'Zone':14s} {'M-CTM':>7s} {'W-CTM':>7s} {'Action':8s}")
     for r in rows:
         mc = f"{r['m_ctm']['value']:.0f}{'↑' if r['m_ctm']['direction']=='up' else '↓' if r['m_ctm']['direction']=='down' else ''}" if r['m_ctm']['value'] is not None else "--"
         wc = f"{r['w_ctm']['value']:.0f}{'↑' if r['w_ctm']['direction']=='up' else '↓' if r['w_ctm']['direction']=='down' else ''}" if r['w_ctm']['value'] is not None else "--"
-        print(f"{r['rank']:2d} {r['ticker']:8s} {r['market_cap_bn']:6.0f} {r['price']:8.2f} {r['sma21m']:8.2f} {r['pct_sma']:+6.1f}% {r['signal']:11s} {mc:>7s} {wc:>7s} {r['action']:8s}")
+        sma_s = f"{r['sma21m']:10.2f}" if r['sma21m'] is not None else "        --"
+        pct_s = f"{r['pct_sma']:+6.1f}%" if r['pct_sma'] is not None else "     --"
+        print(f"{r['rank']:2d} {r['ticker']:10s} {r['t212_ticker']:6s} {r['market_cap_bn']:6.0f} {r['price']:10.2f} {sma_s} {pct_s} {r['signal']:14s} {mc:>7s} {wc:>7s} {r['action']:8s}")
 
 
 if __name__ == "__main__":
