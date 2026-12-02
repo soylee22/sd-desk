@@ -20858,7 +20858,7 @@
  {
   "ticker": "JMBA.DE",
   "alt": "",
-  "name": "JPMorgan USD Emerging Markets Sovereign Bond (Acc)",
+  "name": "JPMorgan USD Emerging Markets Bond Active (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
@@ -20869,7 +20869,7 @@
  {
   "ticker": "JMBE.DE",
   "alt": "",
-  "name": "JPMorgan USD Emerging Markets Sovereign Bond (Acc)",
+  "name": "JPMorgan USD Emerging Markets Bond Active (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
@@ -20880,7 +20880,7 @@
  {
   "ticker": "JMBP.L",
   "alt": "",
-  "name": "JPMorgan USD Emerging Markets Sovereign Bond (Dist)",
+  "name": "JPMorgan USD Emerging Markets Bond Active (Dist)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
@@ -20957,7 +20957,7 @@
  {
   "ticker": "JPBM.L",
   "alt": "",
-  "name": "JPMorgan USD Emerging Markets Sovereign Bond (Dist)",
+  "name": "JPMorgan USD Emerging Markets Bond Active (Dist)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
@@ -27104,6 +27104,17 @@
   "t212": "SASLl_EQ"
  },
  {
+  "ticker": "SAT1.L",
+  "alt": "",
+  "name": "Schroder CoCo Financial Credit Active (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE0004ZFNTZ6",
+  "t212": "SAT1l_EQ"
+ },
+ {
   "ticker": "SAUA.MI",
   "alt": "",
   "name": "iShares MSCI USA Screened (Acc)",
@@ -27841,6 +27852,17 @@
   "t212": "SEUAd_EQ"
  },
  {
+  "ticker": "SEUP.L",
+  "alt": "",
+  "name": "Schroder Europe Equity Active (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000RJ3QL33",
+  "t212": "SEUPl1_EQ"
+ },
+ {
   "ticker": "SEUR.L",
   "alt": "",
   "name": "WisdomTree Short EUR Long USD",
@@ -28301,6 +28323,17 @@
   "currency": "GBX",
   "isin": "XS2472196927",
   "t212": "SJPNl_EQ"
+ },
+ {
+  "ticker": "SJPP.L",
+  "alt": "",
+  "name": "Schroder Japan Equity Active (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000MMDB5G8",
+  "t212": "SJPPl1_EQ"
  },
  {
   "ticker": "SJPY.L",
@@ -29141,7 +29174,7 @@
  {
   "ticker": "SPPU.DE",
   "alt": "",
-  "name": "SPDR Bloomberg U.S. Corporate Scored (Acc)",
+  "name": "State Street SPDR Bloomberg U.S. Corporate Scored (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
@@ -29940,6 +29973,17 @@
   "currency": "USD",
   "isin": "GB00B15KY658",
   "t212": "SUGAl_EQ"
+ },
+ {
+  "ticker": "SUIG.L",
+  "alt": "",
+  "name": "Schroder USD Investment Grade Corporate Bond Active (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE000TG7T8V7",
+  "t212": "SUIGl_EQ"
  },
  {
   "ticker": "SUJA.L",
