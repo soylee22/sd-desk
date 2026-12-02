@@ -17,6 +17,7 @@ import html
 import json
 import mimetypes
 import os
+import re
 import smtplib
 import sys
 import time
@@ -50,6 +51,19 @@ REQUIRED_FIELDS = (
 )
 
 
+def _collect_prose(art: dict[str, Any]) -> list[str]:
+    texts = [str(art.get("title", "")), str(art.get("standfirst", ""))]
+    texts.extend(str(p) for p in art.get("summary_points", []))
+    for sec in art.get("sections", []):
+        texts.append(str(sec.get("heading", "")))
+        texts.extend(str(p) for p in sec.get("paragraphs", []))
+    abox = art.get("academic_box") or {}
+    if abox.get("title"):
+        texts.append(str(abox["title"]))
+    texts.extend(str(p) for p in abox.get("paragraphs", []))
+    return texts
+
+
 def _validate_article(art: dict[str, Any]) -> None:
     missing = [k for k in REQUIRED_FIELDS if k not in art or not art[k]]
     if missing:
@@ -61,6 +75,24 @@ def _validate_article(art: dict[str, Any]) -> None:
         full = PUBLIC_DIR / rel
         if not full.exists():
             raise FileNotFoundError(f"Referenced chart does not exist: {full}")
+
+    # Enforce banned punctuation rules (no semicolons, em dashes, or en dashes)
+    banned = {";": "semicolon", "\u2014": "em dash", "\u2013": "en dash"}
+    prose_all = "\n".join(_collect_prose(art))
+    found_banned = [name for ch, name in banned.items() if ch in prose_all]
+    if found_banned:
+        raise ValueError(f"Article prose contains banned punctuation: {', '.join(found_banned)}")
+
+    # Warn if narrative prose is overloaded with raw SD mentions
+    body_paras = "\n".join(
+        str(p) for sec in art.get("sections", []) for p in sec.get("paragraphs", [])
+    )
+    sd_hits = len(re.findall(r"\bSD\b", body_paras))
+    if sd_hits > 8:
+        print(
+            f"[publish_dispatch] Style warning: narrative body mentions 'SD' {sd_hits} times (target <= 6; weave metrics more naturally).",
+            file=sys.stderr,
+        )
 
 
 def cmd_publish(input_path: Path) -> int:
@@ -84,6 +116,15 @@ def cmd_publish(input_path: Path) -> int:
     out_file = DISPATCH_DIR / f"{edition_date}.json"
     out_file.write_text(json.dumps(art, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    # Prune any unreferenced candidate charts generated for this edition date
+    kept_files = {(PUBLIC_DIR / ch["file"]).resolve() for ch in art.get("charts", []) if ch.get("file")}
+    charts_dir = DISPATCH_DIR / "charts"
+    if charts_dir.exists():
+        for png in charts_dir.glob(f"{edition_date}-*.png"):
+            if png.resolve() not in kept_files:
+                png.unlink()
+                print(f"[publish_dispatch] Pruned unused candidate chart: {png.name}")
+
     # Rebuild index.json from all edition files
     editions = []
     for p in sorted(DISPATCH_DIR.glob("20*.json"), reverse=True):
@@ -91,6 +132,7 @@ def cmd_publish(input_path: Path) -> int:
             d = json.loads(p.read_text(encoding="utf-8"))
             editions.append({
                 "date": d["date"],
+                "beat": d.get("beat", ""),
                 "kicker": d["kicker"],
                 "title": d["title"],
                 "standfirst": d["standfirst"],
