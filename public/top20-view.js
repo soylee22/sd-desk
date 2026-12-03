@@ -466,7 +466,14 @@
     out.push(`<path d="${linePath(z1Arr)}" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,3" opacity="0.65" />`);
     out.push(`<path d="${linePath(z2Arr)}" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3,3" opacity="0.55" />`);
     out.push(`<path d="${linePath(smaArr)}" fill="none" stroke="#f59e0b" stroke-width="1.8" />`);
-    out.push(`<path d="${linePath(src.c)}" fill="none" stroke="#ffffff" stroke-width="2" />`);
+    // The newest week or month is "in flight" until its period closes: dashed segment, hollow point.
+    const inFlight = n >= 2 && window.SDMath.barInFlight(src.t[n - 1], src.t[n - 2]);
+    if (inFlight && src.c[n - 1] != null && src.c[n - 2] != null) {
+      out.push(`<path d="${linePath(src.c.slice(0, n - 1))}" fill="none" stroke="#ffffff" stroke-width="2" />`);
+      out.push(`<line x1="${xOf(n - 2).toFixed(1)}" y1="${yOf(src.c[n - 2]).toFixed(1)}" x2="${xOf(n - 1).toFixed(1)}" y2="${yOf(src.c[n - 1]).toFixed(1)}" stroke="#ffffff" stroke-width="2" stroke-dasharray="3,3" opacity="0.8" />`);
+    } else {
+      out.push(`<path d="${linePath(src.c)}" fill="none" stroke="#ffffff" stroke-width="2" />`);
+    }
 
     const hi = state.hoverIdx != null && state.hoverIdx < n ? state.hoverIdx : null;
     const activeI = hi != null ? hi : n - 1;
@@ -485,13 +492,17 @@
       }
     } else if (pxVal != null) {
       const belowSma = smaVal != null && pxVal < smaVal;
-      out.push(`<circle cx="${xOf(n - 1).toFixed(1)}" cy="${yOf(pxVal).toFixed(1)}" r="3.5" fill="${belowSma ? "#22c55e" : "#ffffff"}" stroke="#000" stroke-width="1" />`);
+      const dotCol = belowSma ? "#22c55e" : "#ffffff";
+      out.push(inFlight
+        ? `<circle cx="${xOf(n - 1).toFixed(1)}" cy="${yOf(pxVal).toFixed(1)}" r="3.5" fill="#000000" stroke="${dotCol}" stroke-width="1.6" />`
+        : `<circle cx="${xOf(n - 1).toFixed(1)}" cy="${yOf(pxVal).toFixed(1)}" r="3.5" fill="${dotCol}" stroke="#000" stroke-width="1" />`);
     }
 
     const tfLabel = isWeekly ? "Weekly Close (2Y)" : "Monthly Close (5Y)";
+    const flightTxt = inFlight ? ` · latest ${isWeekly ? "week" : "month"} in flight` : "";
     const hdrTxt = hi != null
-      ? `${src.t[hi]} · Close ${fmtPx(pxVal, r.currency)} · 21M SMA ${fmtPx(smaVal, r.currency)} (${fmtSigned(pctVal, 1)})`
-      : `${tfLabel} (white) · 21M SMA (amber) · -1/-2/-3 ATR Zones`;
+      ? `${src.t[hi]}${inFlight && hi === n - 1 ? " (in flight)" : ""} · ${inFlight && hi === n - 1 ? "Price" : "Close"} ${fmtPx(pxVal, r.currency)} · 21M SMA ${fmtPx(smaVal, r.currency)} (${fmtSigned(pctVal, 1)})`
+      : `${tfLabel} (white) · 21M SMA (amber) · -1/-2/-3 ATR Zones${flightTxt}`;
     out.push(`<text x="${pad.l + 4}" y="${pad.t - 6}" fill="${hi != null ? "#ffffff" : "#8c8c8c"}" font-size="10.5" font-weight="${hi != null ? "600" : "400"}">${hdrTxt}</text>`);
 
     svg.innerHTML = out.join("");

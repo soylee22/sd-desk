@@ -1,6 +1,6 @@
 # SD Desk Macro Dispatch Editorial & Runbook
 
-This guide governs every automated weekday run of the **SD Desk Macro Dispatch**.
+This guide governs every automated weekday run of the **SD Desk Macro Dispatch**. A Claude cloud routine runs it each weekday at 22:45 UTC, after the global radar scan. Run every command from the repository root.
 
 ## Objective
 
@@ -39,16 +39,17 @@ The `DESK SIGNAL` badge at the top of the page already reports the Core 5-ETF mo
 
 Run each command cleanly as written (avoid shell subshell wrappers like `$(date ...)` so unattended permission grants match cleanly):
 
-1. Sync the repo:
+1. Sync the repo and install the chart libraries:
    ```bash
-   git -C /Users/leeslater/projects/sd-desk pull --ff-only origin main
+   git pull --ff-only origin main
+   pip install matplotlib numpy
    ```
 2. Build today's full multi-pillar snapshot and render the 6 candidate FT charts (the script defaults to today's UTC date and `/tmp/sd-desk-dispatch-snapshot.json`):
    ```bash
-   python3 /Users/leeslater/projects/sd-desk/scripts/dispatch_snapshot.py
+   python3 scripts/dispatch_snapshot.py
    ```
-   Read `/tmp/sd-desk-dispatch-snapshot.json`. Check `recent_editions` so you rotate away from the last two beats. Pick today's single strongest story beat and select **2 or 3 charts** from `generated_charts` that genuinely illustrate that story. Visually inspect those chosen PNGs under `/Users/leeslater/projects/sd-desk/public/data/dispatches/charts/` to verify legibility.
-3. Run **live web searches** (`search_web`) for:
+   Read `/tmp/sd-desk-dispatch-snapshot.json`. Check `recent_editions` so you rotate away from the last two beats. Pick today's single strongest story beat and select **2 or 3 charts** from `generated_charts` that genuinely illustrate that story. Visually inspect those chosen PNGs under `public/data/dispatches/charts/` to verify legibility.
+3. Run **live web searches** (the WebSearch tool) for:
    - The real market catalysts behind today's chosen story (earnings, central banks, bond yields, fund flows, trust discounts, macro releases, geopolitics).
    - **1 or 2 verified academic or policy papers** (NBER, BIS, IMF, Journal of Finance, JFE, RFS, JPE, FAJ) that genuinely explain the economic mechanism at the heart of today's column. Verify authors, year, and URL.
 4. Write `/tmp/sd-desk-dispatch-draft.json` using this exact schema:
@@ -68,13 +69,13 @@ Run each command cleanly as written (avoid shell subshell wrappers like `$(date 
    - `sources`: array of `{"title": "...", "outlet": "...", "date": "...", "url": "..."}` covering every news story and paper cited
 5. Validate, publish (which also prunes unused PNGs for today's date and checks punctuation/style), and dry-run the email renderer:
    ```bash
-   python3 /Users/leeslater/projects/sd-desk/scripts/publish_dispatch.py publish --input /tmp/sd-desk-dispatch-draft.json
-   python3 /Users/leeslater/projects/sd-desk/scripts/publish_dispatch.py email --dry-run
+   python3 scripts/publish_dispatch.py publish --input /tmp/sd-desk-dispatch-draft.json
+   python3 scripts/publish_dispatch.py email --dry-run
    ```
-6. Stage, commit, rebase onto any hourly refresh commits, and push to `origin main` (which deploys GitHub Pages and triggers `.github/workflows/dispatch-email.yml`):
+6. Commit the edition to a branch named `claude/dispatch-YYYY-MM-DD` (the edition date) and push that branch. Do not push to `main`. The workflow `.github/workflows/dispatch-land.yml` copies `public/data/dispatches/` onto `main`, starts the Pages deploy, sends the Dispatch email and deletes the branch. Put no AI attribution in the commit message: no `Co-Authored-By` trailer and no session link.
    ```bash
-   git -C /Users/leeslater/projects/sd-desk add public/data/dispatches/
-   git -C /Users/leeslater/projects/sd-desk commit -m "dispatch: daily macro briefing"
-   git -C /Users/leeslater/projects/sd-desk pull --rebase --autostash origin main
-   git -C /Users/leeslater/projects/sd-desk push origin main
+   git checkout -b claude/dispatch-YYYY-MM-DD
+   git add public/data/dispatches/
+   git commit -m "dispatch: YYYY-MM-DD"
+   git push origin claude/dispatch-YYYY-MM-DD
    ```

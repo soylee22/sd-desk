@@ -350,14 +350,36 @@
       ctx.strokeStyle = grad;
       ctx.lineWidth = 1.75;
       ctx.lineJoin = "round";
+      // The newest bar is "in flight" while its week or day is still open:
+      // its segment is dashed and its point hollow until the period closes.
+      const inFlight = n >= 2 && window.SDMath.barInFlight(t[n - 1], t[n - 2]);
+      const solidEnd = inFlight && i1 === n - 1 ? n - 2 : i1;
       ctx.beginPath();
-      for (let i = i0; i <= i1; i++) {
+      for (let i = i0; i <= solidEnd; i++) {
         const px = xOf(i);
         const py = yOf(c[i]);
         if (i === i0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
       ctx.stroke();
+      if (inFlight && i1 === n - 1 && n - 2 >= i0) {
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = "#a78bfa";
+        ctx.beginPath();
+        ctx.moveTo(xOf(n - 2), yOf(c[n - 2]));
+        ctx.lineTo(xOf(n - 1), yOf(c[n - 1]));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#000000";
+        ctx.strokeStyle = "#a78bfa";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(xOf(n - 1), yOf(c[n - 1]), 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
 
       // Current price line
       const lastPx = c[n - 1];
@@ -437,6 +459,12 @@
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillText(fmtPx(lastPx, p.asset.currency), padL + plotW + 6, lastY);
+        if (inFlight) {
+          const tagY = lastY + 18 <= padT + plotH ? lastY + 18 : lastY - 18;
+          ctx.fillStyle = "#a78bfa";
+          ctx.font = `600 9.5px ${TV_FONT}`;
+          ctx.fillText("in flight", padL + plotW + 6, tagY);
+        }
       }
 
       // Authentic TradingView dark #303030 crosshair axis pills on BOTH Y and X axes
@@ -464,7 +492,8 @@
 
         // Top-left bar readout
         const zAt = st.residuals[hoverIdx];
-        const txt = `${dtLbl}  ${fmtPx(c[hoverIdx], p.asset.currency)} ${p.asset.currency}  Z ${zAt >= 0 ? "+" : ""}${zAt.toFixed(2)} SD`;
+        const flightTxt = inFlight && hoverIdx === n - 1 ? "  · in flight" : "";
+        const txt = `${dtLbl}  ${fmtPx(c[hoverIdx], p.asset.currency)} ${p.asset.currency}  Z ${zAt >= 0 ? "+" : ""}${zAt.toFixed(2)} SD${flightTxt}`;
         ctx.fillStyle = "rgba(19, 19, 19, 0.92)";
         ctx.strokeStyle = "#303030";
         const tw = ctx.measureText(txt).width + 12;

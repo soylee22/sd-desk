@@ -134,7 +134,8 @@
     let statusTxt = "Up to date";
     if (!last) { status = "unknown"; statusTxt = "No record yet"; }
     else if (prev && last.getTime() < prev.getTime() - 15 * 60000) {
-      if (job.oncePerDay && sentDay === ukDate(now)) { status = "ok"; }
+      // A once-per-day job counts as done for a slot if it sent on that slot's UK day.
+      if (job.oncePerDay && sentDay === ukDate(prev)) { status = "ok"; }
       else {
         const late = now - prev;
         status = late > 12 * 3600000 ? "stale" : "late";

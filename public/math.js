@@ -10,6 +10,28 @@
     return new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
   }
 
+  /* True when the newest bar's period has not closed yet, so its close can still move.
+     lastLabel is "YYYY-MM" (monthly) or "YYYY-MM-DD". prevLabel gives the bar spacing.
+     Weekly bars close at Saturday 00:00 UTC of their week, whichever weekday labels them.
+     Daily bars close at 21:00 UK time, after the US close. */
+  function barInFlight(lastLabel, prevLabel, now) {
+    if (!lastLabel) return false;
+    now = now || new Date();
+    if (String(lastLabel).length === 7) return lastLabel === now.toISOString().slice(0, 7);
+    const last = parseIsoDate(lastLabel);
+    const gapDays = prevLabel ? (last - parseIsoDate(prevLabel)) / 86400000 : 1;
+    if (gapDays >= 5) {
+      const dow = last.getUTCDay();
+      const toNextMonday = (8 - dow) % 7 || 7;
+      return now.getTime() < last.getTime() + (toNextMonday - 2) * 86400000;
+    }
+    const uk = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23",
+    }).formatToParts(now).reduce((o, p) => ((o[p.type] = p.value), o), {});
+    const ukDay = `${uk.year}-${uk.month}-${uk.day}`;
+    return lastLabel === ukDay && Number(uk.hour) < 21;
+  }
+
   function formatIsoDate(d) {
     const y = d.getUTCFullYear();
     const m = String(d.getUTCMonth() + 1).padStart(2, "0");
@@ -418,6 +440,7 @@
     EQUITIES,
     ALL_IDS,
     parseIsoDate,
+    barInFlight,
     sliceByLookback,
     welfordOLS,
     causalExpandingZ,
