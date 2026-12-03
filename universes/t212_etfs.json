@@ -20240,6 +20240,28 @@
   "t212": "IYR_EQ"
  },
  {
+  "ticker": "J0GM.L",
+  "alt": "",
+  "name": "Jupiter Origin Global Emerging Markets Active Equity (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "IE000IEQEYZ8",
+  "t212": "J0GMl_EQ"
+ },
+ {
+  "ticker": "J0GX.L",
+  "alt": "",
+  "name": "Jupiter Origin Global ex-US Active Equity (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "IE0004EOTCG6",
+  "t212": "J0GXl_EQ"
+ },
+ {
   "ticker": "J1GR.DE",
   "alt": "",
   "name": "Amundi MSCI Japan ESG Broad Transition (Acc)",
