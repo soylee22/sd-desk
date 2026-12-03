@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-03",
+  "beat": "funds-trusts",
+  "kicker": "LONDON TRUSTS & ETFS",
+  "title": "Why London's private equity trusts and junk bond ETFs broke together",
+  "standfirst": "Across nearly 3,000 London-listed funds and European exchange-traded vehicles, investors are paying up for cash-rich equity income and floating-rate bills while marking down private equity trusts and high-yield credit as if five per cent bond yields are here to stay.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-03 (21:29 UTC) · Global Scanners 2026-12-03 (22:29 UTC)",
+  "summary_points": [
+    "**Duration and liquidity are being repriced inside the fund tape:** With US 10-year Treasury yields back above 5% and markets bracing for another Federal Reserve rate rise on 9 December, high-yield corporate bond funds make up eight of the ten most depressed non-leveraged ETFs on the Trading 212 scanner, while USD floating-rate Treasury bills sit near record highs.",
+    "**London investment trusts split down the middle:** Listed private equity, property, and direct-lending trusts trade deep below their long-run trends (led by HgCapital Trust around a 30% discount to September net asset value), even as global and UK equity-income trusts sit near the top of their historical ranges.",
+    "**Exits contradict the gloom, up to a point:** Realisations such as Hg's sale of fund administrator Gen II to KKR at a 34% uplift to book value show underlying buyout marks are not fictional, yet public shareholders still demand a steep liquidity and AI-disruption haircut.",
+    "**Policy shocks drive sharp thematic dispersion:** A coordinated NSA and CISA warning on post-quantum cryptography triggered a weekly surge across cybersecurity and defence ETFs alongside a slump in crypto ETPs, while Biogen's cutaneous lupus trial lifted biotechnology trusts."
+  ],
+  "key_table": {
+    "title": "Inside the fund bifurcation: depressed vehicles vs crowded winners",
+    "headers": [
+      "Vehicle (Ticker)",
+      "Wrapper · Focus",
+      "Close (3 Dec)",
+      "Log Z (2500D)",
+      "Fit (R)"
+    ],
+    "rows": [
+      [
+        "HgCapital Trust (HGT.L)",
+        "AIC IT · Private Equity",
+        "379.0p",
+        "-2.57 SD",
+        "0.915"
+      ],
+      [
+        "Partners Group PE (PEY.L)",
+        "AIC IT · Private Equity",
+        "EUR 6.72",
+        "-2.44 SD",
+        "0.728"
+      ],
+      [
+        "Oakley Capital Inv. (OCI.L)",
+        "AIC IT · Private Equity",
+        "520.0p",
+        "-2.02 SD",
+        "0.957"
+      ],
+      [
+        "Fidelity Global HY GBP (FHYG.L)",
+        "UCITS ETF · High Yield",
+        "£6.46",
+        "-3.03 SD",
+        "0.971"
+      ],
+      [
+        "Amundi USD High Yield (UHYC.L)",
+        "UCITS ETF · High Yield",
+        "$11.62",
+        "-3.01 SD",
+        "0.949"
+      ],
+      [
+        "WisdomTree USD FRN (TFRP.L)",
+        "UCITS ETF · Floating Treasury",
+        "4,789.5p",
+        "+3.39 SD",
+        "0.859"
+      ],
+      [
+        "BlackRock Inc. & Growth (BRIG.L)",
+        "AIC IT · UK Equity Income",
+        "252.0p",
+        "+2.46 SD",
+        "0.869"
+      ],
+      [
+        "Murray International (MYI.L)",
+        "AIC IT · Global Equity Income",
+        "382.0p",
+        "+2.21 SD",
+        "0.659"
+      ],
+      [
+        "BioPharma Credit (BPCR.L)",
+        "AIC IT · Healthcare Lending",
+        "$0.982",
+        "+2.27 SD",
+        "0.958"
+      ],
+      [
+        "Global X Cybersecurity (BUGG.L)",
+        "UCITS ETF · Thematic Tech",
+        "£19.45",
+        "+3.59 SD (+1.05 wk)",
+        "0.628"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "A quiet referendum on when cash actually arrives",
+      "paragraphs": [
+        "If you want to know what global investors truly fear in December 2026, skip the headline equity indices and read the London fund tape. On the surface, equity markets still look remarkably composed. Yet across 2,721 Trading 212 exchange-traded funds and 242 Association of Investment Companies trusts, capital is sorting itself along one blunt fault line: whether a portfolio hands back real cash today or asks shareholders to wait until the 2030s.",
+        "Wait for the money, and you are being marked down hard. That rule now unites two cornerstones of UK wealth management that normally move to different rhythms: high-yield corporate bond ETFs and London-listed private equity trusts. Eight of the ten most depressed non-leveraged ETFs on the scanner are high-yield credit trackers, sitting roughly three standard deviations below their long-term price trends. Right beside them in the investment trust cellar sit flagship buyout vehicles, property REITs, and direct-lending funds.",
+        "Meanwhile, funds that distribute income promptly or reset their coupons with policy rates have rarely been more crowded. UK and global equity-income trusts, floating-rate US Treasury ETFs, and money-market funds sit comfortably above their decade trends. Even inside private credit, specialist short-duration lenders such as BioPharma Credit trade near the top of their historical range while general infrastructure debt and European logistics property languish."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Why private equity trusts wear a thirty per cent haircut",
+      "paragraphs": [
+        "HgCapital Trust is the clearest test case in London. The trust holds a concentrated book of unquoted enterprise software and business-services firms across Europe and North America, one of the cleanest compounding stories of the past decade. On Thursday its shares closed at 379 pence, roughly 30% below the 539.1 pence net asset value last reported for 30 September and well beneath its long-run growth path at -2.57 SD. Partners Group Private Equity and Oakley Capital Investments show the same bruise, dragging the AIC private equity sector median down to -0.68 SD while property trusts sit almost as low.",
+        "Two distinct anxieties explain why public shareholders refuse to pay net asset value. The first is structural scepticism towards enterprise software multiples in an era of agentic artificial intelligence. Public software names from Intuit to ServiceNow have already suffered sharp deratings this autumn, and listed trust investors are marking down unquoted software portfolios in advance rather than waiting for quarterly appraisals to catch up. The second is plain opportunity cost: when safe short-term paper yields four to five per cent, locking capital into illiquid vehicles with multi-year exit horizons demands a wider margin of safety.",
+        "What makes the gap intriguing is that real-world buyers are not endorsing the pessimism. In October, Hg sold fund administrator Gen II Fund Services to KKR at a $5.1 billion enterprise value, valuing the trust's stake at £71 million, a 34% uplift over its prior carrying value. Management and staff have stepped up personal share purchases alongside £19 million of first-half buybacks. Either private buyout sponsors are overpaying in bilateral deals, or listed London shareholders are applying a double discount for software risk and closed-end illiquidity."
+      ],
+      "chart_id": "funds-sectors"
+    },
+    {
+      "heading": "Five per cent Treasuries break the junk bond carry trade",
+      "paragraphs": [
+        "The mirror image of that discount sits in fixed income, where the spread between floating-rate bills and fixed-rate credit has snapped open. With resilient US labour and manufacturing figures pushing 10-year Treasury yields back above 5% this week, and interest-rate futures pricing a near-certain 25 basis point Federal Reserve hike to a 4.00%-4.25% range on 9 December, duration has turned toxic again across sovereign curves. Long-dated US Treasuries sit deeper below trend than almost any major macro asset, while long Eurozone bonds and UK index-linked gilts remain mired in negative territory.",
+        "In Britain, the Bank of England faces a similar bind ahead of its 17 December policy decision. Headline CPI ticked up to 3.6% in October and Ofgem's scheduled January energy cap rise threatens to keep inflation elevated into mid-2027, holding 10-year gilt yields around 5.2% to 5.3%. Short-dated UK gilts have held their ground near +1.91 SD as a cash-like shelter, yet anything further out the curve has bled.",
+        "That macro backdrop explains why high-yield corporate bond ETFs have broken down even though headline credit spreads look calm. The ICE BofA US high-yield option-adjusted spread closed November near 360 to 368 basis points, only 16 basis points wider on the month and well shy of stress levels. Junk bond funds are not pricing an imminent wave of corporate defaults. They are suffering from fixed-coupon duration against rising Treasury yields and investor preference for WisdomTree's USD Floating Rate Treasury Bond ETF, which captures higher policy rates without taking maturity risk."
+      ],
+      "chart_id": "bond-curves"
+    },
+    {
+      "heading": "Old-economy breadth and two acute sector catalysts",
+      "paragraphs": [
+        "Equity income trusts are thriving for the same reason floating-rate notes are: their underlying portfolios lean heavily towards mature cash-generative industries rather than long-duration promises. Across 868 global single stocks, nearly 46% of FTSE 100 constituents and 44% of Euro Stoxx 50 and Nikkei 225 names sit comfortably above their decade trends, led by banking, chemicals, utilities, and energy. By contrast, only 22% of S&P 500 stocks do, leaving trusts such as BlackRock Income & Growth, Murray International, and Schroder Oriental Income riding broad old-economy leadership.",
+        "Two sharp policy and clinical shocks injected fresh dispersion into thematic ETFs this week. Seven of the eight biggest weekly gainers across all 2,721 Trading 212 ETFs were cybersecurity and defence funds, led by Global X Cybersecurity jumping over a full standard deviation in five sessions to +3.59 SD. The spark was a coordinated 2 December warning from the NSA, CISA, and the White House, backed by major artificial-intelligence and cloud providers, urging rapid migration to post-quantum cryptography after frontier AI models uncovered mathematical shortcuts threatening current encryption.",
+        "That single advisory split the technology complex down the middle. Enterprise security vendors such as Palo Alto Networks and CrowdStrike surged on expectations of a mandatory upgrade cycle, while Bitcoin and crypto-linked exchange-traded products slid sharply on anxiety over legacy cryptographic assumptions. Separately, biotechnology ETFs and London's International Biotechnology Trust extended their rally after Biogen reported positive Phase 3 cutaneous lupus data for litifilimab on Thursday, offsetting failures in systemic lupus trials and reminding investors that idiosyncratic clinical milestones still pay."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "What the split tells a sterling allocator",
+      "paragraphs": [
+        "Put those pieces together and the apparent contradiction across London funds disappears. Investors are not fleeing risk wholesale: they are pricing a sharp distinction between assets whose cash flows are immediate, contractually floating, or backed by statutory security spending, and assets whose value rests on low discount rates or illiquid exit windows. High-yield credit ETFs sit depressed not because balance sheets are collapsing, but because five per cent risk-free yields leave scant cushion for fixed coupons.",
+        "For patient buyers, the uncomfortable question sits in listed private equity and property. Deep closed-end discounts rarely close on a neat timetable, particularly while central banks are still hiking or holding restrictive rates. Yet when cash exits continue to clear at thirty per cent uplifts to carrying value while public markets price a permanent impairment, the discount is doing real analytical work: it separates genuine fundamental decay from the market's temporary price for liquidity."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: why closed-end discounts widen when liquidity tightens",
+    "paragraphs": [
+      "Two classic frameworks explain why London investment trusts trade far from net asset value without requiring investors to be irrational. In **The Review of Financial Studies** (2009), Martin Cherkes, Jacob Sagi, and Richard Stanton show that a closed-end fund exists to package illiquid underlying assets into exchange-traded shares without exposing managers to open-end redemption runs. In their model, the discount balances two forces: the liquidity convenience of listed shares minus ongoing management fees and perceived exit risk. When public markets turn volatile or risk-free yields rise, the shadow cost of locking capital in illiquid private equity or property rises relative to cash, widening the discount even when underlying cash flows hold steady.",
+      "Behavioural and arbitrage frictions compound that gap. Charles Lee, Andrei Shleifer, and Richard Thaler argued in **The Journal of Finance** (1991) that shifts in retail sentiment move closed-end discounts alongside small-cap risk appetite, while Jeffrey Pontiff demonstrated in **The Quarterly Journal of Economics** (1996) that arbitrageurs will not step in to close wide discounts when holding costs and idiosyncratic risk are high. A trust holding unquoted enterprise software cannot be hedged cleanly in public futures, so when software multiples and five per cent Treasury yields move against it at once, the discount must widen far enough to compensate buyers for waiting through the storm."
+    ]
+  },
+  "charts": [
+    {
+      "id": "funds-sectors",
+      "file": "data/dispatches/charts/2026-12-03-05-funds-sectors.png",
+      "title": "Inside the fund tape: ETF sectors and London investment trusts",
+      "caption": "Median Z-scores by category across non-leveraged Trading 212 ETFs (left) alongside the most stretched and depressed established AIC investment trusts (right)."
+    },
+    {
+      "id": "bond-curves",
+      "file": "data/dispatches/charts/2026-12-03-03-bond-curves.png",
+      "title": "Sovereign bond duration curves",
+      "caption": "Duration-bucketed weekly log Z-scores across UK Gilts, US Treasuries, and Eurozone government bonds."
+    },
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-03-06-stocks-sectors.png",
+      "title": "Under the surface of 868 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Morning Briefing: HgCapital gains 34% uplift on Gen II Fund Services sale",
+      "outlet": "QuotedData",
+      "date": "Oct 2026",
+      "url": "https://quoteddata.com/2026/10/morning-briefing-hgcapital-gains-34-uplift-on-gen-ii-fund-services-sale/"
+    },
+    {
+      "title": "United States 10-Year Government Bond Yield climbs above 5%",
+      "outlet": "Trading Economics",
+      "date": "Dec 2026",
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield/news/605965"
+    },
+    {
+      "title": "Dec. 9 Fed Rate Hike Looks Almost Certain: Here's What Could Still Surprise Stock Investors",
+      "outlet": "Nasdaq",
+      "date": "Dec 2026",
+      "url": "https://www.nasdaq.com/articles/dec-9-fed-rate-hike-looks-almost-certain-heres-what-could-still-surprise-stock-investors"
+    },
+    {
+      "title": "UK 10-Year Gilt Yield and Bank of England inflation outlook",
+      "outlet": "Trading Economics",
+      "date": "Nov / Dec 2026",
+      "url": "https://tradingeconomics.com/united-kingdom/government-bond-yield/news/602226"
+    },
+    {
+      "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation",
+      "outlet": "National Security Agency",
+      "date": "2 Dec 2026",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    },
+    {
+      "title": "One Government Warning Sent Cybersecurity Stocks Surging and Bitcoin Plunging More Than 10%",
+      "outlet": "Nasdaq",
+      "date": "Dec 2026",
+      "url": "https://www.nasdaq.com/articles/one-government-warning-sent-cybersecurity-stocks-surging-and-bitcoin-plunging-more-10"
+    },
+    {
+      "title": "Biogen Announces Topline Phase 3 Results From the Litifilimab Program in Cutaneous and Systemic Lupus",
+      "outlet": "Morningstar / GlobeNewswire",
+      "date": "3 Dec 2026",
+      "url": "https://www.morningstar.com/news/globe-newswire/9889088/biogen-announces-topline-phase-3-results-from-the-litifilimab-program-in-both-cutaneous-lupus-erythematosus-and-systemic-lupus-erythematosus"
+    },
+    {
+      "title": "A Liquidity-Based Theory of Closed-End Funds (The Review of Financial Studies Vol. 22, No. 1, pp. 257-297)",
+      "outlet": "Martin Cherkes, Jacob Sagi & Richard Stanton",
+      "date": "2009",
+      "url": "https://doi.org/10.1093/rfs/hhn028"
+    },
+    {
+      "title": "Investor Sentiment and the Closed-End Fund Puzzle (The Journal of Finance Vol. 46, No. 1, pp. 75-109)",
+      "outlet": "Charles M. C. Lee, Andrei Shleifer & Richard H. Thaler",
+      "date": "1991",
+      "url": "https://doi.org/10.1111/j.1540-6261.1991.tb03746.x"
+    },
+    {
+      "title": "Costly Arbitrage: Evidence from Closed-End Funds (The Quarterly Journal of Economics Vol. 111, No. 4, pp. 1135-1151)",
+      "outlet": "Jeffrey Pontiff",
+      "date": "1996",
+      "url": "https://doi.org/10.2307/2946710"
+    }
+  ],
+  "word_count": 1405,
+  "read_time_min": 6,
+  "published_at": "2026-12-03T22:49:22Z"
+}

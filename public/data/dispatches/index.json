@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-03T00:02:28Z",
-  "count": 2,
-  "latest": "2026-12-02",
+  "updated_at": "2026-12-03T22:49:22Z",
+  "count": 3,
+  "latest": "2026-12-03",
   "editions": [
+    {
+      "date": "2026-12-03",
+      "beat": "funds-trusts",
+      "kicker": "LONDON TRUSTS & ETFS",
+      "title": "Why London's private equity trusts and junk bond ETFs broke together",
+      "standfirst": "Across nearly 3,000 London-listed funds and European exchange-traded vehicles, investors are paying up for cash-rich equity income and floating-rate bills while marking down private equity trusts and high-yield credit as if five per cent bond yields are here to stay.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 6,
+      "word_count": 1405,
+      "published_at": "2026-12-03T22:49:22Z",
+      "file": "data/dispatches/2026-12-03.json"
+    },
     {
       "date": "2026-12-02",
       "beat": "top20-rotation",
