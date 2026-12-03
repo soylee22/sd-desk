@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-02",
+  "beat": "top20-rotation",
+  "kicker": "MEGA-CAP ROTATION",
+  "title": "As Nvidia slips beneath its long trend, the AI trade splits in two",
+  "standfirst": "Twelve hours of Capitol Hill grilling knocked Nvidia deep below its 21-month average on Wednesday, pulling Meta into negative territory and leaving Alphabet clinging to support. Yet beneath a flat S&P 500, high-bandwidth memory makers, pharma giants, and a record-breaking FTSE 100 suggest capital is rotating rather than fleeing.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-02 (23:47 UTC) · Global Scanners 2026-12-02 (22:24 UTC)",
+  "summary_points": [
+    "**Washington hits the market's narrowest bottleneck:** Nvidia fell 3.16% to $151.72 after chief executive Jensen Huang faced marathon House questioning over chip-diversion risks to China, leaving the stock 16.4% below its 21-month moving average while Meta slipped marginally below its own line.",
+    "**The AI hardware complex has fractured:** While Nvidia trades in a confirmed weekly downtrend, rival chip designer AMD and high-bandwidth memory suppliers Micron, SK Hynix, and Samsung remain 18% to 46% above their 21-month averages on tight wafer capacity.",
+    "**Headline US calm hides narrow breadth:** The S&P 500 closed essentially flat at 7,401.26, yet only 22% of its constituents sit comfortably above their decade trend compared with nearly 46% in a FTSE 100 that just set a record closing high at 10,924.10.",
+    "**Rotation, not liquidation:** Healthcare, banking, and energy leaders from Eli Lilly and Amgen to Exxon Mobil and London miners absorbed the outflow from mega-cap tech, keeping Top 20 pullback rules on hold even as sterling core rules favour buying US equities."
+  ],
+  "key_table": {
+    "title": "Global Top 20 dispersion: distance from 21-month SMA and weekly momentum",
+    "headers": [
+      "Company (Ticker)",
+      "Country · Role",
+      "Close (2 Dec)",
+      "vs 21M SMA",
+      "Weekly CTM"
+    ],
+    "rows": [
+      [
+        "NVIDIA (NVDA)",
+        "USA · AI GPUs",
+        "$151.72 (-3.16%)",
+        "-16.43%",
+        "12.7 (Downtrend)"
+      ],
+      [
+        "Meta Platforms (META)",
+        "USA · Hyperscaler",
+        "$646.30 (-0.26%)",
+        "-0.20%",
+        "48.6 (Base)"
+      ],
+      [
+        "Alphabet (GOOG)",
+        "USA · Hyperscaler",
+        "$288.49 (-2.73%)",
+        "+0.85%",
+        "17.6 (Downtrend)"
+      ],
+      [
+        "Microsoft (MSFT)",
+        "USA · Cloud & Software",
+        "$476.54 (+0.23%)",
+        "+2.80%",
+        "54.5 (Base)"
+      ],
+      [
+        "TSMC (TSM)",
+        "Taiwan · Foundry",
+        "$370.61 (-2.04%)",
+        "+12.06%",
+        "29.1 (Base)"
+      ],
+      [
+        "Samsung (005930.KS)",
+        "South Korea · Memory",
+        "KRW 195,500 (+1.19%)",
+        "+17.67%",
+        "26.0 (Base)"
+      ],
+      [
+        "SK Hynix (000660.KS)",
+        "South Korea · HBM Memory",
+        "KRW 1,291,000 (+2.46%)",
+        "+28.55%",
+        "33.4 (Base)"
+      ],
+      [
+        "Eli Lilly (LLY)",
+        "USA · Healthcare",
+        "$1,410.55 (+2.44%)",
+        "+37.76%",
+        "86.0 (Strong Up)"
+      ],
+      [
+        "Micron Technology (MU)",
+        "USA · HBM Memory",
+        "$719.51 (-1.65%)",
+        "+45.56%",
+        "33.8 (Base)"
+      ],
+      [
+        "AMD (AMD)",
+        "USA · Silicon Rival",
+        "$457.75 (-1.28%)",
+        "+46.10%",
+        "42.0 (Base)"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "A political shock hits the market's narrowest bottleneck",
+      "paragraphs": [
+        "At the closing bell on Wednesday, Wall Street's benchmark index looked the picture of serenity. The S&P 500 slipped less than three points to 7,401.26, scarcely registering a ripple after a three-day advance. Yet that calm headline concealed an extraordinary fracture inside the world's twenty largest listed companies, triggered not by an earnings miss but by twelve hours of closed-door questioning on Capitol Hill.",
+        "Nvidia fell 3.16% to $151.72, acting as the single heaviest weight on both the S&P 500 and a Nasdaq Composite that dropped 0.45% to 24,689.01. The selling followed gruelling testimony from chief executive Jensen Huang before the House Foreign Affairs Committee and the House Select Committee on the Chinese Communist Party, with general counsel Tim Teter facing lawmakers a day later. Committee leaders accused Huang of \"wilful blindness\" regarding the risk that advanced Nvidia processors had been diverted to China, capping a turbulent month that had already seen him briefly step down and return following board and White House intervention amid scrutiny over his ties to a former Megaspeed executive.",
+        "For trend-followers, the technical damage is now unambiguous. Nvidia trades 16.4% below its 21-month simple moving average of $181.55, the sharpest break beneath long-run support anywhere among the global mega-caps. Weekly Chande Trend Meter momentum has sunk to 12.7, placing the stock squarely in a downtrend. Even with the price deep inside SD Desk's pullback zone, the systematic verdict remains WAIT: valuation distance alone never overrides broken intermediate momentum while Senate public hearings still loom."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Inside the Top 20, the AI trade has fractured",
+      "paragraphs": [
+        "The surprise on Wednesday was not that Nvidia fell. It was that the rest of the artificial intelligence hardware complex refused to follow it down the stairs. Look across the Top 20 ladder and a sharp dividing line runs straight between the companies facing export-control scrutiny or hyperscaler capital-spending fatigue and the physical bottlenecks underneath them.",
+        "Clustered near the zero line alongside Nvidia sit the big software and advertising platforms whose capital budgets fund the data-centre buildout. Meta Platforms slipped 0.26% to $646.30, edging 0.2% below its 21-month average even as it opened orders for its $299 Muse Charm wearable. Alphabet dropped 2.73% to $288.49, clinging less than 1% above its own 21-month line while its weekly trend score sank into downtrend territory. Broadcom (+1.8% above its 21-month average) and Microsoft (+2.8%) sit only one bad week away from testing the same threshold.",
+        "Walk up the chart, however, and the tone transforms. Rival accelerator designer AMD trades 46.1% above its 21-month average, while Micron Technology sits 45.6% ahead. In Seoul, SK Hynix climbed 2.46% on Wednesday to stand 28.6% above its long moving average and Samsung Electronics added 1.19% to hold 17.7% clear, while Taiwan's TSMC maintains a 12.1% cushion despite a 2.04% daily dip. The industrial logic is straightforward. High-bandwidth memory, the stacked silicon required to feed AI accelerators without stalling, consumes roughly three times the wafer capacity of standard DDR5 memory per bit. That wafer intensity has crowded out conventional DRAM supply and locked hyperscalers into multi-year purchasing commitments, insulating memory margins from one company's political headaches.",
+        "Just as telling is who occupies the middle and upper rungs away from silicon altogether. Eli Lilly jumped 2.44% to $1,410.55 on Wednesday, 37.8% above its 21-month average, after UBS raised its price target to $1,720 and the drugmaker announced an AI antibody partnership with Biolojic Design alongside positive Phase 3 data for Jaypirca. Apple, still the world's largest company at $5.1 trillion, sits 27.6% above its 21-month trend, joined comfortably above trend by Johnson & Johnson, Visa, Exxon Mobil, Walmart, and a Berkshire Hathaway steadying after the passing of Warren Buffett at 96."
+      ],
+      "chart_id": "top20-sma"
+    },
+    {
+      "heading": "Beneath a flat S&P 500 lies a London record",
+      "paragraphs": [
+        "Zooming out from the twenty giants to 869 single stocks across New York, London, continental Europe, and Tokyo explains why index-level commentary so often misleads investors. While the Nasdaq sagged, the Dow Jones Industrial Average added 321.99 points, or 0.63%, to close at 51,257.32 for its seventh consecutive gain. Across the Atlantic, the FTSE 100 surged 1.3%, or 138.71 points, to set an all-time closing record at 10,924.10.",
+        "London's rally had tangible macro fuel. With US 10-year Treasury yields pushing past 5% ahead of this month's Federal Reserve meeting and Brent crude holding above $93 a barrel on shipping security tensions in the Strait of Hormuz, investors sought shelter in energy majors, industrial and precious-metal miners, and cash-generative blue chips. In an index short on semiconductor giants and rich in oil, commodities, and banks, higher resource prices and global tech jitters worked as a tailwind.",
+        "Under the surface of the 869-stock universe, that divergence shows up starkly in constituent breadth. The median S&P 500 stock sits dead flat on its decade log-regression trend (+0.02 SD), with 24.9% of members languishing in the depressed lower band and only 21.9% stretched into the upper tier. By contrast, 45.9% of FTSE 100 constituents trade in that upper band above +1 SD, with just 8.2% trailing below trend. Tokyo's Nikkei 225 and the Euro Stoxx 50 display similarly broad participation, each placing more than two-fifths of their members in the upper band.",
+        "Sector rankings spell out what a 5% discount-rate world rewards. Banking leads the global tape at a median +1.27 SD, followed closely by food producers, chemicals, retail, machinery, energy, financials, and utilities. In US healthcare, Amgen jumped 3.38% to $482.42 on Wednesday after a Wells Fargo upgrade, joining defensive stalwarts near the top of their multi-year ranges. At the opposite end, consumer discretionary names sit deep below trend, and high-multiple software and luxury compounders from Fair Isaac and Intuit to Oracle, ServiceNow, and Hermès remain heavily marked down from their 2020-2024 trajectories."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "What trend discipline says when leadership turns",
+      "paragraphs": [
+        "Markets rarely announce a leadership change with a synchronised crash. More often, as Wednesday's session demonstrated, the headline benchmark marks time while capital quietly migrates out of yesterday's crowded consensus and into sectors with immediate cash flow or physical supply constraints. Treating US mega-cap technology as a single monolithic bet misses the chasm separating Nvidia's export-control risk from the wafer scarcity supporting Korean and American memory makers, or the widening valuation gap between New York and London.",
+        "For disciplined investors, that split reinforces why valuation triggers and trend filters do different jobs. Inside the Top 20 scanner, Nvidia and Meta are the only giants sitting in the pullback zone, yet weak weekly momentum keeps both parked on WAIT until buyers regain control of the tape. Across the broader core allocation, meanwhile, sterling investors face the opposite asymmetry: London's record run has pushed the UK large-cap sleeve well above its long-run pace, while currency effects and tech-led hesitation leave the sterling S&P 500 sleeve slightly below its post-2010 trend. Keeping fresh monthly contributions aimed at unhedged US index exposure (BUY CSP1 + SWEEP IGL5) while refusing to catch falling single-stock knives respects both sides of that evidence."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "Granular shocks, index concentration, and why trend rules wait",
+    "paragraphs": [
+      "Two empirical pillars explain why a single firm's Washington hearing can unsettle global risk appetite while trend rules counsel patience. First, Xavier Gabaix (Econometrica, 2011, \"The Granular Origins of Aggregate Fluctuations\", NBER Working Paper 15286) refuted the textbook assumption that company-level shocks automatically cancel out in large economies. When firm sizes follow a fat-tailed power law, idiosyncratic shocks to the biggest corporate nodes fail to diversify away and can explain roughly a third of aggregate fluctuations. With Apple valued at $5.1 trillion and Nvidia at $3.66 trillion, export-control hearings around one semiconductor leader carry immediate index-level consequences, even while broad sector and geographic diversification dampens the blow inside benchmarks like the Dow and FTSE 100.",
+      "Second, Tobias Moskowitz, Yao Hua Ooi, and Lasse Heje Pedersen (Journal of Financial Economics, 2012, \"Time Series Momentum\") examined 58 liquid equity, bond, currency, and commodity futures markets across more than a quarter-century and documented persistent return trends over one-to-twelve-month horizons in every single asset class tested, followed by partial mean reversion over longer windows. That empirical pattern is the exact rationale behind pairing a 21-month moving-average pullback screen with a weekly Chande Trend Meter filter: when time-series momentum points firmly downward, buying a 16% discount too early courts further drawdown, whereas waiting for weekly trend repair harvests the eventual turn without guessing the bottom."
+    ]
+  },
+  "charts": [
+    {
+      "id": "top20-sma",
+      "file": "data/dispatches/charts/2026-12-02-04-top20-sma.png",
+      "title": "Global Top 20 mega-caps vs 21-month moving average",
+      "caption": "Where the world's 20 largest listed companies trade relative to their 21-month SMA, alongside Weekly CTM momentum readings."
+    },
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-02-06-stocks-sectors.png",
+      "title": "Under the surface of 869 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nvidia chief accused of 'wilful blindness' over China risks in 12-hour House grilling",
+      "outlet": "The Guardian",
+      "date": "1 Dec 2026",
+      "url": "https://www.theguardian.com/technology/2026/dec/01/jensen-huang-house-questioning-over-chinese-spy-affair"
+    },
+    {
+      "title": "Nvidia's 103% revenue growth clashes with mounting legal uncertainty",
+      "outlet": "Investing.com",
+      "date": "2 Dec 2026",
+      "url": "https://uk.investing.com/analysis/nvidias-103-revenue-growth-clashes-with-mounting-legal-uncertainty-200629902"
+    },
+    {
+      "title": "FTSE 100 hits record closing high of 10,924 despite Nvidia sell-off",
+      "outlet": "Share Talk",
+      "date": "2 Dec 2026",
+      "url": "https://www.share-talk.com/ftse-100-hits-record-closing-high-of-10924-despite-nvidia-sell-off/"
+    },
+    {
+      "title": "Stock Market Today, Dec. 2: Dow Jumps More Than 300 Points as Tech Stocks Slide",
+      "outlet": "The Motley Fool",
+      "date": "2 Dec 2026",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-dow-jumps-more-than-300-points-as-tech-stocks-slide-is-wall-street-rotating-away-from-ai/"
+    },
+    {
+      "title": "Memory Stocks Remember How to Rally",
+      "outlet": "Zacks Investment Research",
+      "date": "Nov 2026",
+      "url": "https://www.zacks.com/commentary/3037864/memory-stocks-remember-how-to-rally"
+    },
+    {
+      "title": "Eli Lilly Stocks Rise 2.34% as UBS Lifts Target to $1,720",
+      "outlet": "GuruFocus / TradingView",
+      "date": "2 Dec 2026",
+      "url": "https://www.tradingview.com/news/gurufocus:18dd1c497094b:0-eli-lilly-stocks-rise-2-34-as-ubs-lifts-target-to-1-720/"
+    },
+    {
+      "title": "The Granular Origins of Aggregate Fluctuations (Econometrica Vol. 79, No. 3, pp. 733-772, NBER WP 15286)",
+      "outlet": "Xavier Gabaix",
+      "date": "2011",
+      "url": "https://doi.org/10.3982/ECTA8769"
+    },
+    {
+      "title": "Time Series Momentum (Journal of Financial Economics Vol. 104, No. 2, pp. 228-250)",
+      "outlet": "Tobias J. Moskowitz, Yao Hua Ooi & Lasse Heje Pedersen",
+      "date": "2012",
+      "url": "https://doi.org/10.1016/j.jfineco.2011.11.003"
+    }
+  ],
+  "word_count": 1397,
+  "read_time_min": 6,
+  "published_at": "2026-12-03T00:02:28Z"
+}
