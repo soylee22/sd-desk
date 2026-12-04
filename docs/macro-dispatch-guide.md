@@ -19,9 +19,9 @@ Check `recent_editions` inside `/tmp/sd-desk-dispatch-snapshot.json` before choo
 | `single-stocks` | **Global Single Stocks (~869 S&P 500, FTSE 100, Euro Stoxx 50, Nikkei 225)** | Index breadth lying beneath calm headlines, sector rotation (banks/utilities vs software/luxury), fallen high-fit compounders vs crowded defensives | `stocks-sectors`, `countries` |
 | `bonds-commodities` | **Sovereign Curves, Inflation & Real Assets** | Front-end carry vs long-end pain across UK gilts, US Treasuries and Euro bonds, real yields and linkers, gold vs copper vs crude oil | `bond-curves`, `cross-asset` |
 | `countries-fx` | **28 National Equity Benchmarks & Sterling Lens** | Winners vs laggards across developed and emerging markets, weekly Z-score jumps, policy catalysts, sterling total return vs local indices | `countries`, `cross-asset` |
-| `core-liquidity` | **Core 5-ETF Desk, SWDA Signals & Crypto Liquidity** | Payday allocation tension, SWDA stock/bond tilt shifts, sterling compounding, Bitcoin/crypto acting as a global liquidity barometer | `cross-asset`, `top20-sma` or `bond-curves` |
+| `core-liquidity` | **Core 6-ETF Desk, SWDA Signals & Crypto Liquidity** | Payday allocation tension, SWDA stock/bond tilt shifts, sterling compounding, Bitcoin/crypto acting as a global liquidity barometer | `cross-asset`, `top20-sma` or `bond-curves` |
 
-The `DESK SIGNAL` badge at the top of the page already reports the Core 5-ETF monthly rule every day. Do **not** force a paragraph reciting `CSP1`, `CUKX`, `SJPA`, `AVSG`, and `IGL5` into an article about London investment trusts or Nvidia unless it connects naturally or payday is within three trading days.
+The `DESK SIGNAL` badge at the top of the page already reports the Core 6-ETF monthly rule every day. Do **not** force a paragraph reciting `CSP1`, `CUKX`, `SJPA`, `AVSG`, `VMIG`, and `IGL5` into an article about London investment trusts or Nvidia unless it connects naturally or payday is within three trading days.
 
 ## Writing Standards (How a Real Human Writes)
 

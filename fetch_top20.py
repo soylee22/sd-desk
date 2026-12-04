@@ -33,9 +33,10 @@ CORE_ETFS = [
     {"rank": 2, "id": "CUKX", "ticker": "CUKX.L", "name": "iShares Core FTSE 100 (Acc)", "role": "UK Large Cap", "currency": "GBX", "splice_mode": None},
     {"rank": 3, "id": "SJPA", "ticker": "SJPA.L", "name": "iShares Core MSCI Japan IMI (Acc)", "role": "Japan", "currency": "GBX", "splice_mode": None},
     {"rank": 4, "id": "AVSG", "ticker": "AVSG.L", "name": "Avantis Global Small Cap Value (Acc)", "role": "Global SCV", "currency": "GBP", "splice_mode": "market_data_avsg"},
-    {"rank": 5, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
-    {"rank": 6, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
-    {"rank": 7, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
+    {"rank": 5, "id": "VMIG", "ticker": "VMIG.L", "name": "Vanguard FTSE 250 (Acc)", "role": "UK Mid Cap", "currency": "GBP", "splice_mode": "yf_splice:S250.L"},
+    {"rank": 6, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
+    {"rank": 7, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
+    {"rank": 8, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
 ]
 
 INVESTABLE_COUNTRIES = {
@@ -511,7 +512,7 @@ def _splice_ohlc_with_proxy(native: pd.DataFrame, proxy: pd.DataFrame) -> pd.Dat
 
 
 def scan_core_etfs() -> list[dict[str, Any]]:
-    """Scan Lee's 5 main SD Desk ETFs plus SWDA and VWRP (back-spliced where needed)."""
+    """Scan Lee's 6 main SD Desk ETFs plus SWDA and VWRP (back-spliced where needed)."""
     md_avsg = None
     if MARKET_DATA_JSON.exists():
         try:

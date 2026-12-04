@@ -79,6 +79,24 @@ ASSETS = [
         "t212_tickers": ["AVSGl_EQ", "AVGSl_EQ", "AVWSd_EQ"],
     },
     {
+        "id": "VMIG",
+        "yf": "VMIG.L",
+        "min_date": "2019-05-14",
+        # VMIG listed May 2019. Back-splice to Sept 2010 with Invesco FTSE 250 (S250.L), an
+        # accumulating fund, so its price is total return on the same index. Yahoo prices for
+        # the distributing FTSE 250 ETFs (MIDD, HMCX, XMCX) leave out dividends, so do not use them.
+        "splice_equity_yf": "S250.L",
+        "splice_min_date": "2010-09-13",
+        "name": "Vanguard FTSE 250 UCITS ETF (Acc)",
+        "region": "UK Mid Cap",
+        "isin": "IE00BFMXVQ44",
+        "ocf": 0.10,
+        "currency": "GBP",
+        "role": "equity",
+        "color": "#A3E635",
+        "t212_tickers": ["VMIGl_EQ", "VMIDl_EQ", "S250l_EQ", "MIDDl_EQ", "HMCXl_EQ", "XMCXl_EQ"],
+    },
+    {
         "id": "IGL5",
         "yf": "IGL5.L",
         "splice_yf": "IGLS.L",
@@ -303,7 +321,7 @@ def compute_recommendation(summary_by_id: dict[str, dict[str, Any]], gate_z: flo
     else:
         action = "PARK IN IGL5"
         tone = "park"
-        n_word = {2: "two", 3: "three", 4: "four", 5: "five"}.get(len(equities), str(len(equities)))
+        n_word = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(len(equities), str(len(equities)))
         headline = f"All {n_word} equity sleeves sit at or above +{gate_z:.1f} SD (lowest is {best_id} at {best_z:+.2f} SD). Put 100% of this month's contribution into IGL5 until one equity cools to 0.0 SD."
 
     return {
@@ -574,6 +592,12 @@ def build_dataset() -> dict[str, Any]:
                 meta["splice_fx_yf"],
                 min_date=meta.get("splice_min_date"),
             )
+            df_w = _splice_bond(df_w, pw)
+            df_d = _splice_bond(df_d, pd_)
+        elif meta.get("splice_equity_yf"):
+            # Same-index GBP proxy listed on the LSE: scale it onto the native series at first overlap
+            pw = _fetch_bars(meta["splice_equity_yf"], "1wk", min_date=meta.get("splice_min_date"))
+            pd_ = _fetch_bars(meta["splice_equity_yf"], "1d", min_date=meta.get("splice_min_date"))
             df_w = _splice_bond(df_w, pw)
             df_d = _splice_bond(df_d, pd_)
 
