@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-04",
+  "beat": "single-stocks",
+  "kicker": "GLOBAL EQUITIES & BREADTH",
+  "title": "London breaks 11,000 as Wall Street hollows out beneath the surface",
+  "standfirst": "The FTSE 100 breached 11,000 for the first time on Friday, carried by banks, utilities, and pharmaceuticals while US tech slid on OpenAI revenue doubts and an Nvidia filing delay. Across 867 global shares, the real divide is no longer geography: it is broad, immediate cash flows versus a brittle growth narrow.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-04 (21:28 UTC) · Global Scanners 2026-12-04 (22:29 UTC)",
+  "summary_points": [
+    "**A historic divergence across the Atlantic:** London's FTSE 100 crossed 11,000 intraday for the first time to finish at a record 10,976.3 (+0.5%), whereas the S&P 500 fell 1.47% to 7,297.07 and the Nasdaq Composite dropped 2.37%.",
+    "**Headline US index levels mask weak constituent breadth:** Even with the S&P 500 well above its post-war trend, the median constituent sits flat on its ten-year trajectory, with 25.2% of stocks trading well below trend against 46.9% above trend in London.",
+    "**AI capex concentration snapped back on two catalysts:** Reports that OpenAI's annualised revenue stalled near $50 billion knocked Oracle below $100 (-9.53%), while news of a likely Nvidia Form 10-Q filing delay dragged Nvidia (-7.81%), Broadcom (-7.82%), and AMD (-8.01%).",
+    "**Five per cent yields keep duration out of favour:** Despite US nonfarm payrolls unexpectedly shrinking by 6,000 in November, sticky inflation kept 10-year Treasury yields above 5%, leaving long sovereign bonds and Bitcoin depressed while short UK gilts and sterling equity income hold firm."
+  ],
+  "key_table": {
+    "title": "Global single-stock dispersion: fallen compounders vs old-economy leaders (2500D log)",
+    "headers": [
+      "Company (Ticker)",
+      "Index · Sector",
+      "Close (4 Dec)",
+      "2500D Z-score",
+      "Trend Fit (R)"
+    ],
+    "rows": [
+      [
+        "Fair Isaac (FICO)",
+        "S&P 500 · IT",
+        "$653.46",
+        "-3.87 SD",
+        "0.938"
+      ],
+      [
+        "Oracle (ORCL)",
+        "S&P 500 · IT",
+        "$97.52 (-0.52 SD wk)",
+        "-3.62 SD",
+        "0.941"
+      ],
+      [
+        "Hermès (RMS.PA)",
+        "Euro Stoxx 50 · Discretionary",
+        "EUR 1,301.00",
+        "-3.50 SD",
+        "0.935"
+      ],
+      [
+        "Intuit (INTU)",
+        "S&P 500 · IT",
+        "$276.65",
+        "-3.21 SD",
+        "0.825"
+      ],
+      [
+        "ServiceNow (NOW)",
+        "S&P 500 · IT",
+        "$84.46",
+        "-3.02 SD",
+        "0.878"
+      ],
+      [
+        "GE Vernova (GEV)",
+        "S&P 500 · Industrials",
+        "$785.17 (-0.36 SD wk)",
+        "-2.89 SD",
+        "0.956"
+      ],
+      [
+        "RELX (REL.L)",
+        "FTSE 100 · Software & Data",
+        "3,241.0p (+0.31 SD wk)",
+        "-0.60 SD",
+        "0.877"
+      ],
+      [
+        "United Utilities (UU.L)",
+        "FTSE 100 · Utilities",
+        "1,620.0p",
+        "+2.62 SD",
+        "0.819"
+      ],
+      [
+        "Coca-Cola (KO)",
+        "S&P 500 · Staples",
+        "$95.72",
+        "+2.91 SD",
+        "0.968"
+      ],
+      [
+        "Amgen (AMGN)",
+        "S&P 500 · Health Care",
+        "$485.35",
+        "+3.55 SD",
+        "0.962"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "When 11,000 beats 7,297",
+      "paragraphs": [
+        "Markets handed investors a neat visual contrast on Friday. Shortly after midday in London, the FTSE 100 pushed past 11,000 for the first time in its history, touching 11,021.58 before closing at a record 10,976.3. Four hours later in New York, the S&P 500 fell 1.47% to 7,297.07 and the Nasdaq Composite dropped 2.37%, as the Philadelphia Semiconductor Index slid more than six per cent.",
+        "It is tempting to treat that as a tidy story about British bargains catching up with overpriced American technology. The underlying equity tape tells something sharper. Across the full post-war record, the S&P 500 index still looks elevated at +1.36 SD above its long-run trend. Yet open up all 496 S&P 500 constituents in the 867-stock global scanner and the illusion vanishes: the median American large-cap sits dead flat on its ten-year trajectory at +0.01 SD, with slightly more members trading well below trend (25.2%) than stretched above it (23.6%).",
+        "London and Tokyo look inverted by comparison. Nearly half of FTSE 100 companies (46.9%) trade comfortably above their decade trend, with only a tenth underwater. In Japan's Nikkei 225, just 6.3% of 223 constituents sit depressed below trend against 41.3% riding above it, while Europe's Euro Stoxx 50 shows 42% above trend. When index breadth is that broad, an afternoon squall in California does not capsize the whole market."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "What broke the AI and software compounders",
+      "paragraphs": [
+        "Sector leadership across all 867 global shares confirms that this is an orderly rotation out of distant promises rather than an indiscriminate flight from equities. Banking tops the sector league table at +1.22 SD median, followed closely by foods, chemicals, retail, machinery, energy, and utilities. Consumer discretionary sits at the bottom, dragged down by luxury and retailing laggards, while information technology and industrials hover near neutral.",
+        "Friday's sell-off struck directly at the two pillars holding up Silicon Valley's capital-expenditure narrative: cloud backlog certainty and regulatory governance. First, The Wall Street Journal reported that OpenAI ended November with annualised revenue stalled near $50 billion, roughly a fifth short of internal fourth-quarter targets after lukewarm uptake of newer models. That hit Oracle squarely in its valuation thesis. Because Oracle's cloud growth rests heavily on a reported $300 billion computing commitment with OpenAI, shares plunged 9.53% to close below $100 for the first time since 2023, pushing one of the decade's cleanest compounding charts more than three and a half standard deviations below its ten-year path.",
+        "Hours later, Semafor reported that Nvidia is expected to delay its quarterly Form 10-Q filing with the Securities and Exchange Commission, days after chief executive Jensen Huang faced congressional scrutiny over export controls and internal procedures. Nvidia slid 7.81% to $138.81, pulling Broadcom down 7.82% and AMD down 8.01%. Beneath the headline chipmakers, power and analogue suppliers bore the brunt of the single-stock tape: Monolithic Power Systems, Analog Devices, NXP Semiconductors, Microchip Technology, and grid-turbine maker GE Vernova all led the day's steepest pullbacks, while Alphabet, Applied Materials, and Arista Networks slipped across trend thresholds.",
+        "Meanwhile, the list of reliable compounders now trading far below their post-2016 slopes reads like a former growth hall of fame: Fair Isaac, Hermès, Intuit, ServiceNow, Cadence Design Systems, and Copart all sit roughly three standard deviations or more beneath trend. On the opposite side of the ledger, investors are crowding into visible, unglamorous earnings: Amgen, Quest Diagnostics, Coca-Cola, Gilead Sciences, Johnson & Johnson, United Utilities, and Japanese defensives SECOM and Astellas Pharma lead the upper tier, while London's RELX jumped smartly alongside AstraZeneca and British American Tobacco to lift the FTSE 100 past 11,000."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "Headline indices versus constituent health across 28 countries",
+      "paragraphs": [
+        "Set the 28-country valuation chart beside the single-stock breadth data and a subtle trap emerges for macro allocators. On a full-history lens, Taiwan leads every major benchmark (nearly three standard deviations above trend through Thursday's close), with Poland, Italy, Norway, the United States, and Spain grouped near the top, while Hong Kong, Mexico, and mainland China languish at the foot of the table.",
+        "Yet full-history index numbers flatten two opposing stories. First, Asian hardware-heavy benchmarks remain acutely vulnerable to any pause in US hyperscaler spending. South Korea's KOSPI had climbed nearly half a standard deviation through Thursday's close on memory-chip strength before tumbling 5.01% on Friday as Samsung Electronics and SK Hynix absorbed the OpenAI revenue news. Taiwan's TAIEX similarly cooled near 40,963 after spending the week testing 42,000.",
+        "Second, the UK headline index appears deceptively modest at just +0.17 SD on its multi-decade regression only because years of post-2016 sideways grinding pulled down its long-run slope. Look under the bonnet at individual UK constituents, however, and nearly half are already stretched on a ten-year window. Conversely, the S&P 500 still wears a lofty headline score because a handful of trillion-dollar weights held the index aloft while median constituent breadth quietly decayed."
+      ],
+      "chart_id": "countries"
+    },
+    {
+      "heading": "Five per cent yields, shrinking payrolls, and the sterling lens",
+      "paragraphs": [
+        "If equity investors were hoping Friday's macroeconomic calendar would rescue long-duration growth stocks, the bond market refused to play along. The US Labor Department reported that nonfarm payrolls unexpectedly shrank by 6,000 jobs in November, well below consensus expectations for roughly 85,000 to 90,000 additions, while September and October were revised down by a combined 78,000. Even though the unemployment rate ticked down to 4.0% on softer labour-force participation and two-year Treasury yields fell around ten basis points, the relief stopped short of the long end.",
+        "With US inflation still hovering near 4% and futures pricing a quarter-point Federal Reserve rate rise on 9 December, 10-year Treasury yields eased only slightly to hold above the 5% line. Across the cross-asset spectrum, long-dated US Treasuries sit deep in distress (-2.14 SD), flanked by UK index-linked gilts, long Eurozone sovereign bonds, and Bitcoin, which slid to $48,101. Short-dated UK gilts and real assets such as Brent crude ($91.44) and gold ($3,820.10) have held their ground far better, reminding portfolios that sticky inflation keeps the cost of waiting elevated.",
+        "That macro tension also explains the apparent paradox on the sterling Core Desk. The FTSE 100 tracker (CUKX) now trades more than two standard deviations above its post-2010 path, whereas the unhedged sterling S&P 500 tracker (CSP1) slipped 1.31% on Friday to sit roughly two-thirds of a standard deviation below trend. Rather than chasing London's celebratory milestone after a broad defensive run, the mechanical monthly rule still favours deploying fresh pounds into US equities and sweeping short gilts while the growth complex digests its repricing."
+      ],
+      "chart_id": "cross-asset"
+    },
+    {
+      "heading": "What narrow breadth demands next",
+      "paragraphs": [
+        "Wide gaps between headline index levels and median stock health rarely stay frozen for long. Either the depressed quarter of S&P 500 constituents, spanning bruised software franchises, healthcare equipment, and rate-sensitive industrials, begins to attract value buyers once policy expectations turn towards 2027 easing, or the remaining mega-cap hardware weights must absorb further multiple compression until realised AI revenues catch up with capital spending.",
+        "For now, London's once-derided mix of banks, miners, utilities, and pharmaceuticals is proving its worth precisely because its cash flows arrive in the present rather than a decade hence. Milestone numbers such as 11,000 make tidy newspaper headlines, yet for anyone allocating capital into 2027, the decisive signal lies underneath the index surface: broad earnings resilience in the old economy, and a long overdue reckoning for growth stories priced for perfection."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: equity duration and why headline indices lag internal rot",
+    "paragraphs": [
+      "Two empirical finance papers explain why Friday's rotation hit software and AI infrastructure twice as hard as banks or utilities, and why cap-weighted indices hide breadth decay until a shock lands. In **The Journal of Financial Economics** (2018), Michael Weber constructs a balance-sheet measure of cash-flow duration and demonstrates a downward-sloping equity term structure: high-duration stocks whose market value rests on distant cash flows earn significantly lower average returns than short-duration peers. Crucially, Weber shows that this duration penalty triples after periods of elevated investor sentiment, as analysts extrapolate rapid growth too far into the future, leaving high-duration compounders fragile whenever expectations wobble against a five per cent risk-free rate.",
+      "Why did the headline S&P 500 look calm long after its median member had slipped back to trend? In NBER Working Paper 28967 (2021), **In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis**, Xavier Gabaix and Ralph Koijen show that institutional mandates and benchmark rigidities make aggregate equity markets remarkably price-inelastic, with one dollar of net flow shifting aggregate market capitalisation by roughly five dollars. Passive and benchmarked inflows into the largest index weights can sustain a top-heavy cap-weighted benchmark even as breadth deteriorates underneath, and then amplify the unwind once institutional flows rotate towards defensive sectors or cheaper value markets such as London."
+    ]
+  },
+  "charts": [
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-04-06-stocks-sectors.png",
+      "title": "Under the surface of 867 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    },
+    {
+      "id": "countries",
+      "file": "data/dispatches/charts/2026-12-04-02-countries.png",
+      "title": "Global equity dispersion: 28 national benchmarks",
+      "caption": "All 28 developed and emerging country indices ranked by full-history log Z-score, with 1-week changes in parentheses."
+    },
+    {
+      "id": "cross-asset",
+      "file": "data/dispatches/charts/2026-12-04-01-cross-asset.png",
+      "title": "Cross-asset valuation spectrum",
+      "caption": "Full-history weekly log-regression Z-scores across the core 6-ETF desk, sovereign bonds, commodities, and crypto."
+    }
+  ],
+  "sources": [
+    {
+      "title": "London's FTSE 100 breaks through 11,000-point barrier for first time",
+      "outlet": "The Guardian",
+      "date": "4 Dec 2026",
+      "url": "https://www.theguardian.com/business/2026/dec/04/london-ftse-100-breaks-11000-point-barrier-first-time"
+    },
+    {
+      "title": "London Market Close: FTSE 100 tops 11,000 as US tech worries resurface",
+      "outlet": "Alliance News / Morningstar",
+      "date": "4 Dec 2026",
+      "url": "https://global.morningstar.com/en-gb/news/alliance-news/1796403607325541000/london-market-close-ftse-100-tops-11000-as-us-tech-worries-resurface"
+    },
+    {
+      "title": "Stock Market Today, Dec. 4: Oracle Falls After Report OpenAI Revenue Stalled Near $50 Billion",
+      "outlet": "Nasdaq",
+      "date": "4 Dec 2026",
+      "url": "https://www.nasdaq.com/articles/stock-market-today-dec-4-oracle-falls-after-report-openai-revenue-stalled-near-50-billion"
+    },
+    {
+      "title": "Stock Market Today, Dec. 4: Nvidia Stock Sinks 8% as SEC Filing Fears Spark Semiconductor Sell-Off",
+      "outlet": "Nasdaq",
+      "date": "4 Dec 2026",
+      "url": "https://www.nasdaq.com/articles/stock-market-today-dec-4-nvidia-stock-sinks-8-sec-filing-fears-spark-semiconductor-sell"
+    },
+    {
+      "title": "US Nonfarm Payrolls Unexpectedly Fall by 6,000 in November 2026",
+      "outlet": "Scotiabank Economics",
+      "date": "4 Dec 2026",
+      "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.economic-indicators.scotia-flash.-december-4--2026--1.html"
+    },
+    {
+      "title": "Treasury Yields Are Falling Friday, But Don't Blame the Ugly Jobs Report",
+      "outlet": "MarketWatch / Morningstar",
+      "date": "4 Dec 2026",
+      "url": "https://www.morningstar.com/news/marketwatch/20261204203/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report"
+    },
+    {
+      "title": "KOSPI Plunges Over 5% as AI Revenue Doubts Hit Chipmakers",
+      "outlet": "MoneyToday",
+      "date": "4 Dec 2026",
+      "url": "https://www.mt.co.kr/en/stock/2026/12/04/2026120415291220236"
+    },
+    {
+      "title": "Cash flow duration and the term structure of equity returns (Journal of Financial Economics Vol. 128, No. 3, pp. 486-503)",
+      "outlet": "Michael Weber",
+      "date": "2018",
+      "url": "https://doi.org/10.1016/j.jfineco.2018.03.003"
+    },
+    {
+      "title": "In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis (NBER Working Paper 28967)",
+      "outlet": "Xavier Gabaix & Ralph S. J. Koijen",
+      "date": "2021",
+      "url": "https://www.nber.org/papers/w28967"
+    }
+  ],
+  "word_count": 1454,
+  "read_time_min": 6,
+  "published_at": "2026-12-04T22:49:17Z"
+}
