@@ -15103,6 +15103,17 @@
   "t212": "GDPWd_EQ"
  },
  {
+  "ticker": "GDSF.DE",
+  "alt": "",
+  "name": "State Street Global Dividend Spotlight Active Equity (Acc)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000KBUL630",
+  "t212": "GDSFd_EQ"
+ },
+ {
   "ticker": "GDX",
   "alt": "",
   "name": "VanEck Gold Miners/USA",
@@ -26277,6 +26288,17 @@
   "currency": "GBP",
   "isin": "IE0007Y8Y157",
   "t212": "QNTGl_EQ"
+ },
+ {
+  "ticker": "QPEU.DE",
+  "alt": "",
+  "name": "State Street SPDR S&P Europe Quality Aristocrats (Acc)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000ZEOCR03",
+  "t212": "QPEUd_EQ"
  },
  {
   "ticker": "QQIS.L",
