@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheap Large ETFs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a screener read like a newspaper graphics desk
+   IDEA an atlas plate of the UK-listed equity ETF market, cost against size
+   PICTURE full-width scatter, TER across, fund size up (log), the large-and-cheap corner lit pink
+   COLOUR deep sea ground in both themes, sky dots, signal pink for the target corner, white for desk funds
+   TYPE Hanken Grotesk 300 for the headline and figures, Hanken Grotesk 400/600 for text
+   LAYOUT title and figures across the top, chart full width, controls in one wrapping row, table below; stacks under 600px */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f52;--line:#24476e;--ink:#ffffff;--mute:#a9bfd6;--sky:#8fd3ff;--pink:#ff5c8a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(30px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h1 b{font-weight:600;color:var(--pink)}
+.src{color:var(--mute);margin:0;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px 28px;margin:22px 0 4px}
+.figs div{border-top:1px solid var(--line);padding-top:8px}
+.figs b{display:block;font-weight:300;font-size:clamp(24px,3vw,34px);line-height:1.1;white-space:nowrap}
+.figs span{color:var(--mute);font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:18px 0 10px}
+.ctrl label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+.ctrl label.ck{flex-direction:row;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:15px}
+#ix{max-width:22em}
+select,input[type=search]{font:16px "Hanken Grotesk",system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;height:44px;padding:0 10px}
+input[type=search]{width:14em}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
+select:focus,input:focus{outline:2px solid var(--sky);outline-offset:1px}
+.fig{position:relative;height:clamp(380px,58vh,600px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Hanken Grotesk",system-ui,sans-serif;fill:var(--mute)}
+svg text.tk{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0a2540;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.4;max-width:300px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:none;z-index:2}
+.tip b{display:block;font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mute);font-size:14px;margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.key button{font:14px "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
+.key button.off{opacity:.4;text-decoration:line-through}
+.key button:focus-visible{outline:2px solid var(--sky)}
+.tbl{background:var(--panel)}
+h2{font-weight:600;font-size:22px;margin:0 0 4px}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;cursor:pointer;white-space:nowrap;user-select:none}
+th:hover,th.on{color:var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.tk{font-weight:600;white-space:nowrap}
+tr.desk td.tk{color:var(--pink)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:color-mix(in srgb,var(--sky) 10%,transparent)}
+.neg{color:#ff9fb6}
+.h2b{margin-top:36px}
+.slope{font-size:17px;max-width:70ch;margin:10px 0 0}
+.slope b{color:var(--pink);font-weight:600}
+.notes{color:var(--mute);font-size:15px;max-width:70ch}
+.notes p{margin:0 0 8px}
+a{color:var(--sky)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.hm{display:none}input[type=search]{width:100%}.ctrl label{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1 id="hl">Loading 1,705 equity ETFs</h1>
+<p class="src">justETF UK screener, all equity ETFs, pulled 6 December 2026. Fund size is per share class, in £m. Dots spread sideways a little within each TER step so they do not stack.</p>
+<div class="figs" id="figs"></div>
+<div class="ctrl">
+<label>Market<select id="mk"><option value="">All markets</option></select></label>
+<label>Tilt<select id="stg"><option value="">Any tilt</option></select></label>
+<label>Sector<select id="sec"><option value="">Any sector</option></select></label>
+<label>Theme<select id="thm"><option value="">Any theme</option></select></label>
+<label>Index<select id="ix"><option value="">Any index</option></select></label>
+<label>TER at or below<select id="terT"></select></label>
+<label>Size at least<select id="sizeT"></select></label>
+<label>Older than<select id="age"></select></label>
+<label>Payout<select id="pol"><option value="">Acc and Dist</option><option value="A">Accumulating</option><option value="D">Distributing</option></select></label>
+<label>Replication<select id="rep"><option value="">All</option><option value="phys">Physical</option><option value="swap">Swap</option></select></label>
+<label>Chart TER up to<select id="cap"></select></label>
+<label>Colour by<select id="col"><option value="cat" selected>Category</option><option value="sw">Large and cheap</option></select></label>
+<label>Find<input type="search" id="q" placeholder="Ticker, name or ISIN"></label>
+<label class="ck"><input type="checkbox" id="hedge">Hide hedged classes</label>
+</div>
+<div class="fig" id="fig"><svg id="sv" role="img" aria-label="Scatter of ETF TER against fund size"></svg><div class="tip" id="tip"></div></div>
+<div class="key" id="key1"></div>
+<div class="key"><span><i style="border:2px solid #fff;background:transparent"></i>On the desk: CSP1, CUKX, SJPA, VMIG, AVSG, plus SWDA benchmark</span><span id="off"></span></div>
+<h2 class="h2b">Cost against return</h2>
+<p class="src">Same filters as above. Each dot is one fund, its size drawn by fund size. Returns are annualised, in GBP, to early December 2026. A fee gap only means something between funds on the same index, so set Market and Tilt first.</p>
+<div class="ctrl">
+<label>Return over<select id="per"><option value="1">1 year</option><option value="3">3 years</option><option value="5" selected>5 years</option></select></label>
+<label class="ck"><input type="checkbox" id="big2">Only funds at or above the size limit</label>
+</div>
+<div class="fig" id="fig2"><svg id="sv2" role="img" aria-label="Scatter of ETF TER against annualised return"></svg><div class="tip" id="tip2"></div></div>
+<p class="slope" id="slope"></p>
+</div></section>
+<section class="band tbl"><div class="wrap">
+<h2 id="th">Large and cheap</h2>
+<p class="src">Click a row to compare every fund on that fund's index.</p>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px"><input type="checkbox" id="all">Show every fund that passes the filters (largest 300)</label>
+<div class="scroll"><table id="tb"><thead></thead><tbody></tbody></table></div>
+</div></section>
+<section class="band" id="gaps"><div class="wrap">
+<h2>What the desk doesn't hold</h2>
+<p class="src">Every equity index with £150m or more in UK-listed ETFs and a fund launched by 2019. Correlation and volatility use weekly GBP prices from Yahoo, Dec 2019 to Nov 2026, against the desk mix: 65% CSP1, 12% CUKX, 12% SJPA, 11% VMID. Return is justETF's 5-year total return, minus the desk's 10.9% a year. Up and to the left paid more and moved less with the desk.</p>
+<div class="ctrl">
+<label>Group<select id="gcat"><option value="">All groups</option><option>Developed</option><option>Europe</option><option>Emerging</option><option>Factor</option><option>Sector</option><option>Theme</option></select></label>
+<label>Total size at least<select id="gmin"><option value="150">£150m</option><option value="500" selected>£500m</option><option value="1000">£1bn</option><option value="5000">£5bn</option></select></label>
+<label class="ck"><input type="checkbox" id="gout" checked>Hide China, India, gold and Saudi</label>
+<label class="ck"><input type="checkbox" id="gheld">Show what the desk holds</label>
+</div>
+<div class="fig" id="gfig"><svg id="gsv" role="img" aria-label="Scatter of each index's correlation with the desk against its 5-year return over the desk"></svg><div class="tip" id="gtip"></div></div>
+<div class="key" id="gkey"></div>
+<p class="src" style="margin-top:14px">Click a row to load that index in the charts at the top.</p>
+<div class="scroll"><table id="gtb"><thead></thead><tbody></tbody></table></div>
+</div></section>
+<section class="band tbl" id="real"><div class="wrap">
+<h2>Every option on real funds</h2>
+<p class="src" id="rsrc">Each index uses its longest-running UK-listed ETF: daily GBP total return with dividends reinvested, from justETF, back to the fund's launch. The core is 65% S&amp;P 500 (IUSA), 17.5% FTSE 100 (ISF) and 17.5% MSCI Japan (UB02), real funds from 2002. Fund histories start between 2002 and 2021, so returns mostly reflect the US-led years since 2008. The chart uses the two measures that history estimates well: correlation with the core, and how the option did in the core's worst 10% of months. Up and to the left protected the core in its bad months. A white ring means it also beat the core in 2022, the inflation shock. Returns, the 10% slice and Sharpe changes are in the table and the tooltip.</p>
+<div class="ctrl">
+<label>Group<select id="rcat"><option value="">All groups</option></select></label>
+<label>History at least<select id="ryrs"><option value="5">5 years</option><option value="10" selected>10 years</option><option value="15">15 years</option><option value="20">20 years</option></select></label>
+<label>Total size at least<select id="rmin"><option value="100">£100m</option><option value="500" selected>£500m</option><option value="1000">£1bn</option></select></label>
+<label class="ck"><input type="checkbox" id="rout" checked>Hide China and Hong Kong</label>
+<label class="ck"><input type="checkbox" id="rsteady">Only steady in both halves (Sharpe)</label>
+</div>
+<div class="fig" id="rfig"><svg id="rsv" role="img" aria-label="Scatter of each option's correlation with the core against its return in the core's worst months"></svg><div class="tip" id="rtip"></div></div>
+<div class="key" id="rkey"></div>
+<p class="src" style="margin-top:14px">Click a row to load that index in the charts at the top. India, Vietnam, Pakistan, Saudi Arabia, Kuwait and Turkey are marked † for capital controls or state control: check them against your rule.</p>
+<div class="scroll"><table id="rtb"><thead></thead><tbody></tbody></table></div>
+</div></section>
+<section class="band"><div class="wrap notes">
+<h2 style="color:var(--ink)">Read before you switch</h2>
+<p>TER is the quoted fee. Tracking difference, spreads and securities lending income move real returns by more than a few basis points, so compare funds on the same index over several years before you switch.</p>
+<p>Size is per share class. A small accumulating class of a large fund is still cheap to trade, because market makers hedge against the whole fund.</p>
+<p>Market, sector and theme tags come from justETF. A World fund is tagged World, not with each country it holds. Tilt uses justETF's strategy tags plus factor words in the fund name, so AVSG shows as both Small cap and Value.</p>
+<p>Index names come from justETF's index filter. Share classes of one fund, such as Acc and Dist, share an index and should sit close together on the return chart.</p>
+<p>The gap scan uses Yahoo prices only for correlation and volatility. Yahoo leaves dividends out of distributing funds, so it would understate their returns. Returns come from justETF instead.</p>
+<p>Funds at 0.00% are new launches on a fee waiver. Most have no track record yet. The age filter removes them.</p>
+<p>Source: <a href="https://www.justetf.com/uk/search.html?search=ETFS&amp;assetClass=class-equity&amp;sortOrder=asc&amp;sortField=ter">justETF equity screener</a>. Refresh in sd-desk with <code>research/justetf_cheap.py</code>, then <code>research/justetf_index.py</code>, then <code>research/justetf_page_data.py</code>.</p>
+</div></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DESK={IE00B5BMR087:'CSP1',IE00B53HP851:'CUKX',IE00B4L5YX21:'SJPA',IE00BFMXVQ44:'VMIG',IE0003R87OG3:'AVSG',IE00B4L5Y983:'SWDA'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fS=m=>m==null?'–':m>=1000?'£'+(+(m/1000).toFixed(m>=10000?0:1))+'bn':'£'+Math.round(m)+'m';
+const fP=(x,d=2)=>x==null?'–':x.toFixed(d)+'%';
+const now=new Date();
+let F=[],sortK='s',sortD=-1;
+const opt=(el,vals,lab,def)=>{el.innerHTML=vals.map(v=>`<option value="${v}"${v==def?' selected':''}>${lab(v)}</option>`).join('')};
+opt($('terT'),[0.05,0.07,0.1,0.12,0.15,0.2,0.25],v=>v.toFixed(2)+'%',0.1);
+opt($('sizeT'),[100,250,500,1000,2500,5000,10000],fS,1000);
+opt($('age'),[0,1,3,5,10],v=>v?v+(v>1?' years':' year'):'Any age',1);
+opt($('cap'),['auto',0.2,0.3,0.45,0.6,1,1.5],v=>v==='auto'?'Fit to funds':v.toFixed(2)+'%','auto');
+const CAPS=[0.1,0.15,0.2,0.3,0.45,0.6,0.8,1,1.5];
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return((h>>>0)%1000)/1000-.5};
+const st=()=>({terT:+$('terT').value,sizeT:+$('sizeT').value,age:+$('age').value,pol:$('pol').value,rep:$('rep').value,cap:$('cap').value,mk:$('mk').value,stg:$('stg').value,sec:$('sec').value,thm:$('thm').value,ix:$('ix').value,q:$('q').value.trim().toLowerCase(),hedge:$('hedge').checked,all:$('all').checked});
+const pass=(f,S)=>{
+  if(hid.has(f.cat))return false;
+  if(S.ix&&f.ix!==S.ix)return false;
+  if(S.mk&&f.m!==S.mk)return false;
+  if(S.stg&&!f.st.includes(S.stg))return false;
+  if(S.sec&&!f.se.includes(S.sec))return false;
+  if(S.thm&&!f.th.includes(S.thm))return false;
+  if(S.age&&(f.age==null||f.age<S.age))return false;
+  if(S.pol&&f.p!==S.pol)return false;
+  if(S.rep==='phys'&&!(f.r==='Physical'||f.r==='Sampled'))return false;
+  if(S.rep==='swap'&&f.r!=='Swap')return false;
+  if(S.hedge&&f.hd)return false;
+  if(S.q&&!(f.t+' '+f.n+' '+f.i).toLowerCase().includes(S.q))return false;
+  return true};
+const CAT={Global:'#338ced',US:'#e76624','Single country':'#00a888','Emerging and Asia':'#d28e05',Theme:'#e24d8b',Factor:'#0aac23',Europe:'#9887ef',Sector:'#eb6263',Other:'#7d93ab'};
+const CATN={Global:'World or all-country funds',US:'United States or North America','Single country':'One country other than the US, such as Japan or the UK','Emerging and Asia':'Emerging markets, Asia Pacific, Latin America, Eastern Europe, Africa',Theme:'A justETF theme, such as water or AI',Factor:'Value, small or mid cap, quality, momentum, min vol, dividend, equal weight, growth',Europe:'Europe or the eurozone as a region',Sector:'One sector, such as health care or energy',Other:'No market tag'};
+const FAC=new Set(['Value','Small cap','Mid cap','Momentum','Fundamental/quality','Low volatility','Dividend','Equal weight','Multi-factor','Growth']);
+const EMR=new Set(['Emerging Markets','Asia Pacific','Latin America','Eastern Europe','Africa']);
+const catOf=f=>f.th.length?'Theme':f.se.length?'Sector':f.st.some(x=>FAC.has(x))?'Factor':f.m==='World'?'Global':(f.m==='United States'||f.m==='North America')?'US':f.m==='Europe'?'Europe':EMR.has(f.m)?'Emerging and Asia':f.m?'Single country':'Other';
+const hid=new Set();
+const sweet=(f,S)=>f.ter!=null&&f.s!=null&&f.ter<=S.terT+1e-9&&f.s>=S.sizeT;
+const sv=$('sv'),tip=$('tip'),fig=$('fig');
+let shown=[];
+function draw(){
+  const S=st(),W=sv.clientWidth,H=sv.clientHeight;if(!W||!F.length)return;
+  if(S.cap==='auto'){const mx=Math.max(0,...F.filter(f=>f.ter!=null&&f.s!=null&&pass(f,S)).map(f=>f.ter));S.cap=CAPS.find(c=>c>=mx+0.01)||1.5}else S.cap=+S.cap;
+  const vis=F.filter(f=>f.ter!=null&&f.s>=1&&f.ter<=S.cap&&pass(f,S)),lab=vis.length<=40,labSw=vis.filter(f=>sweet(f,S)).length<=25;
+  const m={l:W<520?48:62,r:W<520?50:60,t:14,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const y0=0,y1=Math.log10(200000);
+  const X=t=>m.l+t/S.cap*iw,Y=s=>m.t+ih-(Math.log10(Math.max(s,1))-y0)/(y1-y0)*ih;
+  const jit=Math.min(.0035,S.cap/200);
+  let o='';
+  o+=`<rect x="${m.l}" y="${m.t}" width="${Math.max(0,X(Math.min(S.terT,S.cap))-m.l)}" height="${Math.max(0,Y(S.sizeT)-m.t)}" fill="var(--pink)" opacity=".12"/>`;
+  [1,10,100,1000,10000,100000].forEach(v=>{const y=Y(v);o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${fS(v)}</text>`});
+  const step=S.cap<=.3?.05:S.cap<=.6?.1:.25;
+  for(let t=0,i=0;t<=S.cap+1e-9;t+=step,i++){if(W<520&&i%2)continue;const x=X(t);o+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${x}" y="${H-12}" text-anchor="middle">${t.toFixed(2)}%</text>`}
+  if(S.terT<=S.cap)o+=`<line x1="${X(S.terT)}" x2="${X(S.terT)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--pink)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(S.sizeT)}" y2="${Y(S.sizeT)}" stroke="var(--pink)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  o+=`<text x="${W-4}" y="${H-12}" text-anchor="end" style="fill:var(--ink)">TER</text>`;
+  shown=[];let off=0,back='',front='',desk='';const byCat=$('col').value==='cat';
+  F.forEach((f,k)=>{
+    if(f.ter==null||f.s==null||f.s<1){return}
+    if(f.ter>S.cap+1e-9){off++;return}
+    if(!pass(f,S))return;
+    const x=X(Math.max(0,f.ter+f.j*jit*2)),y=Y(f.s),sw=sweet(f,S);
+    shown.push([x,y,k]);
+    if(byCat){if(sw)front+=`<circle cx="${x}" cy="${y}" r="5" fill="${CAT[f.cat]}" stroke="var(--bg)" stroke-width="2"/>`;else back+=`<circle cx="${x}" cy="${y}" r="3.4" fill="${CAT[f.cat]}" opacity=".7"/>`}
+    else if(sw)front+=`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--pink)"/>`;
+    else back+=`<circle cx="${x}" cy="${y}" r="3.2" fill="var(--sky)" opacity=".45"/>`;
+    if(f.desk)desk+=`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#fff" stroke-width="2"/>`;
+    if(f.desk||lab||(sw&&labSw)){const anc=x+9>W-60?'end':'start';desk+=`<text class="tk" x="${anc==='end'?x-11:x+9}" y="${y+4}" text-anchor="${anc}">${esc(f.desk||f.t)}</text>`}
+  });
+  sv.innerHTML=o+back+front+desk;
+  const vc={},hh=[...hid];hid.clear();F.forEach(f=>{if(f.ter!=null&&f.s>=1&&f.ter<=S.cap+1e-9&&pass(f,S))vc[f.cat]=(vc[f.cat]||0)+1});hh.forEach(x=>hid.add(x));
+  const cats=Object.keys(CAT).filter(k=>vc[k]||hid.has(k));
+  $('key1').innerHTML=byCat?cats.map(k=>`<button type="button" data-c="${esc(k)}" class="${hid.has(k)?'off':''}" title="${esc(CATN[k])}" aria-pressed="${!hid.has(k)}"><i style="background:${CAT[k]}"></i>${esc(k)} (${vc[k]||0})</button>`).join('')+(hid.size?'<button type="button" data-c="*">Show all</button>':'')+'<span>Click a group to hide it. Bigger dots with a dark ring are large and cheap.</span>'
+    :'<span><i style="background:var(--pink)"></i>Large and cheap</span><span><i style="background:var(--sky);opacity:.55"></i>Other funds that pass the filters</span>';
+  $('off').textContent=off?`${off} funds above ${S.cap.toFixed(2)}% TER sit off the chart`:'';
+}
+function near(ev,svg,list,tp){
+  const r=svg.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let best=null,bd=144;
+  for(const [x,y,k] of list){const d=(x-px)**2+(y-py)**2;if(d<bd){bd=d;best=[x,y,k]}}
+  if(!best){tp.style.display='none';return}
+  const f=F[best[2]];
+  tp.innerHTML=`<b>${esc(f.t)} · ${fP(f.ter)}</b>${esc(f.n)}<br><span style="color:${CAT[f.cat]};filter:brightness(.75)">●</span> ${esc(f.cat)}${f.m?' · '+esc(f.m):''}<br>${fS(f.s)} · ${f.p==='A'?'Acc':'Dist'} · ${esc(f.r)} · ${esc(f.dom)}<br>Index: ${esc(f.ix||'not tagged')}<br>Since ${esc(f.d||'–')}${f.age!=null?' ('+f.age.toFixed(1)+' yrs)':''}<br>1y ${fP(f.y1,1)} · 3y ${fP(f.y3,1)} · 5y ${fP(f.y5,1)} (total)`;
+  tp.style.display='block';
+  const tw=tp.offsetWidth,th=tp.offsetHeight;
+  tp.style.left=Math.max(4,Math.min(best[0]+14,r.width-tw-4))+'px';
+  tp.style.top=Math.max(4,best[1]-th-12<0?best[1]+14:best[1]-th-12)+'px';
+}
+sv.addEventListener('mousemove',e=>near(e,sv,shown,tip));sv.addEventListener('click',e=>near(e,sv,shown,tip));
+sv.addEventListener('mouseleave',()=>tip.style.display='none');
+const sv2=$('sv2'),tip2=$('tip2'),fig2=$('fig2');let shown2=[];
+const ann=(v,n)=>v==null?null:n===1?v:(Math.pow(1+v/100,1/n)-1)*100;
+function draw2(){
+  const S=st(),W=sv2.clientWidth,H=sv2.clientHeight;if(!W||!F.length)return;
+  const n=+$('per').value,key='y'+n,big=$('big2').checked;
+  const pts=F.map((f,k)=>({f,k,x:f.ter,y:ann(f[key],n)})).filter(p=>p.x!=null&&p.y!=null&&pass(p.f,S)&&(!big||(p.f.s!=null&&p.f.s>=S.sizeT)));
+  let cap=S.cap;
+  if(cap==='auto'){const mx=pts.length?Math.max(...pts.map(p=>p.x)):0;cap=CAPS.find(c=>c>=mx+0.01)||1.5}else cap=+cap;
+  const P=pts.filter(p=>p.x<=cap+1e-9);
+  shown2=[];
+  if(!P.length){sv2.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">No fund here has a ${n}-year record</text>`;$('slope').textContent='';return}
+  let lo=Math.min(...P.map(p=>p.y)),hi=Math.max(...P.map(p=>p.y));const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+  const stp=[0.5,1,2,5,10,20,50].find(v=>(hi-lo)/v<=6)||100;
+  const m={l:W<520?44:56,r:W<520?50:60,t:14,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=t=>m.l+t/cap*iw,Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih,jit=Math.min(.0035,cap/200);
+  let o='';
+  for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){const y=Y(v);o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--line)"${Math.abs(v)<1e-9?' stroke-width="2"':''}/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${v.toFixed(stp<1?1:0)}%</text>`}
+  const xs=cap<=.3?.05:cap<=.6?.1:.25;
+  for(let t=0,i=0;t<=cap+1e-9;t+=xs,i++){if(W<520&&i%2)continue;const x=X(t);o+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${x}" y="${H-12}" text-anchor="middle">${t.toFixed(2)}%</text>`}
+  o+=`<text x="${W-4}" y="${H-12}" text-anchor="end" style="fill:var(--ink)">TER</text>`;
+  let txt='';
+  if(P.length>=3){
+    const mx=P.reduce((a,p)=>a+p.x,0)/P.length,my=P.reduce((a,p)=>a+p.y,0)/P.length;
+    let sxy=0,sxx=0;P.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)**2});
+    if(sxx>0){const b=sxy/sxx,x0=Math.min(...P.map(p=>p.x)),x1=Math.max(...P.map(p=>p.x));
+      o+=`<line x1="${X(x0)}" x2="${X(x1)}" y1="${Y(my+b*(x0-mx))}" y2="${Y(my+b*(x1-mx))}" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+      const d=b*0.1;txt=(S.ix?`Within ${esc(S.ix)}, across these ${P.length} funds,`:`Mixed indexes, so this is not a fee test. Pick one under Index. Across these ${P.length} funds,`)+` each extra 0.10pp of TER went with <b>${Math.abs(d).toFixed(2)}pp a year ${d<0?'less':'more'}</b> return over ${n} ${n>1?'years':'year'}. `}
+  }
+  const best=P.reduce((a,p)=>p.y>a.y?p:a);
+  txt+=`Best: ${esc(best.f.t)}, ${best.y.toFixed(1)}% a year at ${fP(best.f.ter)}.`;
+  $('slope').innerHTML=txt;
+  const lab=P.length<=40,byCat=$('col').value==='cat';let dots='',labs='';
+  [...P].sort((a,b)=>(b.f.s||0)-(a.f.s||0)).forEach(p=>{
+    const f=p.f,x=X(Math.max(0,p.x+f.j*jit*2)),y=Y(p.y),rr=f.s?2+1.6*Math.log10(Math.max(f.s,1)):2.5,sw=sweet(f,S);
+    shown2.push([x,y,p.k]);
+    dots+=`<circle cx="${x}" cy="${y}" r="${rr.toFixed(1)}" fill="${byCat?CAT[f.cat]:sw?'var(--pink)':'var(--sky)'}" opacity="${byCat?(sw?.95:.7):sw?.9:.5}" stroke="var(--bg)" stroke-width="${byCat&&sw?2:.8}"/>`;
+    if(f.desk)dots+=`<circle cx="${x}" cy="${y}" r="${(rr+3).toFixed(1)}" fill="none" stroke="#fff" stroke-width="2"/>`;
+    if(f.desk||lab){const anc=x+rr+6>W-60?'end':'start';labs+=`<text class="tk" x="${anc==='end'?x-rr-5:x+rr+5}" y="${y+4}" text-anchor="${anc}">${esc(f.desk||f.t)}</text>`}
+  });
+  sv2.innerHTML=o+dots+labs;
+}
+sv2.addEventListener('mousemove',e=>near(e,sv2,shown2,tip2));sv2.addEventListener('click',e=>near(e,sv2,shown2,tip2));
+sv2.addEventListener('mouseleave',()=>tip2.style.display='none');
+const COLS=[['t','Ticker'],['n','Name'],['ter','TER',1],['s','Size',1],['age','Age',1],['p','Payout'],['r','Replication',0,1],['cat','Group',0,1],['m','Market',0,1],['ix','Index',0,1],['tg','Tags',0,1],['y1','1y',1],['y3','3y',1],['y5','5y',1,1]];
+function table(){
+  const S=st();
+  let rows=F.filter(f=>pass(f,S)&&(S.all?f.s!=null:sweet(f,S)));
+  if(S.all)rows=rows.sort((a,b)=>b.s-a.s).slice(0,300);
+  rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*sortD});
+  $('th').textContent=S.all?`Every fund that passes the filters (${rows.length} shown, largest first by default)`:`Large and cheap: ${rows.length} funds at ${S.terT.toFixed(2)}% or less and ${fS(S.sizeT)} or more`;
+  $('tb').tHead.innerHTML='<tr>'+COLS.map(([k,l,n,h])=>`<th data-k="${k}" class="${n?'n':''}${h?' hm':''}${k===sortK?' on':''}">${l}${k===sortK?(sortD>0?' ↑':' ↓'):''}</th>`).join('')+'</tr>';
+  const pc=v=>v==null?'–':`<span class="${v<0?'neg':''}">${v.toFixed(1)}%</span>`;
+  $('tb').tBodies[0].innerHTML=rows.length?rows.map(f=>`<tr data-isin="${esc(f.i)}" class="${f.desk?'desk':''}"><td class="tk">${esc(f.t)}</td><td>${esc(f.n)}</td><td class="n">${fP(f.ter)}</td><td class="n">${fS(f.s)}</td><td class="n">${f.age==null?'–':f.age.toFixed(1)}</td><td>${f.p==='A'?'Acc':'Dist'}</td><td class="hm">${esc(f.r)}</td><td class="hm"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${CAT[f.cat]};margin-right:6px"></i>${esc(f.cat)}</td><td class="hm">${esc(f.m||'–')}</td><td class="hm">${esc(f.ix||'–')}</td><td class="hm">${esc(f.tg||'–')}</td><td class="n">${pc(f.y1)}</td><td class="n">${pc(f.y3)}</td><td class="n hm">${pc(f.y5)}</td></tr>`).join(''):'<tr><td colspan="14">No fund passes these filters. Raise the TER limit or lower the size limit.</td></tr>';
+}
+$('tb').addEventListener('click',e=>{const tr=e.target.closest('tbody tr[data-isin]');if(tr){const f=F.find(x=>x.i===tr.dataset.isin);if(f&&f.ix){$('ix').value=f.ix;if($('ix').value!==f.ix)$('ix').insertAdjacentHTML('beforeend',`<option value="${esc(f.ix)}">${esc(f.ix)}</option>`);$('ix').value=f.ix;all();$('fig').scrollIntoView({behavior:'smooth'})}return}const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(k===sortK)sortD=-sortD;else{sortK=k;sortD=(k==='t'||k==='n'||k==='ter')?1:-1}table()});
+function head(){
+  const S=st(),sw=F.filter(f=>pass(f,S)&&sweet(f,S)),big=F.filter(f=>pass(f,S)&&f.s!=null&&f.s>=S.sizeT&&f.ter!=null);
+  const what=[S.ix,S.mk,S.stg,S.sec,S.thm].filter(Boolean).join(', ');
+  $('hl').innerHTML=`<b>${sw.length}</b> ${what?esc(what)+' ':''}equity ETFs charge ${esc(S.terT.toFixed(2))}% or less and hold ${esc(fS(S.sizeT))} or more`;
+  const top=[...sw].sort((a,b)=>b.s-a.s)[0];
+  const cheap=[...big].sort((a,b)=>a.ter-b.ter||b.s-a.s)[0];
+  const ters=big.map(f=>f.ter).sort((a,b)=>a-b),med=ters.length?ters[Math.floor((ters.length-1)/2)]:null;
+  const fig=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+  $('figs').innerHTML=fig(top?esc(top.t)+' '+fS(top.s):'–',top?'largest fund in the pink corner, at '+fP(top.ter):'largest fund in the pink corner')
+    +fig(cheap?esc(cheap.t)+' '+fP(cheap.ter):'–',cheap?`cheapest fund of ${fS(S.sizeT)} or more (${fS(cheap.s)})`:'cheapest large fund')
+    +fig(fP(med),`median TER of the ${big.length} funds of ${fS(S.sizeT)} or more`)
+    +fig(String(F.filter(f=>pass(f,S)).length),'funds pass the filters, out of '+F.length);
+}
+function ixOpts(){
+  const S=st(),c={};F.filter(f=>f.ix&&pass(f,{...S,ix:''})).forEach(f=>c[f.ix]=(c[f.ix]||0)+1);
+  if(S.ix&&!c[S.ix])c[S.ix]=0;
+  const list=Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  $('ix').innerHTML='<option value="">Any index ('+list.length+')</option>'+list.map(([v,n])=>`<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('');
+  $('ix').value=S.ix;
+}
+const all=()=>{ixOpts();head();draw();draw2();table()};
+const GC={Developed:'#338ced',Europe:'#9887ef',Emerging:'#d28e05',Factor:'#0aac23',Sector:'#eb6263',Theme:'#e24d8b'};
+let G=[],gShown=[],gK='rv',gD=-1;
+const gsv=$('gsv'),gtip=$('gtip');
+const gst=()=>({cat:$('gcat').value,min:+$('gmin').value,out:$('gout').checked,held:$('gheld').checked});
+const gpass=(g,S)=>(!S.cat||g.cat===S.cat)&&g.tot>=S.min&&(!S.out||!g.out)&&(S.held||!g.held);
+function drawG(){
+  const S=gst(),W=gsv.clientWidth,H=gsv.clientHeight;if(!W||!G.length)return;
+  const P=G.filter(g=>gpass(g,S)&&g.cd!=null&&g.rv!=null);
+  gShown=[];
+  if(!P.length){gsv.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">No index passes these filters</text>`;return}
+  let lo=Math.min(0,...P.map(g=>g.rv)),hi=Math.max(0,...P.map(g=>g.rv));const pad=(hi-lo)*.06||1;lo-=pad;hi+=pad;
+  const x0=Math.min(.2,Math.floor(Math.min(...P.map(g=>g.cd))*10)/10),x1=1;
+  const m={l:W<520?44:56,r:W<520?30:40,t:14,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=c=>m.l+(c-x0)/(x1-x0)*iw,Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;
+  const stp=[1,2,5,10].find(v=>(hi-lo)/v<=7)||20;let o='';
+  for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){const y=Y(v);o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" ${v===0?'stroke="#fff" stroke-width="2" opacity=".5"':'stroke="var(--line)"'}/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${v>0?'+':''}${v}pp</text>`}
+  for(let c=Math.ceil(x0*10)/10,i=0;c<=x1+1e-9;c+=.1,i++){if(W<520&&i%2)continue;const x=X(c);o+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${x}" y="${H-20}" text-anchor="middle">${c.toFixed(1)}</text>`}
+  o+=`<text x="${m.l+iw/2}" y="${H-3}" text-anchor="middle" style="fill:var(--ink)">Correlation with the desk, weekly</text>`;
+  o+=`<text x="${m.l+6}" y="${Y(0)-6}">desk</text>`;
+  const byR=[...P].sort((a,b)=>b.rv-a.rv),byC=[...P].sort((a,b)=>a.cd-b.cd);
+  const lab=new Set(P.length<=30?P:[...byR.slice(0,7),...byC.slice(0,6),...byR.slice(-3)]);
+  let dots='',labs='';const boxes=[];
+  [...P].sort((a,b)=>b.tot-a.tot).forEach(g=>{
+    const x=X(g.cd),y=Y(g.rv),r=2+1.4*Math.log10(Math.max(g.tot,1));gShown.push([x,y,g]);
+    dots+=`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${GC[g.cat]}" opacity=".8" stroke="var(--bg)" stroke-width=".8"/>`;
+    if(g.held)dots+=`<circle cx="${x}" cy="${y}" r="${(r+3).toFixed(1)}" fill="none" stroke="#fff" stroke-width="2"/>`;
+    if(lab.has(g)){const nm=g.ix.replace(/®/g,'').replace(/ 20\/35| 30\/18| Capped| Custom/g,'');const short=nm.length>26?nm.slice(0,25)+'…':nm;const anc=x>W-170?'end':'start',tw=short.length*7.2,bx=anc==='end'?x-r-4-tw:x+r+4;if(!boxes.some(b=>bx<b[1]&&bx+tw>b[0]&&Math.abs(y-b[2])<15)){boxes.push([bx,bx+tw,y]);labs+=`<text class="tk" x="${anc==='end'?x-r-4:x+r+4}" y="${y+4}" text-anchor="${anc}">${esc(short)}</text>`}}
+  });
+  gsv.innerHTML=o+dots+labs;
+  $('gkey').innerHTML=Object.entries(GC).map(([k,c])=>`<span><i style="background:${c}"></i>${k} (${P.filter(g=>g.cat===k).length})</span>`).join('')+'<span>Dot size: total money in the index\'s UK-listed ETFs</span>';
+}
+gsv.addEventListener('mousemove',e=>{const r=gsv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let b=null,bd=144;for(const s of gShown){const d=(s[0]-px)**2+(s[1]-py)**2;if(d<bd){bd=d;b=s}}if(!b){gtip.style.display='none';return}const g=b[2];
+  gtip.innerHTML=`<b>${esc(g.ix)}</b>${esc(g.cat)}${g.m?' · '+esc(g.m):''}<br>Cheapest big fund: ${esc(g.t)} at ${fP(g.ter)}<br>${fS(g.tot)} across funds · since ${esc(g.yr)}<br>Correlation ${g.cd.toFixed(2)} · vol ${g.vol.toFixed(1)}%<br>5y ${fP(g.r5,1)} a year (${g.rv>0?'+':''}${g.rv.toFixed(1)}pp vs desk)`;
+  gtip.style.display='block';const tw=gtip.offsetWidth,th=gtip.offsetHeight;gtip.style.left=Math.max(4,Math.min(b[0]+14,r.width-tw-4))+'px';gtip.style.top=Math.max(4,b[1]-th-12<0?b[1]+14:b[1]-th-12)+'px'});
+gsv.addEventListener('mouseleave',()=>gtip.style.display='none');
+const GCOLS=[['ix','Index'],['cat','Group',0,1],['t','Cheapest big fund'],['ter','TER',1],['tot','Total size',1,1],['yr','Since',1,1],['cd','Corr. desk',1],['cs','Max corr. one sleeve',1,1],['vol','Vol',1,1],['r5','5y a year',1],['rv','vs desk',1],['dv','10% changes desk vol',1,1]];
+function tableG(){
+  const S=gst();let rows=G.filter(g=>gpass(g,S));
+  rows.sort((a,b)=>{const x=a[gK],y=b[gK];if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*gD});
+  $('gtb').tHead.innerHTML='<tr>'+GCOLS.map(([k,l,n,h])=>`<th data-k="${k}" class="${n?'n':''}${h?' hm':''}${k===gK?' on':''}">${l}${k===gK?(gD>0?' ↑':' ↓'):''}</th>`).join('')+'</tr>';
+  const pp=v=>v==null?'–':`<span class="${v<0?'neg':''}">${v>0?'+':''}${v.toFixed(1)}pp</span>`;
+  $('gtb').tBodies[0].innerHTML=rows.map(g=>`<tr data-ix="${esc(g.ix)}"><td>${esc(g.ix)}${g.held?' (held)':''}</td><td class="hm">${esc(g.cat)}</td><td class="tk">${esc(g.t)}</td><td class="n">${fP(g.ter)}</td><td class="n hm">${fS(g.tot)}</td><td class="n hm">${esc(g.yr)}</td><td class="n">${g.cd==null?'–':g.cd.toFixed(2)}</td><td class="n hm">${g.cs==null?'–':g.cs.toFixed(2)}</td><td class="n hm">${g.vol==null?'–':g.vol.toFixed(1)+'%'}</td><td class="n">${fP(g.r5,1)}</td><td class="n">${pp(g.rv)}</td><td class="n hm">${g.dv==null?'–':(g.dv>0?'+':'')+g.dv.toFixed(2)+'pp'}</td></tr>`).join('')||'<tr><td colspan="12">No index passes these filters.</td></tr>';
+}
+$('gtb').addEventListener('click',e=>{const th=e.target.closest('th');if(th){const k=th.dataset.k;if(k===gK)gD=-gD;else{gK=k;gD=(k==='ix'||k==='cat'||k==='t'||k==='cd'||k==='ter'||k==='cs'||k==='vol'||k==='dv')?1:-1}tableG();return}
+  const tr=e.target.closest('tr[data-ix]');if(!tr)return;['mk','stg','sec','thm'].forEach(id=>$(id).value='');$('q').value='';$('ix').insertAdjacentHTML('beforeend',`<option value="${esc(tr.dataset.ix)}"></option>`);$('ix').value=tr.dataset.ix;$('sizeT').value='100';all();window.scrollTo({top:0,behavior:'smooth'})});
+const allG=()=>{drawG();tableG()};
+['gcat','gmin','gout','gheld'].forEach(id=>$(id).addEventListener('change',allG));
+const rog=new ResizeObserver(drawG);rog.observe($('gfig'));
+fetch('gap.json').then(r=>r.json()).then(D=>{G=D.rows.map(r=>{const g={};D.cols.forEach((c,i)=>g[c]=r[i]);g.out=!!g.out;g.held=!!g.held;return g});allG()}).catch(()=>{$('gkey').textContent='The gap scan data did not load. Reload the page.'});
+['mk','stg','sec','thm','ix','terT','sizeT','age','pol','rep','cap','hedge','all'].forEach(id=>$(id).addEventListener('change',all));
+$('q').addEventListener('input',all);
+$('col').addEventListener('change',()=>{draw();draw2()});
+$('key1').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c;if(c==='*')hid.clear();else if(hid.has(c))hid.delete(c);else hid.add(c);all()});
+['per','big2'].forEach(id=>$(id).addEventListener('change',draw2));
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const ro2=new ResizeObserver(draw2);ro2.observe(fig2);
+let RR=[],rShown=[],rK='cx',rD=-1;
+const rsv=$('rsv'),rtip=$('rtip');
+const rst=()=>({cat:$('rcat').value,yrs:+$('ryrs').value,min:+$('rmin').value,out:$('rout').checked,steady:$('rsteady').checked});
+const rpass=(g,S)=>(!S.cat||g.cat===S.cat)&&g.yrs>=S.yrs&&(g.tot>=S.min||g.core)&&(!S.out||!g.out)&&(!S.steady||(g.d1>0&&g.d2>0))&&!g.core;
+const sg=(v,d=2,u='')=>v==null?'–':`<span class="${v<0?'neg':''}">${v>0?'+':''}${v.toFixed(d)}${u}</span>`;
+function drawR(){
+  const S=rst(),W=rsv.clientWidth,H=rsv.clientHeight;if(!W||!RR.length)return;
+  const P=RR.filter(g=>rpass(g,S)&&g.cr!=null&&g.cx!=null);rShown=[];
+  if(!P.length){rsv.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">No option passes these filters</text>`;$('rkey').innerHTML='';return}
+  let lo=Math.min(0,...P.map(g=>g.cx)),hi=Math.max(0,...P.map(g=>g.cx));const pad=(hi-lo)*.06||.5;lo-=pad;hi+=pad;
+  const x0=Math.min(.2,Math.floor(Math.min(...P.map(g=>g.cr))*10)/10),x1=1;
+  const m={l:W<520?50:62,r:W<520?30:40,t:14,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=c=>m.l+(c-x0)/(x1-x0)*iw,Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;
+  const stp=[.5,1,2,5].find(v=>(hi-lo)/v<=7)||10;let o='';
+  for(let v=Math.ceil(lo/stp)*stp;v<=hi+1e-12;v+=stp){const y=Y(v),z=Math.abs(v)<1e-9;o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" ${z?'stroke="#fff" stroke-width="2" opacity=".5"':'stroke="var(--line)"'}/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${z?'0':(v>0?'+':'')+(+v.toFixed(1))+'pp'}</text>`}
+  for(let c=Math.ceil(x0*10)/10,i=0;c<=x1+1e-9;c+=.1,i++){if(W<520&&i%2)continue;const x=X(c);o+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${x}" y="${H-20}" text-anchor="middle">${c.toFixed(1)}</text>`}
+  o+=`<text x="${m.l+iw/2}" y="${H-3}" text-anchor="middle" style="fill:var(--ink)">Correlation with the core, monthly</text>`;
+  o+=`<text x="${m.l+6}" y="${m.t+12}" style="fill:var(--ink)">Return vs core in the core's worst months, pp a month</text>`;o+=`<text x="${m.l+6}" y="${Y(0)-6}">core</text>`;
+  const byS=[...P].sort((a,b)=>b.cx-a.cx),byC=[...P].sort((a,b)=>a.cr-b.cr);
+  const lab=new Set(P.length<=30?P:[...byS.slice(0,10),...byC.slice(0,5),...byS.slice(-3)]);
+  let dots='',labs='';const boxes=[];
+  [...P].sort((a,b)=>b.tot-a.tot).forEach(g=>{
+    const x=X(g.cr),y=Y(g.cx),r=2+1.4*Math.log10(Math.max(g.tot,1)),st=g.y22!=null&&g.y22>0;rShown.push([x,y,g]);
+    dots+=`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${CAT[g.cat]||'#7d93ab'}" opacity=".85" stroke="${st?'#fff':'var(--bg)'}" stroke-width="${st?1.8:.8}"/>`;
+    if(lab.has(g)){const nm=g.ix.replace(/®/g,'').replace(/ 20\/35| 30\/18| Capped| Custom/g,'');const short=(nm.length>26?nm.slice(0,25)+'…':nm)+(g.flag?' †':'');const anc=x>W-170?'end':'start',tw=short.length*7.2,bx=anc==='end'?x-r-4-tw:x+r+4;if(!boxes.some(b=>bx<b[1]&&bx+tw>b[0]&&Math.abs(y-b[2])<15)){boxes.push([bx,bx+tw,y]);labs+=`<text class="tk" x="${anc==='end'?x-r-4:x+r+4}" y="${y+4}" text-anchor="${anc}">${esc(short)}</text>`}}
+  });
+  rsv.innerHTML=o+dots+labs;
+  const cats=Object.keys(CAT).filter(k=>P.some(g=>g.cat===k));
+  $('rkey').innerHTML=cats.map(k=>`<span><i style="background:${CAT[k]}"></i>${esc(k)} (${P.filter(g=>g.cat===k).length})</span>`).join('')+'<span><i style="border:2px solid #fff;background:transparent"></i>White ring: beat the core in 2022</span><span>Dot size: total money in the index\'s UK-listed ETFs</span>';
+}
+rsv.addEventListener('mousemove',e=>{const r=rsv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let b=null,bd=144;for(const s of rShown){const d=(s[0]-px)**2+(s[1]-py)**2;if(d<bd){bd=d;b=s}}if(!b){rtip.style.display='none';return}const g=b[2];
+  rtip.innerHTML=`<b>${esc(g.ix)}${g.flag?' †':''}</b>${esc(g.cat)}${g.m?' · '+esc(g.m):''}<br>Buy: ${esc(g.t)} at ${fP(g.ter)} · history from ${esc(g.ht)}, ${esc(g.fr)} (${g.yrs} yrs)<br>Alone: ${fP(g.ret,1)} a year (${g.ex>0?'+':''}${g.ex.toFixed(1)}pp vs core), vol ${g.vol.toFixed(1)}%, corr ${g.cr.toFixed(2)}<br>10% slice: return ${g.dr>0?'+':''}${g.dr.toFixed(2)}pp, vol ${g.dv>0?'+':''}${g.dv.toFixed(2)}pp, Sharpe ${g.ds>0?'+':''}${g.ds.toFixed(3)}<br>Sharpe halves: ${g.d1>0?'+':''}${g.d1.toFixed(3)} then ${g.d2>0?'+':''}${g.d2.toFixed(3)}<br>Core's worst months: ${g.cx>0?'+':''}${g.cx.toFixed(1)}pp a month vs core${g.y22!=null?` · 2022: ${g.y22>0?'+':''}${g.y22.toFixed(0)}pp vs core`:''}${g.y8!=null?` · 2008: ${g.y8>0?'+':''}${g.y8.toFixed(0)}pp`:''}`;
+  rtip.style.display='block';const tw=rtip.offsetWidth,th=rtip.offsetHeight;rtip.style.left=Math.max(4,Math.min(b[0]+14,r.width-tw-4))+'px';rtip.style.top=Math.max(4,b[1]-th-12<0?b[1]+14:b[1]-th-12)+'px'});
+rsv.addEventListener('mouseleave',()=>rtip.style.display='none');
+const RCOLS=[['ix','Index'],['cat','Group',0,1],['t','Buy'],['ter','TER',1],['fr','From',1,1],['cr','Corr.',1],['ex','vs core a year',1,1],['dr','10%: return',1,1],['dv','10%: vol',1,1],['ds','10%: Sharpe',1],['d1','1st half',1,1],['d2','2nd half',1,1],['dd','Worst fall',1,1],['cx','Bad months',1,1],['y8','2008',1,1],['y22','2022',1,1]];
+function tableR(){
+  const S=rst();let rows=RR.filter(g=>rpass(g,S));
+  rows.sort((a,b)=>{const x=a[rK],y=b[rK];if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*rD});
+  $('rtb').tHead.innerHTML='<tr>'+RCOLS.map(([k,l,n,h])=>`<th data-k="${k}" class="${n?'n':''}${h?' hm':''}${k===rK?' on':''}">${l}${k===rK?(rD>0?' ↑':' ↓'):''}</th>`).join('')+'</tr>';
+  $('rtb').tBodies[0].innerHTML=rows.map(g=>`<tr data-ix="${esc(g.ix)}"><td>${esc(g.ix)}${g.flag?' †':''}</td><td class="hm"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${CAT[g.cat]||'#7d93ab'};margin-right:6px"></i>${esc(g.cat)}</td><td class="tk">${esc(g.t)}</td><td class="n">${fP(g.ter)}</td><td class="n hm">${esc(g.fr)}</td><td class="n">${g.cr==null?'–':g.cr.toFixed(2)}</td><td class="n hm">${sg(g.ex,1,'pp')}</td><td class="n hm">${sg(g.dr,2,'pp')}</td><td class="n hm">${sg(g.dv,2,'pp')}</td><td class="n">${sg(g.ds,3)}</td><td class="n hm">${sg(g.d1,3)}</td><td class="n hm">${sg(g.d2,3)}</td><td class="n hm">${sg(g.dd,1,'pp')}</td><td class="n hm">${sg(g.cx,1,'pp')}</td><td class="n hm">${sg(g.y8,0,'pp')}</td><td class="n hm">${sg(g.y22,0,'pp')}</td></tr>`).join('')||'<tr><td colspan="16">No option passes these filters.</td></tr>';
+}
+$('rtb').addEventListener('click',e=>{const th=e.target.closest('th');if(th){const k=th.dataset.k;if(k===rK)rD=-rD;else{rK=k;rD=(k==='ix'||k==='cat'||k==='t'||k==='ter'||k==='cr'||k==='dv'||k==='fr')?1:-1}tableR();return}
+  const tr=e.target.closest('tr[data-ix]');if(!tr)return;['mk','stg','sec','thm'].forEach(id=>$(id).value='');$('q').value='';hid.clear();$('ix').insertAdjacentHTML('beforeend',`<option value="${esc(tr.dataset.ix)}"></option>`);$('ix').value=tr.dataset.ix;$('sizeT').value='100';all();window.scrollTo({top:0,behavior:'smooth'})});
+const allR=()=>{drawR();tableR()};
+['rcat','ryrs','rmin','rout','rsteady'].forEach(id=>$(id).addEventListener('change',allR));
+new ResizeObserver(drawR).observe($('rfig'));
+fetch('real.json').then(r=>r.json()).then(D=>{RR=D.rows.map(r=>{const g={};D.cols.forEach((c,i)=>g[c]=r[i]);return g});
+  $('rcat').insertAdjacentHTML('beforeend',Object.keys(CAT).filter(k=>RR.some(g=>g.cat===k)).map(k=>`<option>${esc(k)}</option>`).join(''));allR()}).catch(()=>{$('rkey').textContent='The real-fund data did not load. Reload the page.'});
+fetch('data.json').then(r=>r.json()).then(D=>{
+  const C=D.cols;
+  F=D.rows.map(r=>{const f={};C.forEach((c,i)=>f[c]=r[i]);
+    f.age=f.d?(now-new Date(f.d+'T00:00:00'))/(365.25*864e5):null;
+    f.st=f.st||[];f.se=f.se||[];f.th=f.th||[];f.tg=[...f.st,...f.se,...f.th].join(', ');
+    f.cat=catOf(f);f.j=hash(f.i);f.desk=DESK[f.i]||null;f.hd=/hedged|\bh(GBP|EUR|USD|CHF|JPY)\b/i.test(f.n)&&/hedged|\bh[A-Z]{3}\b/.test(f.n);return f});
+  const cnt=(get)=>{const c={};F.forEach(f=>[].concat(get(f)||[]).forEach(v=>c[v]=(c[v]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+  const fill=(id,list)=>{$(id).insertAdjacentHTML('beforeend',list.map(([v,n])=>`<option value="${esc(v)}">${esc(v)} (${n})</option>`).join(''))};
+  const regs=new Set(F.map(f=>f.rg).filter(Boolean)),mk=cnt(f=>f.m);
+  $('mk').insertAdjacentHTML('beforeend','<optgroup label="Regions">'+mk.filter(([v])=>regs.has(v)).map(([v,n])=>`<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('')+'</optgroup><optgroup label="Countries">'+mk.filter(([v])=>!regs.has(v)).map(([v,n])=>`<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('')+'</optgroup>');
+  fill('stg',cnt(f=>f.st));fill('sec',cnt(f=>f.se));fill('thm',cnt(f=>f.th));
+  all();
+}).catch(()=>{$('hl').textContent='The fund data did not load. Reload the page.'});
+}
+</script>
+</body>
+</html>

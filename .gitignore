@@ -4,3 +4,6 @@ __pycache__/
 *.private.json
 public/data/t212.enc.json
 .claude/
+
+# Research download caches (Yahoo, justETF). The research scripts rebuild them.
+research/data/*.parquet

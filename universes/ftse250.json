@@ -1,0 +1,1252 @@
+[
+ {
+  "ticker": "3IN.L",
+  "name": "3i Infrastructure",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "FOUR.L",
+  "name": "4imprint",
+  "sector": "Media"
+ },
+ {
+  "ticker": "AAS.L",
+  "name": "Aberdeen Asia Focus",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "ASL.L",
+  "name": "Aberforth Smaller Companies Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "AEP.L",
+  "name": "AEP Plantations",
+  "sector": "Food Producers"
+ },
+ {
+  "ticker": "ALFA.L",
+  "name": "Alfa Financial Software",
+  "sector": "Software and Computer Services"
+ },
+ {
+  "ticker": "ATT.L",
+  "name": "Allianz Technology Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "AMRQ.L",
+  "name": "Amaroq",
+  "sector": "Industrial Metals and Mining"
+ },
+ {
+  "ticker": "AO.L",
+  "name": "AO World",
+  "sector": "Retail"
+ },
+ {
+  "ticker": "APN.L",
+  "name": "Applied Nutrition",
+  "sector": "Food Producers"
+ },
+ {
+  "ticker": "ASHM.L",
+  "name": "Ashmore Group",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "AIE.L",
+  "name": "Ashoka India Equity Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "ASC.L",
+  "name": "ASOS",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "ATYM.L",
+  "name": "Atalaya Mining",
+  "sector": "Industrial Metals and Mining"
+ },
+ {
+  "ticker": "ATG.L",
+  "name": "Auction Technology Group",
+  "sector": "Software and Computer Services"
+ },
+ {
+  "ticker": "AGT.L",
+  "name": "AVI Global Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "AVON.L",
+  "name": "Avon Technologies",
+  "sector": "Industrial Goods and Services"
+ },
+ {
+  "ticker": "BME.L",
+  "name": "B&M",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "BGFD.L",
+  "name": "Baillie Gifford Japan Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "USA.L",
+  "name": "Baillie Gifford US Growth Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "BCG.L",
+  "name": "Baltic Classifieds",
+  "sector": "Consumer Digital Services"
+ },
+ {
+  "ticker": "BNKR.L",
+  "name": "Bankers Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "BAG.L",
+  "name": "A.G. Barr",
+  "sector": "Beverages"
+ },
+ {
+  "ticker": "AJB.L",
+  "name": "AJ Bell",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "BWY.L",
+  "name": "Bellway",
+  "sector": "Home Construction"
+ },
+ {
+  "ticker": "BKG.L",
+  "name": "Berkeley Group Holdings",
+  "sector": "Household goods & home construction"
+ },
+ {
+  "ticker": "BHMG.L",
+  "name": "BH Macro",
+  "sector": "Hedge Funds"
+ },
+ {
+  "ticker": "BYG.L",
+  "name": "Big Yellow Group",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "BPCR.L",
+  "name": "Biopharma Credit",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "BRGE.L",
+  "name": "BlackRock Greater Europe Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "BRSC.L",
+  "name": "BlackRock Smaller Companies Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "BRWM.L",
+  "name": "BlackRock World Mining Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "BMY.L",
+  "name": "Bloomsbury Publishing",
+  "sector": "Media"
+ },
+ {
+  "ticker": "BOY.L",
+  "name": "Bodycote",
+  "sector": "Industrial Engineering"
+ },
+ {
+  "ticker": "BREE.L",
+  "name": "Breedon Group",
+  "sector": "Construction & Materials"
+ },
+ {
+  "ticker": "BPT.L",
+  "name": "Bridgepoint Group",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "BUT.L",
+  "name": "Brunner Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "BYIT.L",
+  "name": "Bytes Technology Group",
+  "sector": "Aerospace & Defence"
+ },
+ {
+  "ticker": "CLDN.L",
+  "name": "Caledonia Investments",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "CGT.L",
+  "name": "Capital Gearing Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "CWR.L",
+  "name": "Ceres Power",
+  "sector": "Alternative Energy"
+ },
+ {
+  "ticker": "CHG.L",
+  "name": "Chemring Group",
+  "sector": "Aerospace & Defence"
+ },
+ {
+  "ticker": "CSN.L",
+  "name": "Chesnara",
+  "sector": "Life Insurance"
+ },
+ {
+  "ticker": "CTY.L",
+  "name": "City of London Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "CKN.L",
+  "name": "Clarkson",
+  "sector": "Industrial Transportation"
+ },
+ {
+  "ticker": "CBG.L",
+  "name": "Close Brothers Group",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "CMCX.L",
+  "name": "CMC Markets",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "COA.L",
+  "name": "Coats Group",
+  "sector": "Consumer Staples"
+ },
+ {
+  "ticker": "CORD.L",
+  "name": "Cordiant Digital Infrastructure",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "COST.L",
+  "name": "Costain Group",
+  "sector": "Engineering and Construction"
+ },
+ {
+  "ticker": "CWK.L",
+  "name": "Cranswick",
+  "sector": "Food Producers"
+ },
+ {
+  "ticker": "CURY.L",
+  "name": "Currys",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "CVSG.L",
+  "name": "CVS Group",
+  "sector": "Health Care"
+ },
+ {
+  "ticker": "DLN.L",
+  "name": "Derwent London",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "DSCV.L",
+  "name": "discoverIE",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "DOM.L",
+  "name": "Domino's Pizza",
+  "sector": "Travel & Leisure"
+ },
+ {
+  "ticker": "DRX.L",
+  "name": "Drax Group",
+  "sector": "Electricity"
+ },
+ {
+  "ticker": "DOCS.L",
+  "name": "Dr. Martens",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "DNLM.L",
+  "name": "Dunelm Group",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "EDIN.L",
+  "name": "Edinburgh Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "EWI.L",
+  "name": "Edinburgh Worldwide Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "ELM.L",
+  "name": "Elementis",
+  "sector": "Chemicals"
+ },
+ {
+  "ticker": "ENOG.L",
+  "name": "Energean",
+  "sector": "Oil & Gas Producers"
+ },
+ {
+  "ticker": "ENQ.L",
+  "name": "EnQuest",
+  "sector": "Oil & Gas Producers"
+ },
+ {
+  "ticker": "ENT.L",
+  "name": "Entain",
+  "sector": "Travel & leisure"
+ },
+ {
+  "ticker": "ESCT.L",
+  "name": "European Smaller Companies Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "EWG.L",
+  "name": "Eurowag",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "FCSS.L",
+  "name": "Fidelity China Special Situations",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "FEML.L",
+  "name": "Fidelity Emerging Markets",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "FEV.L",
+  "name": "Fidelity European Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "FSV.L",
+  "name": "Fidelity Special Values",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "FGT.L",
+  "name": "Finsbury Growth & Income Trust",
+  "sector": "Equity Investments"
+ },
+ {
+  "ticker": "FGP.L",
+  "name": "FirstGroup",
+  "sector": "Travel & Leisure"
+ },
+ {
+  "ticker": "FGEN.L",
+  "name": "Foresight Environmental Infrastructure",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "FSG.L",
+  "name": "Foresight Group",
+  "sector": "Investment Banking and Brokerage Services"
+ },
+ {
+  "ticker": "FRAS.L",
+  "name": "Frasers Group",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "FCH.L",
+  "name": "Funding Circle",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "GFRD.L",
+  "name": "Galliford Try",
+  "sector": "Construction"
+ },
+ {
+  "ticker": "GAMA.L",
+  "name": "Gamma Communications",
+  "sector": "Telecommunications"
+ },
+ {
+  "ticker": "GCP.L",
+  "name": "GCP Infrastructure Investments",
+  "sector": "General Financial"
+ },
+ {
+  "ticker": "GEN.L",
+  "name": "Genuit Group",
+  "sector": "Construction & Materials"
+ },
+ {
+  "ticker": "GNS.L",
+  "name": "Genus",
+  "sector": "Pharmaceuticals & Biotechnology"
+ },
+ {
+  "ticker": "DATA.L",
+  "name": "GlobalData",
+  "sector": "Industrial Goods and Services"
+ },
+ {
+  "ticker": "GSCT.L",
+  "name": "Global Smaller Companies Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "GDWN.L",
+  "name": "Goodwin",
+  "sector": "General Industrials"
+ },
+ {
+  "ticker": "GFTU.L",
+  "name": "Grafton Group",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "GRI.L",
+  "name": "Grainger",
+  "sector": "Real Estate Investment & Services"
+ },
+ {
+  "ticker": "GPE.L",
+  "name": "Great Portland Estates",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "UKW.L",
+  "name": "Greencoat UK Wind",
+  "sector": "Gas, Water & Multiutilities"
+ },
+ {
+  "ticker": "GNC.L",
+  "name": "Greencore",
+  "sector": "Food, Beverage and Tobacco"
+ },
+ {
+  "ticker": "GRG.L",
+  "name": "Greggs",
+  "sector": "Food & Drug Retailers"
+ },
+ {
+  "ticker": "HFD.L",
+  "name": "Halfords",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "HMSO.L",
+  "name": "Hammerson",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "HANA.L",
+  "name": "Hansa Investment Company",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "HBR.L",
+  "name": "Harbour Energy",
+  "sector": "Oil & Gas Producers"
+ },
+ {
+  "ticker": "HVPE.L",
+  "name": "HarbourVest Global Private Equity",
+  "sector": "Equity Investments"
+ },
+ {
+  "ticker": "HAS.L",
+  "name": "Hays",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "HTWS.L",
+  "name": "Helios Towers",
+  "sector": "Telecomms"
+ },
+ {
+  "ticker": "HFEL.L",
+  "name": "Henderson Far East Income",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "HSL.L",
+  "name": "Henderson Smaller Companies Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "HRI.L",
+  "name": "Herald Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "HGT.L",
+  "name": "Hg Capital Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "HICL.L",
+  "name": "HICL Infrastructure Company",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "HIK.L",
+  "name": "Hikma Pharmaceuticals",
+  "sector": "Pharmaceuticals and Biotechnology"
+ },
+ {
+  "ticker": "HILS.L",
+  "name": "Hill & Smith",
+  "sector": "Industrial Engineering"
+ },
+ {
+  "ticker": "HFG.L",
+  "name": "Hilton Food Group",
+  "sector": "Food Producers"
+ },
+ {
+  "ticker": "HOC.L",
+  "name": "Hochschild Mining",
+  "sector": "Basic Resources"
+ },
+ {
+  "ticker": "BOWL.L",
+  "name": "Hollywood Bowl Group",
+  "sector": "Travel and leisure"
+ },
+ {
+  "ticker": "HTG.L",
+  "name": "Hunting",
+  "sector": "Oil, Gas and Coal"
+ },
+ {
+  "ticker": "ICGT.L",
+  "name": "ICG Enterprise Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "INCH.L",
+  "name": "Inchcape",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "IHP.L",
+  "name": "IntegraFin Holdings",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "INPP.L",
+  "name": "International Public Partnerships",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "IWG.L",
+  "name": "International Workplace Group",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "IAD.L",
+  "name": "Invesco Asia Dragon Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "IPO.L",
+  "name": "IP Group",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "ITV.L",
+  "name": "ITV",
+  "sector": "Media"
+ },
+ {
+  "ticker": "JMAT.L",
+  "name": "Johnson Matthey",
+  "sector": "Chemicals"
+ },
+ {
+  "ticker": "JSG.L",
+  "name": "Johnson Service Group",
+  "sector": "Industrial Support Services"
+ },
+ {
+  "ticker": "JAM.L",
+  "name": "JPMorgan American Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "JCH.L",
+  "name": "JPMorgan Claverhouse Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "JEMI.L",
+  "name": "JPMorgan Emerging Markets Dividend Income",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "JMGI.L",
+  "name": "JPMorgan Emerging Markets Growth & Income",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "JEDT.L",
+  "name": "JPMorgan European Discovery",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "JEGI.L",
+  "name": "JPMorgan European Growth & Income",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "JGGI.L",
+  "name": "JPMorgan Global Growth & Income",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "JFJ.L",
+  "name": "JPMorgan Japanese Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "JUP.L",
+  "name": "Jupiter Fund Management",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "KNOS.L",
+  "name": "Kainos",
+  "sector": "Software & Computer Services"
+ },
+ {
+  "ticker": "KLR.L",
+  "name": "Keller Group",
+  "sector": "Construction & Materials"
+ },
+ {
+  "ticker": "KIE.L",
+  "name": "Kier Group",
+  "sector": "Construction & Materials"
+ },
+ {
+  "ticker": "LRE.L",
+  "name": "Lancashire Holdings",
+  "sector": "Nonlife Insurance"
+ },
+ {
+  "ticker": "LWDB.L",
+  "name": "Law Debenture",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "EMG.L",
+  "name": "Man Group",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "MEGP.L",
+  "name": "ME Group International",
+  "sector": "Leisure Goods"
+ },
+ {
+  "ticker": "MRC.L",
+  "name": "Mercantile Investment Trust",
+  "sector": "Collective Investments"
+ },
+ {
+  "ticker": "MRCH.L",
+  "name": "Merchants Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "MNO.L",
+  "name": "Meridian Mining",
+  "sector": "Industrial Metals and Mining"
+ },
+ {
+  "ticker": "MTRO.L",
+  "name": "Metro Bank",
+  "sector": "Banks"
+ },
+ {
+  "ticker": "PAGE.L",
+  "name": "Michael Page",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "MAB.L",
+  "name": "Mitchells & Butlers",
+  "sector": "Travel & Leisure"
+ },
+ {
+  "ticker": "MTO.L",
+  "name": "Mitie",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "GROW.L",
+  "name": "Molten Ventures",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "MNDI.L",
+  "name": "Mondi",
+  "sector": "Containers & packaging"
+ },
+ {
+  "ticker": "MNKS.L",
+  "name": "Monks Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "MONY.L",
+  "name": "MONY Group",
+  "sector": "Media"
+ },
+ {
+  "ticker": "MOON.L",
+  "name": "Moonpig",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "MGAM.L",
+  "name": "Morgan Advanced Materials",
+  "sector": "Electronic & Electrical Equipment"
+ },
+ {
+  "ticker": "MGNS.L",
+  "name": "Morgan Sindall Group",
+  "sector": "Construction & Materials"
+ },
+ {
+  "ticker": "MUT.L",
+  "name": "Murray Income Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "MYI.L",
+  "name": "Murray International Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "NCC.L",
+  "name": "NCC Group",
+  "sector": "Software and Computer Services"
+ },
+ {
+  "ticker": "NBPE.L",
+  "name": "Neuberger Private Equity Partners",
+  "sector": "Collective Investments"
+ },
+ {
+  "ticker": "N91.L",
+  "name": "Ninety One",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "NAIT.L",
+  "name": "North American Income Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "NAS.L",
+  "name": "North Atlantic Smaller Companies Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "OCI.L",
+  "name": "Oakley Capital Investments",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "OCDO.L",
+  "name": "Ocado Group",
+  "sector": "Food & drug retailers"
+ },
+ {
+  "ticker": "OSB.L",
+  "name": "OSB Group",
+  "sector": "Banks"
+ },
+ {
+  "ticker": "OXB.L",
+  "name": "Oxford Biomedica",
+  "sector": "Pharmaceuticals and Biotechnology"
+ },
+ {
+  "ticker": "OXIG.L",
+  "name": "Oxford Instruments",
+  "sector": "Electronic & Electrical Equipment"
+ },
+ {
+  "ticker": "ONT.L",
+  "name": "Oxford Nanopore Technologies",
+  "sector": "Health Care"
+ },
+ {
+  "ticker": "PHI.L",
+  "name": "Pacific Horizon Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "PAF.L",
+  "name": "Pan African Resources",
+  "sector": "Precious Metals and Mining"
+ },
+ {
+  "ticker": "PINT.L",
+  "name": "Pantheon Infrastructure",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "PIN.L",
+  "name": "Pantheon International",
+  "sector": "Equity Investments"
+ },
+ {
+  "ticker": "PAG.L",
+  "name": "Paragon Banking Group",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "PEY.L",
+  "name": "Partners Group Private Equity",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "PPET.L",
+  "name": "Patria Private Equity Trust",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "PNN.L",
+  "name": "Pennon Group",
+  "sector": "Gas, Water & Multiutilities"
+ },
+ {
+  "ticker": "PSN.L",
+  "name": "Persimmon",
+  "sector": "Household goods & home construction"
+ },
+ {
+  "ticker": "PNL.L",
+  "name": "Personal Assets Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "PETS.L",
+  "name": "Pets at Home",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "PTEC.L",
+  "name": "Playtech",
+  "sector": "Software & Computer Services"
+ },
+ {
+  "ticker": "PLUS.L",
+  "name": "Plus500",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "PCGH.L",
+  "name": "Polar Capital Global Healthcare Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "POLN.L",
+  "name": "Pollen Street Group",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "PPH.L",
+  "name": "PPHE Hotel Group",
+  "sector": "Travel and Leisure"
+ },
+ {
+  "ticker": "PFD.L",
+  "name": "Premier Foods",
+  "sector": "Food & Drug Retailers"
+ },
+ {
+  "ticker": "PHP.L",
+  "name": "Primary Health Properties",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "PRN.L",
+  "name": "Princes Group",
+  "sector": "Food and drink"
+ },
+ {
+  "ticker": "QQ.L",
+  "name": "Qinetiq",
+  "sector": "Aerospace & Defence"
+ },
+ {
+  "ticker": "QLT.L",
+  "name": "Quilter",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "RNK.L",
+  "name": "Rank Group",
+  "sector": "Travel and Leisure"
+ },
+ {
+  "ticker": "RPI.L",
+  "name": "Raspberry Pi Holdings",
+  "sector": "Technology"
+ },
+ {
+  "ticker": "RAT.L",
+  "name": "Rathbones",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "RSW.L",
+  "name": "Renishaw",
+  "sector": "Electronic & Electrical Equipment"
+ },
+ {
+  "ticker": "RHIM.L",
+  "name": "RHI Magnesita",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "RMV.L",
+  "name": "Rightmove",
+  "sector": "Media"
+ },
+ {
+  "ticker": "RCP.L",
+  "name": "RIT Capital Partners",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "ROSE.L",
+  "name": "Rosebank Industries",
+  "sector": "Industrial Goods and Services"
+ },
+ {
+  "ticker": "ROR.L",
+  "name": "Rotork",
+  "sector": "Industrial Engineering"
+ },
+ {
+  "ticker": "RS1.L",
+  "name": "RS Group",
+  "sector": "Industrials"
+ },
+ {
+  "ticker": "RTW.L",
+  "name": "RTW Biotech Opportunities",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "RICA.L",
+  "name": "Ruffer Investment Company",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "SAFE.L",
+  "name": "Safestore",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "SAGA.L",
+  "name": "Saga",
+  "sector": "Travel and Leisure"
+ },
+ {
+  "ticker": "SVS.L",
+  "name": "Savills",
+  "sector": "Real Estate Investment & Services"
+ },
+ {
+  "ticker": "MNTN.L",
+  "name": "Schiehallion Fund",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "ATR.L",
+  "name": "Schroder Asian Total Return Investment Company",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "SDP.L",
+  "name": "Schroder AsiaPacific Fund",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "SOI.L",
+  "name": "Schroder Oriental Income Fund",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "SAIN.L",
+  "name": "Scottish American Investment Company",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "SEIT.L",
+  "name": "SDCL Efficiency Income Trust",
+  "sector": "Energy"
+ },
+ {
+  "ticker": "SEQI.L",
+  "name": "Sequoia Economic Infrastructure Income Fund",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "SSIT.L",
+  "name": "Seraphim Space Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "SRP.L",
+  "name": "Serco",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "SHC.L",
+  "name": "Shaftesbury Capital",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "SHAW.L",
+  "name": "Shawbrook Bank",
+  "sector": "Banking"
+ },
+ {
+  "ticker": "SRE.L",
+  "name": "Sirius Real Estate",
+  "sector": "Real Estate"
+ },
+ {
+  "ticker": "SCT.L",
+  "name": "Softcat",
+  "sector": "Software & Computer Services"
+ },
+ {
+  "ticker": "SPI.L",
+  "name": "Spire Healthcare",
+  "sector": "Health Care Equipment & Services"
+ },
+ {
+  "ticker": "SSPG.L",
+  "name": "SSP Group",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "SUPR.L",
+  "name": "Supermarket Income REIT",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "SYNC.L",
+  "name": "Syncona",
+  "sector": "Pharmaceuticals & Biotechnology"
+ },
+ {
+  "ticker": "THRL.L",
+  "name": "Target Healthcare REIT",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "TATE.L",
+  "name": "Tate & Lyle",
+  "sector": "Food Producers"
+ },
+ {
+  "ticker": "TW.L",
+  "name": "Taylor Wimpey",
+  "sector": "Household goods & home construction"
+ },
+ {
+  "ticker": "TBCG.L",
+  "name": "TBC Bank",
+  "sector": "Banks"
+ },
+ {
+  "ticker": "TEP.L",
+  "name": "Telecom Plus",
+  "sector": "Telecomms"
+ },
+ {
+  "ticker": "TMPL.L",
+  "name": "Temple Bar Investment Trust",
+  "sector": "Collective Investments"
+ },
+ {
+  "ticker": "TEM.L",
+  "name": "Templeton Emerging Markets Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "TRIG.L",
+  "name": "The Renewables Infrastructure Group",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "THG.L",
+  "name": "THG",
+  "sector": "Personal Products"
+ },
+ {
+  "ticker": "TCAP.L",
+  "name": "TP ICAP",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "TRN.L",
+  "name": "Trainline",
+  "sector": "Industrial Transportation"
+ },
+ {
+  "ticker": "TPK.L",
+  "name": "Travis Perkins",
+  "sector": "Support Services"
+ },
+ {
+  "ticker": "TRY.L",
+  "name": "TR Property Investment Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "TRST.L",
+  "name": "Trustpilot",
+  "sector": "Technology"
+ },
+ {
+  "ticker": "TFIF.L",
+  "name": "Twentyfour Income Fund",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "UTG.L",
+  "name": "Unite Group",
+  "sector": "Real estate investment trusts"
+ },
+ {
+  "ticker": "UEM.L",
+  "name": "Utilico Emerging Markets",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "VSVS.L",
+  "name": "Vesuvius",
+  "sector": "General Industrials"
+ },
+ {
+  "ticker": "VCT.L",
+  "name": "Victrex",
+  "sector": "Chemicals"
+ },
+ {
+  "ticker": "VEIL.L",
+  "name": "Vietnam Enterprise Investments",
+  "sector": "General Financial"
+ },
+ {
+  "ticker": "VOF.L",
+  "name": "VinaCapital Vietnam Opportunity Fund",
+  "sector": "General Financial"
+ },
+ {
+  "ticker": "VTY.L",
+  "name": "Vistry Group",
+  "sector": "Home Construction"
+ },
+ {
+  "ticker": "VLX.L",
+  "name": "Volex",
+  "sector": "Industrial Goods and Services"
+ },
+ {
+  "ticker": "FAN.L",
+  "name": "Volution Group",
+  "sector": "Construction & Materials"
+ },
+ {
+  "ticker": "WOSG.L",
+  "name": "Watches of Switzerland",
+  "sector": "Personal Goods"
+ },
+ {
+  "ticker": "JDW.L",
+  "name": "Wetherspoons",
+  "sector": "Travel & Leisure"
+ },
+ {
+  "ticker": "SMWH.L",
+  "name": "WHSmith",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "WIX.L",
+  "name": "Wickes",
+  "sector": "Retailers"
+ },
+ {
+  "ticker": "WIZZ.L",
+  "name": "Wizz Air",
+  "sector": "Travel & Leisure"
+ },
+ {
+  "ticker": "WKP.L",
+  "name": "Workspace Group",
+  "sector": "Real Estate Investment Trusts"
+ },
+ {
+  "ticker": "WWH.L",
+  "name": "Worldwide Healthcare Trust",
+  "sector": "Investment Trusts"
+ },
+ {
+  "ticker": "XPP.L",
+  "name": "XP Power",
+  "sector": "Industrial Goods and Services"
+ },
+ {
+  "ticker": "XPS.L",
+  "name": "XPS Pensions",
+  "sector": "Financial Services"
+ },
+ {
+  "ticker": "YNGA.L",
+  "name": "Young's",
+  "sector": "Travel and Leisure"
+ },
+ {
+  "ticker": "ZIG.L",
+  "name": "Zigup",
+  "sector": "Support Services"
+ }
+]
