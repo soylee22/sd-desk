@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-04T22:49:17Z",
-  "count": 4,
-  "latest": "2026-12-04",
+  "updated_at": "2026-12-07T22:48:12Z",
+  "count": 5,
+  "latest": "2026-12-07",
   "editions": [
+    {
+      "date": "2026-12-07",
+      "beat": "bonds-commodities",
+      "kicker": "RATES & REAL ASSETS",
+      "title": "Why cheaper oil cannot rescue long bonds from a central bank wall",
+      "standfirst": "Saudi Arabia just slashed Asian crude prices to a two-decade discount and US payrolls shrank in November. Yet thirty-year bonds and inflation linkers remain pinned near the floor of their post-2010 ranges ahead of rate hikes in Washington, London, and Frankfurt.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 6,
+      "word_count": 1329,
+      "published_at": "2026-12-07T22:48:12Z",
+      "file": "data/dispatches/2026-12-07.json"
+    },
     {
       "date": "2026-12-04",
       "beat": "single-stocks",
