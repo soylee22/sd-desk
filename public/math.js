@@ -2,8 +2,8 @@
 (function (root) {
   "use strict";
 
-  const EQUITIES = ["CSP1", "CUKX", "SJPA", "CSWG", "VMIG"];
-  const ALL_IDS = ["CSP1", "CUKX", "SJPA", "CSWG", "VMIG", "IGL5"];
+  const EQUITIES = ["CSP1", "CUKX", "SJPA", "CSWG", "VDPG"];
+  const ALL_IDS = ["CSP1", "CUKX", "SJPA", "CSWG", "VDPG", "IGL5"];
 
   function parseIsoDate(s) {
     const parts = String(s).split("-");

@@ -21,7 +21,7 @@ Check `recent_editions` inside `/tmp/sd-desk-dispatch-snapshot.json` before choo
 | `countries-fx` | **28 National Equity Benchmarks & Sterling Lens** | Winners vs laggards across developed and emerging markets, weekly Z-score jumps, policy catalysts, sterling total return vs local indices | `countries`, `cross-asset` |
 | `core-liquidity` | **Core 6-ETF Desk, SWDA Signals & Crypto Liquidity** | Payday allocation tension, SWDA stock/bond tilt shifts, sterling compounding, Bitcoin/crypto acting as a global liquidity barometer | `cross-asset`, `top20-sma` or `bond-curves` |
 
-The `DESK SIGNAL` badge at the top of the page already reports the Core 6-ETF monthly rule every day. Do **not** force a paragraph reciting `CSP1`, `CUKX`, `SJPA`, `CSWG`, `VMIG`, and `IGL5` into an article about London investment trusts or Nvidia unless it connects naturally or payday is within three trading days.
+The `DESK SIGNAL` badge at the top of the page already reports the Core 6-ETF monthly rule every day. Do **not** force a paragraph reciting `CSP1`, `CUKX`, `SJPA`, `CSWG`, `VDPG`, and `IGL5` into an article about London investment trusts or Nvidia unless it connects naturally or payday is within three trading days.
 
 ## Writing Standards (How a Real Human Writes)
 

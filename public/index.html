@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSP1 · CUKX · SJPA · CSWG · VMIG · IGL5 | SD Desk</title>
+  <title>CSP1 · CUKX · SJPA · CSWG · VDPG · IGL5 | SD Desk</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -148,13 +148,13 @@
               </div>
               <div class="chart-canvas-wrap"><canvas id="cv-CSWG"></canvas></div>
             </div>
-            <div class="quad-cell" data-asset="VMIG">
-              <div class="quad-header" id="hdr-VMIG"></div>
+            <div class="quad-cell" data-asset="VDPG">
+              <div class="quad-header" id="hdr-VDPG"></div>
               <div class="quad-tools">
-                <button class="icon-btn" data-reset="VMIG" title="Reset zoom">↺</button>
-                <button class="icon-btn" data-focus="VMIG" title="Maximize">⤢</button>
+                <button class="icon-btn" data-reset="VDPG" title="Reset zoom">↺</button>
+                <button class="icon-btn" data-focus="VDPG" title="Maximize">⤢</button>
               </div>
-              <div class="chart-canvas-wrap"><canvas id="cv-VMIG"></canvas></div>
+              <div class="chart-canvas-wrap"><canvas id="cv-VDPG"></canvas></div>
             </div>
             <div class="quad-cell" data-asset="IGL5">
               <div class="quad-header" id="hdr-IGL5"></div>
@@ -216,7 +216,7 @@
             </div>
             <div class="tv-subbar-group">
               <button class="tv-tool-btn" id="btnUseT212Total" title="Set Lump Sum to your live total Trading 212 account value (useful for switchover)">Use T212 Total as Lump Sum</button>
-              <button class="tv-tool-btn" id="btnPullT212ToSolver" title="Load existing CSP1/CUKX/SJPA/CSWG/VMIG/IGL5 balances from T212 for zero-sell water-filling">Pull T212 Sleeves</button>
+              <button class="tv-tool-btn" id="btnPullT212ToSolver" title="Load existing CSP1/CUKX/SJPA/CSWG/VDPG/IGL5 balances from T212 for zero-sell water-filling">Pull T212 Sleeves</button>
             </div>
           </div>
 
@@ -275,7 +275,7 @@
                   <div class="mini-field"><span>Current CUKX (£)</span><input type="number" id="ex-CUKX" value="0" min="0" step="100" /></div>
                   <div class="mini-field"><span>Current SJPA (£)</span><input type="number" id="ex-SJPA" value="0" min="0" step="100" /></div>
                   <div class="mini-field"><span>Current CSWG (£)</span><input type="number" id="ex-CSWG" value="0" min="0" step="100" /></div>
-                  <div class="mini-field"><span>Current VMIG (£)</span><input type="number" id="ex-VMIG" value="0" min="0" step="100" /></div>
+                  <div class="mini-field"><span>Current VDPG (£)</span><input type="number" id="ex-VDPG" value="0" min="0" step="100" /></div>
                   <div class="mini-field"><span>Current IGL5 (£)</span><input type="number" id="ex-IGL5" value="0" min="0" step="100" /></div>
                 </div>
               </div>
@@ -328,7 +328,7 @@
           <div class="kpi-grid" id="t212Kpis"></div>
 
           <div class="tv-panel-pad" style="flex:1;">
-            <div class="tv-sec-title">SD Desk Strategy Sleeves (CSP1 · CUKX · SJPA · CSWG · VMIG · IGL5)</div>
+            <div class="tv-sec-title">SD Desk Strategy Sleeves (CSP1 · CUKX · SJPA · CSWG · VDPG · IGL5)</div>
             <table class="tv-table" style="margin-bottom:18px;">
               <thead>
                 <tr>
@@ -772,7 +772,7 @@
 
           <div class="tv-kv-list" style="font-size:11.5px; color:var(--tv-dim);">
             <div style="color:var(--tv-muted); font-weight:600;">Monthly Rules (Uncapped)</div>
-            <div>1. Pick lowest equity Z (CSP1, CUKX, SJPA, CSWG, VMIG).</div>
+            <div>1. Pick lowest equity Z (CSP1, CUKX, SJPA, CSWG, VDPG).</div>
             <div>2. z &lt;= 0.0 SD: Buy 100% + sweep all IGL5.</div>
             <div>3. 0.0 to +1.5 SD: Buy 100% new cash only.</div>
             <div>4. All &gt;= +1.5 SD: Park 100% in IGL5.</div>

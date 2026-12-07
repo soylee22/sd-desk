@@ -80,22 +80,24 @@ ASSETS = [
         "t212_tickers": ["CSWGl_EQ", "CSWG_L_EQ", "CSWUl_EQ", "18MNd_EQ", "540Jd_EQ"],
     },
     {
-        "id": "VMIG",
-        "yf": "VMIG.L",
-        "min_date": "2019-05-14",
-        # VMIG listed May 2019. Back-splice to Sept 2010 with Invesco FTSE 250 (S250.L), an
-        # accumulating fund, so its price is total return on the same index. Yahoo prices for
-        # the distributing FTSE 250 ETFs (MIDD, HMCX, XMCX) leave out dividends, so do not use them.
-        "splice_equity_yf": "S250.L",
+        "id": "VDPG",
+        "yf": "VDPG.L",
+        "min_date": "2019-10-01",
+        # VDPG listed 24 Sept 2019. Yahoo shows a false 19% drop on 2019-09-26, so start the native
+        # series in Oct 2019. Back-splice to Sept 2010 with a daily-rebalanced 40/60 blend of iShares
+        # MSCI South Korea (EWY) and iShares MSCI Pacific ex Japan (EPP), in GBP. Check: the blend
+        # makes 8.28%/yr against 8.33%/yr for the justETF chain (VAPX, then VDPG), June 2013 to Nov 2026.
+        "splice_blend_yf": [["EWY", 0.40], ["EPP", 0.60]],
+        "splice_fx_yf": "GBP=X",
         "splice_min_date": "2010-09-13",
-        "name": "Vanguard FTSE 250 UCITS ETF (Acc)",
-        "region": "UK Mid Cap",
-        "isin": "IE00BFMXVQ44",
-        "ocf": 0.10,
+        "name": "Vanguard FTSE Developed Asia Pacific ex Japan UCITS ETF (Acc)",
+        "region": "Korea & Australia",
+        "isin": "IE00BK5BQZ41",
+        "ocf": 0.15,
         "currency": "GBP",
         "role": "equity",
         "color": "#A3E635",
-        "t212_tickers": ["VMIGl_EQ", "VMIDl_EQ", "S250l_EQ", "MIDDl_EQ", "HMCXl_EQ", "XMCXl_EQ"],
+        "t212_tickers": ["VDPGl_EQ", "VDPG_L_EQ", "VAPXl_EQ"],
     },
     {
         "id": "IGL5",
