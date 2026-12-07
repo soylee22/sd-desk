@@ -32,11 +32,14 @@ CORE_ETFS = [
     {"rank": 1, "id": "CSP1", "ticker": "CSP1.L", "name": "iShares Core S&P 500 (Acc)", "role": "US Large Cap", "currency": "GBX", "splice_mode": None},
     {"rank": 2, "id": "CUKX", "ticker": "CUKX.L", "name": "iShares Core FTSE 100 (Acc)", "role": "UK Large Cap", "currency": "GBX", "splice_mode": None},
     {"rank": 3, "id": "SJPA", "ticker": "SJPA.L", "name": "iShares Core MSCI Japan IMI (Acc)", "role": "Japan", "currency": "GBX", "splice_mode": None},
-    {"rank": 4, "id": "AVSG", "ticker": "AVSG.L", "name": "Avantis Global Small Cap Value (Acc)", "role": "Global SCV", "currency": "GBP", "splice_mode": "market_data_avsg"},
-    {"rank": 5, "id": "VMIG", "ticker": "VMIG.L", "name": "Vanguard FTSE 250 (Acc)", "role": "UK Mid Cap", "currency": "GBP", "splice_mode": "yf_splice:S250.L"},
-    {"rank": 6, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
-    {"rank": 7, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
-    {"rank": 8, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
+    # "market_data" reads the corrected daily series from market_data.json (built by fetch_data.py):
+    # TMPL needs its dividends added, and Yahoo's XWHS.L is USD-based before Aug 2023.
+    {"rank": 4, "id": "TMPL", "ticker": "TMPL.L", "name": "Temple Bar Investment Trust", "role": "UK Value", "currency": "GBX", "splice_mode": "market_data"},
+    {"rank": 5, "id": "ATT", "ticker": "ATT.L", "name": "Allianz Technology Trust", "role": "Global Technology", "currency": "GBX", "splice_mode": None},
+    {"rank": 6, "id": "XWHS", "ticker": "XWHS.L", "name": "Xtrackers MSCI World Health Care (Acc)", "role": "World Health Care", "currency": "GBP", "splice_mode": "market_data"},
+    {"rank": 7, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
+    {"rank": 8, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
+    {"rank": 9, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
 ]
 
 INVESTABLE_COUNTRIES = {
@@ -512,27 +515,30 @@ def _splice_ohlc_with_proxy(native: pd.DataFrame, proxy: pd.DataFrame) -> pd.Dat
 
 
 def scan_core_etfs() -> list[dict[str, Any]]:
-    """Scan Lee's 6 main SD Desk ETFs plus SWDA and VWRP (back-spliced where needed)."""
-    md_avsg = None
+    """Scan Lee's 7 SD Desk sleeves plus SWDA and VWRP (back-spliced where needed)."""
+    md_series: dict[str, pd.DataFrame] = {}
     if MARKET_DATA_JSON.exists():
         try:
             md = json.loads(MARKET_DATA_JSON.read_text(encoding="utf-8"))
-            av = md.get("assets", {}).get("AVSG", {}).get("series", {}).get("1D")
-            if av and av.get("t") and av.get("c"):
-                idx = pd.to_datetime(av["t"])
-                c = pd.Series(av["c"], index=idx, dtype=float)
-                md_avsg = pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c}).dropna()
+            for e in CORE_ETFS:
+                if e.get("splice_mode") != "market_data":
+                    continue
+                s1d = md.get("assets", {}).get(e["id"], {}).get("series", {}).get("1D")
+                if s1d and s1d.get("t") and s1d.get("c"):
+                    c = pd.Series(s1d["c"], index=pd.to_datetime(s1d["t"]), dtype=float)
+                    md_series[e["id"]] = pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c}).dropna()
         except Exception as exc:
-            print(f"  AVSG market_data splice read warning: {exc}")
+            print(f"  market_data series read warning: {exc}")
 
     etf_rows: list[dict[str, Any]] = []
     for e in CORE_ETFS:
         native = _download_ohlc(e["ticker"], period="10y")
         spliced_note = None
         mode = e.get("splice_mode")
-        if mode == "market_data_avsg" and md_avsg is not None:
-            native = _splice_ohlc_with_proxy(native, md_avsg)
-            spliced_note = "Spliced pre-Dec 2024 via 70/30 DFSVX+DISVX GBP"
+        if mode == "market_data" and e["id"] in md_series:
+            md_df = md_series[e["id"]]
+            native = md_df.loc[md_df.index >= md_df.index[-1] - pd.DateOffset(years=10)]
+            spliced_note = "TMPL with dividends added" if e["id"] == "TMPL" else "Spliced pre-Aug 2023 via IXJ in GBP"
         elif isinstance(mode, str) and mode.startswith("yf_splice:"):
             proxy_sym = mode.split(":", 1)[1]
             proxy = _download_ohlc(proxy_sym, period="10y")

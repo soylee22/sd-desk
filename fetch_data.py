@@ -60,41 +60,60 @@ ASSETS = [
         "t212_tickers": ["SJPAl_EQ", "SJPA_L_EQ", "VJPBl_EQ", "VJPNl_EQ"],
     },
     {
-        "id": "AVSG",
-        "yf": "AVSG.L",
-        "min_date": "2024-12-09",
-        # AVSG listed Dec 2024. Back-splice to Sept 2010 with a daily-rebalanced 70/30 blend of
-        # DFA US Small Cap Value (DFSVX) and DFA International Small Cap Value (DISVX), in GBP.
-        # Weights come from a 2024-2026 weekly regression of AVSG on the two funds (corr 0.91).
-        "splice_blend_yf": [["DFSVX", 0.70], ["DISVX", 0.30]],
-        "splice_fx_yf": "GBP=X",
-        "splice_min_date": "2010-09-13",
-        "name": "Avantis Global Small Cap Value UCITS ETF (Acc)",
-        "region": "Global Small Cap Value",
-        "isin": "IE0003R87OG3",
-        "ocf": 0.39,
-        "currency": "GBP",
+        "id": "TMPL",
+        "yf": "TMPL.L",
+        "min_date": "2010-09-13",
+        # Investment trust (UK value). Yahoo's adjusted close leaves out its dividends (yield about
+        # 3.5%), and Yahoo closes from 2009-01-02 to 2010-12-31 are five times too high (a 2022
+        # 5-for-1 split applied to the wrong window). Rebuild total return from the raw close plus
+        # dividends, then scale it so the latest bar shows the quoted price.
+        "dividend_tr": True,
+        "price_fix": [["2009-01-02", "2010-12-31", 5.0]],
+        "name": "Temple Bar Investment Trust",
+        "region": "UK Value",
+        "isin": "GB00BMV92D64",
+        "ocf": 0.59,
+        "currency": "GBX",
         "role": "equity",
         "color": "#F59E0B",
-        "t212_tickers": ["AVSGl_EQ", "AVGSl_EQ", "AVWSd_EQ"],
+        "t212_tickers": ["TMPLl_EQ", "TMPL_L_EQ"],
     },
     {
-        "id": "VMIG",
-        "yf": "VMIG.L",
-        "min_date": "2019-05-14",
-        # VMIG listed May 2019. Back-splice to Sept 2010 with Invesco FTSE 250 (S250.L), an
-        # accumulating fund, so its price is total return on the same index. Yahoo prices for
-        # the distributing FTSE 250 ETFs (MIDD, HMCX, XMCX) leave out dividends, so do not use them.
-        "splice_equity_yf": "S250.L",
-        "splice_min_date": "2010-09-13",
-        "name": "Vanguard FTSE 250 UCITS ETF (Acc)",
-        "region": "UK Mid Cap",
-        "isin": "IE00BFMXVQ44",
-        "ocf": 0.10,
-        "currency": "GBP",
+        "id": "ATT",
+        "yf": "ATT.L",
+        "min_date": "2010-09-13",
+        # Investment trust (global technology). It pays no dividend. Yahoo's 1wk bars miss the
+        # 2021 10-for-1 split adjustment from Sept 2010 to Dec 2012 (prices ten times too high),
+        # but its daily bars are correct, so build weekly bars from the daily series.
+        "dividend_tr": True,
+        "name": "Allianz Technology Trust",
+        "region": "Global Technology",
+        "isin": "GB00BNG2M159",
+        "ocf": 0.62,
+        "currency": "GBX",
         "role": "equity",
         "color": "#A3E635",
-        "t212_tickers": ["VMIGl_EQ", "VMIDl_EQ", "S250l_EQ", "MIDDl_EQ", "HMCXl_EQ", "XMCXl_EQ"],
+        "t212_tickers": ["ATTl_EQ", "ATT_L_EQ"],
+    },
+    {
+        "id": "XWHS",
+        "yf": "XWHS.L",
+        "min_date": "2023-08-14",
+        # Yahoo's XWHS.L closes are USD-based before 2023-08-14 (a 21% step down on that day) and
+        # GBP after. Use the GBP line from 2023-08-14 only. Back-splice to Sept 2010 with iShares
+        # Global Healthcare (IXJ, S&P Global 1200 Health Care, USD total return) converted to GBP.
+        # Check: IXJ in GBP 11.76%/yr vs XWHS (justETF NAV) 11.46%/yr, Apr 2016 to Aug 2023.
+        "splice_proxy_yf": "IXJ",
+        "splice_fx_yf": "GBP=X",
+        "splice_min_date": "2010-09-13",
+        "name": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+        "region": "World Health Care",
+        "isin": "IE00BM67HK77",
+        "ocf": 0.25,
+        "currency": "GBP",
+        "role": "equity",
+        "color": "#F472B6",
+        "t212_tickers": ["XWHSl_EQ", "XWHS_L_EQ", "XDWHl_EQ"],
     },
     {
         "id": "IGL5",
@@ -159,6 +178,35 @@ def _fetch_bars(symbol: str, interval: str, min_date: str | None = None) -> pd.D
             df.groupby("yw", sort=False).apply(lambda g: g.index[-1], include_groups=False)
         )
     return df
+
+
+def _fetch_dividend_tr(symbol: str, price_fix: list[list[Any]] | None = None, min_date: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rebuild a daily total-return series from the raw close plus dividends, returning (weekly, daily).
+
+    Use this for LSE investment trusts and distributing funds whose Yahoo adjusted close leaves out
+    dividends. price_fix rows are [start, end, divisor] for windows where Yahoo applied a split wrongly.
+    The series is scaled so its latest close equals the latest quoted price.
+    """
+    empty = pd.DataFrame(columns=["close", "volume"])
+    h = yf.Ticker(symbol).history(period="max", auto_adjust=False, actions=True)
+    if h is None or h.empty:
+        return empty, empty
+    h.index = pd.DatetimeIndex(h.index).tz_localize(None).normalize()
+    h = h[~h.index.duplicated(keep="last")].sort_index()
+    px = pd.to_numeric(h["Close"], errors="coerce")
+    for start, end, divisor in price_fix or []:
+        px.loc[start:end] = px.loc[start:end] / float(divisor)
+    divs = pd.to_numeric(h["Dividends"], errors="coerce").fillna(0.0) if "Dividends" in h else 0.0
+    ret = ((px + divs) / px.shift(1) - 1.0).fillna(0.0)
+    tr = (1.0 + ret).cumprod()
+    tr = tr * float(px.iloc[-1]) / float(tr.iloc[-1])
+    vol = pd.to_numeric(h["Volume"], errors="coerce").fillna(0.0) if "Volume" in h else 0.0
+    df_d = pd.DataFrame({"close": tr, "volume": vol}, index=h.index)
+    df_d = df_d[df_d["close"].notna() & (df_d["close"] > 0)]
+    if min_date:
+        df_d = df_d.loc[df_d.index >= pd.Timestamp(min_date)]
+    df_d = _clean_spikes(df_d)
+    return _to_weekly_iso(df_d), df_d
 
 
 def _to_weekly_iso(df: pd.DataFrame) -> pd.DataFrame:
@@ -574,8 +622,11 @@ def build_dataset() -> dict[str, Any]:
     for meta in ASSETS:
         aid = meta["id"]
         min_dt = meta.get("min_date")
-        df_w = _fetch_bars(meta["yf"], "1wk", min_date=min_dt)
-        df_d = _fetch_bars(meta["yf"], "1d", min_date=min_dt)
+        if meta.get("dividend_tr"):
+            df_w, df_d = _fetch_dividend_tr(meta["yf"], meta.get("price_fix"), min_date=min_dt)
+        else:
+            df_w = _fetch_bars(meta["yf"], "1wk", min_date=min_dt)
+            df_d = _fetch_bars(meta["yf"], "1d", min_date=min_dt)
 
         # Back-splice equity sleeves whose pre-merger LSE history is broken on Yahoo (e.g. CSWG via EWL*GBP)
         if meta.get("splice_proxy_yf") and meta.get("splice_fx_yf"):

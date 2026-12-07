@@ -20,7 +20,7 @@
     selectedAsset: "CSP1",
     activeRange: "ALL",
     normMode: "channel",
-    normVisible: { CSP1: true, CUKX: true, SJPA: true, AVSG: true, VMIG: true, IGL5: true },
+    normVisible: { CSP1: true, CUKX: true, SJPA: true, TMPL: true, ATT: true, XWHS: true, IGL5: true },
     t212: null,
     t212Loading: false,
   };
@@ -44,7 +44,7 @@
   };
   const fmtZ = (z) => `${z >= 0 ? "+" : ""}${Number(z || 0).toFixed(2)} SD`;
   const fmtPct = (v) => `${v >= 0 ? "+" : ""}${Number(v || 0).toFixed(2)}%`;
-  const badgeChar = (id) => (id === "AVSG" ? "A" : id === "VMIG" ? "V" : "i");
+  const badgeChar = (id) => ({ TMPL: "T", ATT: "A", XWHS: "X" }[id] || "i");
 
   function zCls(z) {
     if (z <= 0.0) return "z-low";
@@ -91,7 +91,7 @@
     $("asofTag").textContent = asof ? `LSE ${asof}${gen ? " · Sync " + gen : ""}` : "";
     const lbTxt = state.lookback === "max" ? "Max" : `${state.lookback}D`;
     $("railScaleTag").textContent = `${lbTxt} ${state.useLog ? "Log" : "Lin"} ${state.tf === "1W" ? "W" : "D"}`;
-    $("topSymLabel").textContent = state.focusedAsset || "6-ETF";
+    $("topSymLabel").textContent = state.focusedAsset || "7-Sleeve";
     $("btnLogToggle").classList.toggle("active", state.useLog);
   }
 
@@ -162,8 +162,8 @@
       const hdr = $("hdr-" + id);
       const extraNote = id === "IGL5" && state.bondMode === "spliced"
         ? " (2009+ IGLS)"
-        : id === "AVSG" ? " (2010+ DFA SCV 70/30 splice)"
-        : id === "VMIG" ? " (2010+ S250 splice)" : "";
+        : id === "TMPL" ? " (dividends added)"
+        : id === "XWHS" ? " (pre-Aug 2023 IXJ splice)" : "";
       hdr.innerHTML = `
         <div class="quad-title">
           <span class="ishares-dot" style="background:${a.color}">${badgeChar(a.id)}</span>
@@ -463,7 +463,7 @@
       hint.style.color = "#22ab94";
       hint.textContent = state.t212.strategy_total_gbp > 0
         ? `Loaded live T212 sleeves (${fmtGbp0(state.t212.strategy_total_gbp)} across SD ETFs).`
-        : `T212 synced live: £0 in CSP1/CUKX/SJPA/AVSG/VMIG/IGL5 so far (currently holding ${legacyNames || "legacy positions"}). Click "Use T212 Total as Lump Sum" to model switching over.`;
+        : `T212 synced live: £0 in CSP1/CUKX/SJPA/TMPL/ATT/XWHS/IGL5 so far (currently holding ${legacyNames || "legacy positions"}). Click "Use T212 Total as Lump Sum" to model switching over.`;
     }
     switchView("lumpsum");
     renderSolver();
@@ -690,7 +690,7 @@
     document.querySelectorAll("[data-focus]").forEach((b) => b.addEventListener("click", () => toggleFocus(b.dataset.focus, false)));
 
     document.querySelectorAll("[data-lump]").forEach((b) => b.addEventListener("click", () => { $("inLumpSum").value = b.dataset.lump; renderSolver(); }));
-    ["inLumpSum", "inAlgModel", "inBeta", "inBondValve", "chkUseExisting", "ex-CSP1", "ex-CUKX", "ex-SJPA", "ex-AVSG", "ex-VMIG", "ex-IGL5"].forEach((id) => {
+    ["inLumpSum", "inAlgModel", "inBeta", "inBondValve", "chkUseExisting", "ex-CSP1", "ex-CUKX", "ex-SJPA", "ex-TMPL", "ex-ATT", "ex-XWHS", "ex-IGL5"].forEach((id) => {
       const el = $(id);
       if (el) { el.addEventListener("input", renderSolver); el.addEventListener("change", renderSolver); }
     });

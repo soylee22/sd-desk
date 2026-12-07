@@ -2,8 +2,8 @@
 (function (root) {
   "use strict";
 
-  const EQUITIES = ["CSP1", "CUKX", "SJPA", "AVSG", "VMIG"];
-  const ALL_IDS = ["CSP1", "CUKX", "SJPA", "AVSG", "VMIG", "IGL5"];
+  const EQUITIES = ["CSP1", "CUKX", "SJPA", "TMPL", "ATT", "XWHS"];
+  const ALL_IDS = ["CSP1", "CUKX", "SJPA", "TMPL", "ATT", "XWHS", "IGL5"];
 
   function parseIsoDate(s) {
     const parts = String(s).split("-");
@@ -236,7 +236,7 @@
     } else {
       action = "PARK IN IGL5";
       tone = "park";
-      headline = `All five equity sleeves sit at or above +${gate.toFixed(1)} SD (lowest is ${bestId} at ${zStr}). Park 100% in IGL5 until one resets to 0.0 SD.`;
+      headline = `All six equity sleeves sit at or above +${gate.toFixed(1)} SD (lowest is ${bestId} at ${zStr}). Park 100% in IGL5 until one resets to 0.0 SD.`;
     }
 
     return {
