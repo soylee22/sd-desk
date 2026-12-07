@@ -60,60 +60,42 @@ ASSETS = [
         "t212_tickers": ["SJPAl_EQ", "SJPA_L_EQ", "VJPBl_EQ", "VJPNl_EQ"],
     },
     {
-        "id": "TMPL",
-        "yf": "TMPL.L",
-        "min_date": "2010-09-13",
-        # Investment trust (UK value). Yahoo's adjusted close leaves out its dividends (yield about
-        # 3.5%), and Yahoo closes from 2009-01-02 to 2010-12-31 are five times too high (a 2022
-        # 5-for-1 split applied to the wrong window). Rebuild total return from the raw close plus
-        # dividends, then scale it so the latest bar shows the quoted price.
-        "dividend_tr": True,
-        "price_fix": [["2009-01-02", "2010-12-31", 5.0]],
-        "name": "Temple Bar Investment Trust",
-        "region": "UK Value",
-        "isin": "GB00BMV92D64",
-        "ocf": 0.59,
+        "id": "CSWG",
+        "yf": "CSWG.L",
+        "min_date": "2022-10-03",
+        # Yahoo's CSWG.L closes before 2022-10-03 (the Lyxor to Amundi merger) are in the wrong units,
+        # with windows about 30 to 45 times too high. Back-splice to Sept 2010 with iShares MSCI Switzerland
+        # (EWL, USD) converted to GBP. Check against justETF NAV: 12.62 vs 12.67%/yr (2012-2016),
+        # 8.39 vs 8.19%/yr (2017 to Sept 2022).
+        "splice_proxy_yf": "EWL",
+        "splice_fx_yf": "GBP=X",
+        "splice_min_date": "2010-09-13",
+        "name": "Amundi MSCI Switzerland UCITS ETF (Acc)",
+        "region": "Switzerland",
+        "isin": "LU1681044993",
+        "ocf": 0.25,
         "currency": "GBX",
         "role": "equity",
         "color": "#F59E0B",
-        "t212_tickers": ["TMPLl_EQ", "TMPL_L_EQ"],
+        "t212_tickers": ["CSWGl_EQ", "CSWG_L_EQ", "CSWUl_EQ", "18MNd_EQ", "540Jd_EQ"],
     },
     {
-        "id": "ATT",
-        "yf": "ATT.L",
-        "min_date": "2010-09-13",
-        # Investment trust (global technology). It pays no dividend. Yahoo's 1wk bars miss the
-        # 2021 10-for-1 split adjustment from Sept 2010 to Dec 2012 (prices ten times too high),
-        # but its daily bars are correct, so build weekly bars from the daily series.
-        "dividend_tr": True,
-        "name": "Allianz Technology Trust",
-        "region": "Global Technology",
-        "isin": "GB00BNG2M159",
-        "ocf": 0.62,
-        "currency": "GBX",
-        "role": "equity",
-        "color": "#A3E635",
-        "t212_tickers": ["ATTl_EQ", "ATT_L_EQ"],
-    },
-    {
-        "id": "XWHS",
-        "yf": "XWHS.L",
-        "min_date": "2023-08-14",
-        # Yahoo's XWHS.L closes are USD-based before 2023-08-14 (a 21% step down on that day) and
-        # GBP after. Use the GBP line from 2023-08-14 only. Back-splice to Sept 2010 with iShares
-        # Global Healthcare (IXJ, S&P Global 1200 Health Care, USD total return) converted to GBP.
-        # Check: IXJ in GBP 11.76%/yr vs XWHS (justETF NAV) 11.46%/yr, Apr 2016 to Aug 2023.
-        "splice_proxy_yf": "IXJ",
-        "splice_fx_yf": "GBP=X",
+        "id": "VMIG",
+        "yf": "VMIG.L",
+        "min_date": "2019-05-14",
+        # VMIG listed May 2019. Back-splice to Sept 2010 with Invesco FTSE 250 (S250.L), an
+        # accumulating fund, so its price is total return on the same index. Yahoo prices for
+        # the distributing FTSE 250 ETFs (MIDD, HMCX, XMCX) leave out dividends, so do not use them.
+        "splice_equity_yf": "S250.L",
         "splice_min_date": "2010-09-13",
-        "name": "Xtrackers MSCI World Health Care UCITS ETF 1C",
-        "region": "World Health Care",
-        "isin": "IE00BM67HK77",
-        "ocf": 0.25,
+        "name": "Vanguard FTSE 250 UCITS ETF (Acc)",
+        "region": "UK Mid Cap",
+        "isin": "IE00BFMXVQ44",
+        "ocf": 0.10,
         "currency": "GBP",
         "role": "equity",
-        "color": "#F472B6",
-        "t212_tickers": ["XWHSl_EQ", "XWHS_L_EQ", "XDWHl_EQ"],
+        "color": "#A3E635",
+        "t212_tickers": ["VMIGl_EQ", "VMIDl_EQ", "S250l_EQ", "MIDDl_EQ", "HMCXl_EQ", "XMCXl_EQ"],
     },
     {
         "id": "IGL5",

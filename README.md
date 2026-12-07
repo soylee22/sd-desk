@@ -1,6 +1,6 @@
 # SD Desk
 
-TradingView-styled 7-sleeve standard deviation channel dashboard, normalised regression overlay, zero-prior algebraic lump-sum allocator, and daily email briefing for `CSP1`, `CUKX`, `SJPA`, `TMPL` (Temple Bar Investment Trust, total return rebuilt from the Yahoo close plus dividends because Yahoo's adjusted close leaves them out), `ATT` (Allianz Technology Trust, no dividend), `XWHS` (Xtrackers MSCI World Health Care, spliced with `IXJ` × `GBP=X` before August 2023 because Yahoo's earlier `XWHS.L` closes are USD-based), and `IGL5` (spliced with `IGLS.L` back to April 2009). The equity channels start in September 2010.
+TradingView-styled 6-ETF standard deviation channel dashboard, normalised regression overlay, zero-prior algebraic lump-sum allocator, and daily email briefing for `CSP1`, `CUKX`, `SJPA`, `CSWG` (Amundi MSCI Switzerland, spliced with `EWL` × `GBP=X` back to September 2010 because Yahoo's `CSWG.L` closes before October 2022 are in the wrong units), `VMIG` (Vanguard FTSE 250, spliced with the accumulating Invesco `S250.L` back to September 2010), and `IGL5` (spliced with `IGLS.L` back to April 2009).
 
 The Global Radar adds three more views on the same Welford OLS maths:
 
@@ -34,7 +34,7 @@ Open `http://127.0.0.1:8765`.
 
 | File | Built by | Contents |
 |---|---|---|
-| `public/data/market_data.{json,js}` | `fetch_data.py` | The seven desk sleeves (`CSP1`, `CUKX`, `SJPA`, `TMPL`, `ATT`, `XWHS`, `IGL5`), full daily and weekly series |
+| `public/data/market_data.{json,js}` | `fetch_data.py` | The six desk sleeves (`CSP1`, `CUKX`, `SJPA`, `CSWG`, `VMIG`, `IGL5`), full daily and weekly series |
 | `public/data/global_macro.json` | `fetch_global.py` | 28 country benchmarks and 22 macro instruments: full weekly series, the 2,500-trading-day daily window, and four stat blocks each |
 | `public/data/global_stocks.json` | `fetch_global.py` | About 875 constituents in compact array rows, four stat blocks each plus a 100-point weekly price sample for the chart modal |
 | `public/data/global_funds.json` | `fetch_global.py` | T212 ETFs and AIC trusts in the same row format plus `kind` (ETF or IT) and `detail` (AIC sector) |
