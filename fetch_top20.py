@@ -32,9 +32,10 @@ CORE_ETFS = [
     {"rank": 1, "id": "CSP1", "ticker": "CSP1.L", "name": "iShares Core S&P 500 (Acc)", "role": "US Large Cap", "currency": "GBX", "splice_mode": None},
     {"rank": 2, "id": "CUKX", "ticker": "CUKX.L", "name": "iShares Core FTSE 100 (Acc)", "role": "UK Large Cap", "currency": "GBX", "splice_mode": None},
     {"rank": 3, "id": "SJPA", "ticker": "SJPA.L", "name": "iShares Core MSCI Japan IMI (Acc)", "role": "Japan", "currency": "GBX", "splice_mode": None},
-    {"rank": 4, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
-    {"rank": 5, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
-    {"rank": 6, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
+    {"rank": 4, "id": "SEMA", "ticker": "SEMA.L", "name": "iShares MSCI EM (Acc)", "role": "Emerging Markets", "currency": "GBX", "splice_mode": None},
+    {"rank": 5, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
+    {"rank": 6, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
+    {"rank": 7, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
 ]
 
 INVESTABLE_COUNTRIES = {
@@ -603,7 +604,7 @@ def main() -> None:
     watching = [r for r in rows if r["action"] in ("WAIT", "OVERRIDE")]
     watching.sort(key=lambda r: (-r["zone"], r["pct_sma"]))
 
-    print("\nScanning Core ETFs (4 SD Desk + SWDA + VWRP)...")
+    print("\nScanning Core ETFs (5 SD Desk + SWDA + VWRP)...")
     etf_rows = scan_core_etfs()
     etf_picks = [r for r in etf_rows if r["action"] == "DEPLOY"]
     etf_picks.sort(key=lambda r: (-r["zone"], r["m_ctm"]["value"] if r["m_ctm"]["value"] is not None else 999.0))

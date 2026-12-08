@@ -60,6 +60,21 @@ ASSETS = [
         "t212_tickers": ["SJPAl_EQ", "SJPA_L_EQ", "VJPBl_EQ", "VJPNl_EQ"],
     },
     {
+        "id": "SEMA",
+        "yf": "SEMA.L",
+        "min_date": "2010-09-13",
+        # Yahoo's SEMA.L has false 40 to 65% daily swings in late 2009 only. From Sept 2010 it tracks the
+        # justETF NAV series: 5.46 vs 5.52%/yr to Dec 2026, so no back-splice is needed.
+        "name": "iShares MSCI EM UCITS ETF (Acc)",
+        "region": "Emerging Markets",
+        "isin": "IE00B4L5YC18",
+        "ocf": 0.18,
+        "currency": "GBX",
+        "role": "equity",
+        "color": "#F59E0B",
+        "t212_tickers": ["SEMAl_EQ", "SEMA_L_EQ"],
+    },
+    {
         "id": "IGL5",
         "yf": "IGL5.L",
         "splice_yf": "IGLS.L",

@@ -183,7 +183,7 @@
     }
 
     const rule1 = isEtf
-      ? "Core 4 SD Desk sleeves (CSP1, CUKX, SJPA, IGL5) + SWDA &amp; VWRP"
+      ? "Core 5 SD Desk sleeves (CSP1, CUKX, SJPA, SEMA, IGL5) + SWDA &amp; VWRP"
       : "In global Top 20 investable market cap (drop out = sell)";
 
     el.innerHTML = `
