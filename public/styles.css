@@ -1709,3 +1709,19 @@ body.sd-modal-lock { overflow: hidden; }
   .t20-split { grid-template-columns: 1fr; }
   .t20-inspector { position: static; }
 }
+
+/* Sleeve reading view: one card per sleeve with its region trust's reports */
+.rd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 4px; background: var(--tv-gutter); }
+.rd-card { background: var(--tv-black); padding: 14px 16px; }
+.rd-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.rd-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex: none; }
+.rd-title { color: var(--tv-white); font-size: 13.5px; font-weight: 600; }
+.rd-sleeve { font-weight: 700; margin-right: 4px; }
+.rd-sub { color: var(--tv-muted); font-size: 11.5px; margin-top: 3px; }
+.rd-link { color: #5b8cff; text-decoration: none; }
+.rd-link:hover { text-decoration: underline; }
+.rd-table td, .rd-table th { padding: 5px 10px; }
+.rd-year { color: var(--tv-muted); font-variant-numeric: tabular-nums; }
+.rd-none { color: var(--tv-dim); }
+.rd-foot { color: var(--tv-dim); font-size: 11px; padding: 10px 16px 18px; }
+@media (max-width: 760px) { .rd-grid { grid-template-columns: 1fr; } }

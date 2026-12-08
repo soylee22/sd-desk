@@ -47,6 +47,7 @@
         <button class="tv-tool-btn" data-view="lumpsum">Lump Sum</button>
         <button class="tv-tool-btn" data-view="portfolio">Portfolio</button>
         <button class="tv-tool-btn" data-view="swda">SWDA Signals</button>
+        <button class="tv-tool-btn" data-view="reading">Reading</button>
 
         <span class="tv-sep"></span>
 
@@ -97,6 +98,9 @@
       </button>
       <button class="tv-rail-btn" data-view="top20" title="Top 20 Rotation (21M SMA + CTM)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18h16"/><path d="M4 13c3-4 6-4 9-1s5-5 7-7"/><circle cx="13" cy="12" r="2"/></svg>
+      </button>
+      <button class="tv-rail-btn" data-view="reading" title="Sleeve Reading: trust annual and half-year reports">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1V5z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1V5z"/></svg>
       </button>
       <button class="tv-rail-btn" data-view="dispatch" title="Daily Macro Dispatch">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/><path d="M19 8h1a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3"/><line x1="8" y1="9" x2="15" y2="9"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
@@ -672,6 +676,126 @@
         </section>
 
         <!-- VIEW 10: DAILY MACRO DISPATCH (FT-STYLE LONG-FORM ARCHIVE) -->
+        <!-- VIEW: SLEEVE READING (trust reports per region, links checked 8 Dec 2026) -->
+        <section class="view-panel" id="view-reading">
+          <div class="tv-subbar">
+            <div class="tv-subbar-group">
+              <span style="color:var(--tv-white);font-weight:700;letter-spacing:0.03em;">SLEEVE READING</span>
+              <span class="tv-sep"></span>
+              <span style="color:var(--tv-muted);font-size:12px;">Index funds publish no manager commentary. Each trust below invests in the same market as its sleeve, and its reports explain what moved that market.</span>
+            </div>
+          </div>
+          <div class="rd-grid">
+            <div class="rd-card">
+              <div class="rd-head">
+                <span class="rd-dot" style="background:#38BDF8"></span>
+                <div>
+                  <div class="rd-title"><span class="rd-sleeve">CSP1</span> US &middot; JPMorgan American Investment Trust (JAM)</div>
+                  <div class="rd-sub">Year ends 31 December, half year to 30 June &middot; <a class="rd-link" href="https://am.jpmorgan.com/gb/en/asset-management/per/products/jpmorgan-american-investment-trust-plc-ordinary-shares-gb00bkzgvh64#documents" target="_blank" rel="noopener">All reports &#8599;</a></div>
+                </div>
+              </div>
+              <table class="tv-table rd-table">
+                <thead><tr><th>Year</th><th>Annual report</th><th>Half-year report</th></tr></thead>
+                <tbody>
+                  <tr><td class="rd-year">2026</td><td class="rd-none">&middot;</td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/jpm-american-investment-trust-plc-hyr-2026.pdf" target="_blank" rel="noopener" title="Half-year report 2026">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2025</td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-annual-report-2025.pdf" target="_blank" rel="noopener" title="Annual report 2025">Read &#8599;</a></td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-investment-trust-plc-hyr-2025.pdf" target="_blank" rel="noopener" title="Half-year report 2025">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2024</td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-annual-report-2024.pdf" target="_blank" rel="noopener" title="Annual report 2024">Read &#8599;</a></td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/jpm-american-investment-trust-plc-hyr-2024.pdf" target="_blank" rel="noopener" title="Half-year report 2024">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2023</td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-ar-web-2023.pdf" target="_blank" rel="noopener" title="Annual report 2023">Read &#8599;</a></td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/jpm-american-investment-trust-plc-hyr-2023.pdf" target="_blank" rel="noopener" title="Half-year report 2023">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2022</td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-ar-web-2022.pdf" target="_blank" rel="noopener" title="Annual report 2022">Read &#8599;</a></td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/jpm-american-investment-trust-plc-hyr-2022.pdf" target="_blank" rel="noopener" title="Half-year report 2022">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2021</td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-ar-web-2021.pdf" target="_blank" rel="noopener" title="Annual report 2021">Read &#8599;</a></td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/jpm-american-investment-trust-plc-hyr-2021.pdf" target="_blank" rel="noopener" title="Half-year report 2021">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2020</td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-ar-web-final.pdf" target="_blank" rel="noopener" title="Annual report 2020">Read &#8599;</a></td><td class="rd-none">&middot;</td></tr>
+                  <tr><td class="rd-year">2019</td><td><a class="rd-link" href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/JPM%20American.pdf" target="_blank" rel="noopener" title="Annual report 2019">Read &#8599;</a></td><td class="rd-none">&middot;</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rd-card">
+              <div class="rd-head">
+                <span class="rd-dot" style="background:#34D399"></span>
+                <div>
+                  <div class="rd-title"><span class="rd-sleeve">CUKX</span> UK &middot; BlackRock Income and Growth Investment Trust (BRIG)</div>
+                  <div class="rd-sub">Year ends 31 October, half year to 30 April &middot; <a class="rd-link" href="https://www.blackrock.com/uk/brig" target="_blank" rel="noopener">All reports &#8599;</a></div>
+                </div>
+              </div>
+              <table class="tv-table rd-table">
+                <thead><tr><th>Year</th><th>Annual report</th><th>Half-year report</th></tr></thead>
+                <tbody>
+                  <tr><td class="rd-year">Latest</td><td><a class="rd-link" href="https://www.blackrock.com/gls-download/literature/annual-report/blackrock-income-and-growth-investment-trust-plc-annual-report.pdf" target="_blank" rel="noopener" title="Annual report Latest">Read &#8599;</a></td><td><a class="rd-link" href="https://www.blackrock.com/gls-download/literature/interim-report/blackrock-income-and-growth-investment-trust-plc-interimreport.pdf" target="_blank" rel="noopener" title="Half-year report Latest">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2025</td><td class="rd-none">&middot;</td><td><a class="rd-link" href="https://www.blackrock.com/uk/literature/interim-report/blackrock-income-and-growth-investment-trust-plc-interimreport-2025.pdf" target="_blank" rel="noopener" title="Half-year report 2025">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2024</td><td><a class="rd-link" href="https://www.blackrock.com/uk/literature/annual-report/blackrock-income-and-growth-investment-trust-plc-annual-report-2024.pdf" target="_blank" rel="noopener" title="Annual report 2024">Read &#8599;</a></td><td><a class="rd-link" href="https://www.blackrock.com/uk/literature/interim-report/blackrock-income-and-growth-investment-trust-plc-interimreport-2024.pdf" target="_blank" rel="noopener" title="Half-year report 2024">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2023</td><td><a class="rd-link" href="https://www.blackrock.com/uk/literature/annual-report/blackrock-income-and-growth-investment-trust-plc-annual-report-2023.pdf" target="_blank" rel="noopener" title="Annual report 2023">Read &#8599;</a></td><td class="rd-none">&middot;</td></tr>
+                  <tr><td class="rd-year">2022</td><td><a class="rd-link" href="https://www.blackrock.com/uk/literature/annual-report/blackrock-income-and-growth-investment-trust-plc-annual-report-2022.pdf" target="_blank" rel="noopener" title="Annual report 2022">Read &#8599;</a></td><td class="rd-none">&middot;</td></tr>
+                  <tr><td class="rd-year">2019</td><td><a class="rd-link" href="https://www.blackrock.com/uk/literature/annual-report/blackrock-income-and-growth-investment-trust-plc-annual-report-2019.pdf" target="_blank" rel="noopener" title="Annual report 2019">Read &#8599;</a></td><td class="rd-none">&middot;</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rd-card">
+              <div class="rd-head">
+                <span class="rd-dot" style="background:#C084FC"></span>
+                <div>
+                  <div class="rd-title"><span class="rd-sleeve">SJPA</span> Japan &middot; Baillie Gifford Japan Trust (BGFD)</div>
+                  <div class="rd-sub">Year ends 31 August, half year to 28 February &middot; <a class="rd-link" href="https://www.japantrustplc.co.uk" target="_blank" rel="noopener">All reports &#8599;</a></div>
+                </div>
+              </div>
+              <table class="tv-table rd-table">
+                <thead><tr><th>Year</th><th>Annual report</th><th>Half-year report</th></tr></thead>
+                <tbody>
+                  <tr><td class="rd-year">2026</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2026/" target="_blank" rel="noopener" title="Annual report 2026">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-interim-financial-report-february-2026/" target="_blank" rel="noopener" title="Half-year report 2026">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2025</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2025/" target="_blank" rel="noopener" title="Annual report 2025">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-interim-financial-report-february-2025/" target="_blank" rel="noopener" title="Half-year report 2025">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2024</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2024/" target="_blank" rel="noopener" title="Annual report 2024">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-interim-financial-report-february-2024/" target="_blank" rel="noopener" title="Half-year report 2024">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2023</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2023/" target="_blank" rel="noopener" title="Annual report 2023">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-interim-financial-report-february-2023/" target="_blank" rel="noopener" title="Half-year report 2023">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2022</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2022/" target="_blank" rel="noopener" title="Annual report 2022">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-interim-financial-report-february-2022/" target="_blank" rel="noopener" title="Half-year report 2022">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2021</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2021/" target="_blank" rel="noopener" title="Annual report 2021">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-interim-financial-report-february-2021/" target="_blank" rel="noopener" title="Half-year report 2021">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2020</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2020/" target="_blank" rel="noopener" title="Annual report 2020">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-interim-financial-report-february-2020/" target="_blank" rel="noopener" title="Half-year report 2020">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2019</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2019/" target="_blank" rel="noopener" title="Annual report 2019">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-plc-interim-financial-report-28-february-2019/" target="_blank" rel="noopener" title="Half-year report 2019">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2018</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2018/" target="_blank" rel="noopener" title="Annual report 2018">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-interim-financial-report-february-2018/" target="_blank" rel="noopener" title="Half-year report 2018">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2017</td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/annual-reports/japan-trust-annual-report-including-the-notice-of-agm-august-2017/" target="_blank" rel="noopener" title="Annual report 2017">Read &#8599;</a></td><td><a class="rd-link" href="https://www.bailliegifford.com/en/uk/individual-investors/literature-library/funds/investment-trusts/japan-trust/half-yearly/japan-trust-half-yearly-financial-report-february-2017/" target="_blank" rel="noopener" title="Half-year report 2017">Read &#8599;</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rd-card">
+              <div class="rd-head">
+                <span class="rd-dot" style="background:#F59E0B"></span>
+                <div>
+                  <div class="rd-title"><span class="rd-sleeve">SEMA</span> Emerging markets &middot; Templeton Emerging Markets Investment Trust (TEM)</div>
+                  <div class="rd-sub">Year ends 31 March, half year to 30 September &middot; <a class="rd-link" href="https://www.temit.co.uk/resources/literature" target="_blank" rel="noopener">All reports &#8599;</a></div>
+                </div>
+              </div>
+              <table class="tv-table rd-table">
+                <thead><tr><th>Year</th><th>Annual report</th><th>Half-year report</th></tr></thead>
+                <tbody>
+                  <tr><td class="rd-year">2026</td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/qawpkpeefu/pdf/temit-annual-report-2026.pdf" target="_blank" rel="noopener" title="Annual report 2026">Read &#8599;</a></td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/9hnrnuh5x2/pdf/temit-half-year-report-30-sep-2026.pdf" target="_blank" rel="noopener" title="Half-year report 2026">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2025</td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/gyou2mgahm/pdf/temit-annual-report-2025.pdf" target="_blank" rel="noopener" title="Annual report 2025">Read &#8599;</a></td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/wv4dsh8fjc/pdf/temit-half-year-report-30-sep-2025.pdf" target="_blank" rel="noopener" title="Half-year report 2025">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2024</td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/ne1eun5zbv/pdf/temit-annual-report-2024.pdf" target="_blank" rel="noopener" title="Annual report 2024">Read &#8599;</a></td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/ev0eb9yymq/pdf/temit-half-year-report-30-sep-2024.pdf" target="_blank" rel="noopener" title="Half-year report 2024">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2023</td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/znlkgwpj3h/pdf/temit-annual-report-2023.pdf" target="_blank" rel="noopener" title="Annual report 2023">Read &#8599;</a></td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/d8pyxbtr10/pdf/temit-half-year-report-30-sep-2023.pdf" target="_blank" rel="noopener" title="Half-year report 2023">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2022</td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/pppbflurqp/pdf/TEMIT-Annual-Report-310322.pdf" target="_blank" rel="noopener" title="Annual report 2022">Read &#8599;</a></td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/83tqly9gxh/pdf/TEMIT-Half-Year-Report---2022.pdf" target="_blank" rel="noopener" title="Half-year report 2022">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2021</td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/jxzipq66jx/pdf/FINAL-TEMIT-Annual-Report-31-March-2021.pdf" target="_blank" rel="noopener" title="Annual report 2021">Read &#8599;</a></td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/9z6bkymtkq/pdf/temit-semi-annual-report-temit-semi-annual-report-30-09-2021.pdf" target="_blank" rel="noopener" title="Half-year report 2021">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2020</td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/mr2f8ocau8/pdf/TEMIT-Annual-Report-31-03-2020.pdf" target="_blank" rel="noopener" title="Annual report 2020">Read &#8599;</a></td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/lzv984c6fv/pdf/TEMIT-semi-annual-report-TEMIT-Semi-Annual-Report-30-09-2020.pdf" target="_blank" rel="noopener" title="Half-year report 2020">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2019</td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/0cbh3nflif/pdf/TEMIT-Annual-Report-Mar-2019.pdf" target="_blank" rel="noopener" title="Annual report 2019">Read &#8599;</a></td><td><a class="rd-link" href="https://franklintempletonprod.widen.net/content/rp4pkoaukx/pdf/TEMIT-Half-Year-Report-Sept-2019.pdf" target="_blank" rel="noopener" title="Half-year report 2019">Read &#8599;</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rd-card">
+              <div class="rd-head">
+                <span class="rd-dot" style="background:#2962ff"></span>
+                <div>
+                  <div class="rd-title"><span class="rd-sleeve">BII</span> Big picture &middot; BlackRock Investment Institute outlooks</div>
+                  <div class="rd-sub">Global outlook each December, midyear outlook each summer &middot; <a class="rd-link" href="https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/outlook" target="_blank" rel="noopener">All reports &#8599;</a></div>
+                </div>
+              </div>
+              <table class="tv-table rd-table">
+                <thead><tr><th>Year</th><th>Global outlook</th><th>Midyear outlook</th></tr></thead>
+                <tbody>
+                  <tr><td class="rd-year">2027</td><td><a class="rd-link" href="https://www.blackrock.com/us/individual/literature/whitepaper/bii-global-outlook-2027.pdf" target="_blank" rel="noopener" title="Global outlook 2027">Read &#8599;</a></td><td class="rd-none">&middot;</td></tr>
+                  <tr><td class="rd-year">2026</td><td><a class="rd-link" href="https://www.blackrock.com/us/individual/literature/whitepaper/bii-global-outlook-2026.pdf" target="_blank" rel="noopener" title="Global outlook 2026">Read &#8599;</a></td><td><a class="rd-link" href="https://www.blackrock.com/us/individual/literature/whitepaper/bii-midyear-outlook-2026.pdf" target="_blank" rel="noopener" title="Midyear outlook 2026">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2025</td><td><a class="rd-link" href="https://www.blackrock.com/us/individual/literature/whitepaper/bii-global-outlook-2025.pdf" target="_blank" rel="noopener" title="Global outlook 2025">Read &#8599;</a></td><td><a class="rd-link" href="https://www.blackrock.com/us/individual/literature/whitepaper/bii-midyear-outlook-2025.pdf" target="_blank" rel="noopener" title="Midyear outlook 2025">Read &#8599;</a></td></tr>
+                  <tr><td class="rd-year">2024</td><td><a class="rd-link" href="https://www.blackrock.com/us/individual/literature/whitepaper/bii-global-outlook-2024.pdf" target="_blank" rel="noopener" title="Global outlook 2024">Read &#8599;</a></td><td><a class="rd-link" href="https://www.blackrock.com/us/individual/literature/whitepaper/bii-midyear-outlook-2024.pdf" target="_blank" rel="noopener" title="Midyear outlook 2024">Read &#8599;</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="rd-foot">Links checked 8 Dec 2026. New reports appear on each trust's All reports page first.</div>
+        </section>
+
         <section class="view-panel" id="view-dispatch">
           <div class="tv-subbar">
             <div class="tv-subbar-group">
