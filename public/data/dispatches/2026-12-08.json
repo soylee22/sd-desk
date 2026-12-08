@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-08",
+  "beat": "countries-fx",
+  "kicker": "GLOBAL EQUITIES & FX",
+  "title": "Why Wall Street looks stretched in dollars yet cheap in sterling",
+  "standfirst": "Four standard deviations separate AI-fuelled Taiwan from beaten-down Hong Kong, while a turbine failure upended Denmark's record rally. For UK investors, dividend compounding and a tense central bank week invert the usual transatlantic hierarchy.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-08 (21:31 UTC) · Global Macro & Scanners 2026-12-08 (22:31 UTC)",
+  "summary_points": [
+    "**Copenhagen's abrupt reversal:** Denmark's OMX Copenhagen 25 suffered the sharpest weekly drop among 28 national benchmarks, sliding from a 3 December record high of 2,056 after an offshore Vestas turbine blade broke in the Dutch North Sea.",
+    "**Beijing draws a policy floor:** Mainland Chinese equities led the week's risers from deep discount territory after Monday's Politburo meeting pledged to stabilise housing and capital markets, backed by a record $117.54bn November trade surplus.",
+    "**Europe's old-economy leadership holds:** Poland, Italy, and Norway sit near the top of their historical ranges on bank and energy strength, while London's FTSE 100 eased to 10,951.7 after clearing 11,000 for the first time on Friday.",
+    "**The sterling measurement paradox:** Local S&P 500 prices remain well above their multi-decade line, yet London-listed accumulator CSP1 slipped below its steep post-2010 trend to trigger a systematic deployment out of short-dated UK gilts."
+  ],
+  "key_table": {
+    "title": "Global country benchmarks and sterling lens snapshot (as of 8 December 2026)",
+    "headers": [
+      "Market / Sleeve",
+      "Benchmark",
+      "Close",
+      "Full Log Z",
+      "1W Z Chg"
+    ],
+    "rows": [
+      [
+        "Taiwan",
+        "TAIEX (^TWII)",
+        "38,886.3",
+        "+2.59 SD",
+        "-0.20 SD"
+      ],
+      [
+        "Poland",
+        "Poland ETF (EPOL)",
+        "$41.27",
+        "+2.37 SD",
+        "-0.03 SD"
+      ],
+      [
+        "Italy",
+        "FTSE MIB (FTSEMIB.MI)",
+        "49,765.3",
+        "+2.35 SD",
+        "-0.02 SD"
+      ],
+      [
+        "Norway",
+        "OBX Norway (OBX.OL)",
+        "2,051.15",
+        "+1.57 SD",
+        "+0.02 SD"
+      ],
+      [
+        "United States (USD)",
+        "S&P 500 (^GSPC)",
+        "7,257.08",
+        "+1.34 SD",
+        "-0.02 SD"
+      ],
+      [
+        "United Kingdom (Price)",
+        "FTSE 100 (^FTSE)",
+        "10,951.7",
+        "+0.16 SD",
+        "-0.01 SD"
+      ],
+      [
+        "Denmark",
+        "OMX Copenhagen 25 (^OMXC25)",
+        "1,988.11",
+        "-0.45 SD",
+        "-0.25 SD"
+      ],
+      [
+        "China",
+        "MSCI China / CSI 300 (MCHI)",
+        "$47.26",
+        "-1.07 SD",
+        "+0.08 SD"
+      ],
+      [
+        "Hong Kong",
+        "Hang Seng (^HSI)",
+        "22,351.9",
+        "-1.48 SD",
+        "+0.01 SD"
+      ],
+      [
+        "UK Large Cap (GBP Acc)",
+        "iShares FTSE 100 (CUKX.L)",
+        "22,680p",
+        "+2.28 SD",
+        "-0.35% wk"
+      ],
+      [
+        "US Large Cap (GBP Acc)",
+        "iShares S&P 500 (CSP1.L)",
+        "59,901p",
+        "-0.95 SD",
+        "-1.61% wk"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "A four-standard-deviation world splits along national borders",
+      "paragraphs": [
+        "Global equity indices spent Tuesday treading water ahead of Wednesday's Federal Reserve rate decision, yet beneath that surface calm lies an extraordinary geographical gulf. Across 28 national stock benchmarks, more than four standard deviations separate the stretched semiconductor powerhouse of Taiwan from beaten-down Hong Kong. Investors are no longer buying or selling global equities as a single macro block.",
+        "Nowhere was local idiosyncratic risk sharper this week than in Denmark. On Thursday, 3 December, the OMX Copenhagen 25 touched an all-time high of 2,056.05 as defensive healthcare buyers rotated back into Danish blue chips. Four days later, the index had logged the steepest weekly pullback on the global board, sliding -0.25 SD to close at 1,988.11.",
+        "The culprit was industrial rather than macroeconomic. Wind turbine maker Vestas confirmed on Sunday that a blade on its flagship V236-15.0 MW offshore turbine had snapped at the Hollandse Kust West farm off the Dutch coast. Because it marked the second failure on that turbine model in five months following a July incident in Germany, Vestas shares tumbled between 13% and 18%, dragging Copenhagen down 2.44% on Monday alone. In a compact national index dominated by a handful of champions such as Novo Nordisk and Vestas, single-company engineering shocks still move the entire country gauge.",
+        "At the opposite end of the leaderboard, Taiwan remains the richest equity market tracked by SD Desk at +2.59 SD, yet it too surrendered a fifth of a standard deviation over the past week. Even after a year defined by insatiable artificial intelligence capital expenditure, Taiwanese hardware exporters spent early December navigating compliance curbs on restricted AI server shipments alongside a jittery Wall Street pause around Nvidia's delayed quarterly filing and TSMC's narrowing cushion above its 21-month average."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Beijing draws a floor while Europe's old-economy titans march on",
+      "paragraphs": [
+        "While Taipei and Copenhagen cooled, the week's sharpest upward tremors came from the bottom of the global table. Mainland China led all 28 markets on weekly momentum, climbing off deeply depressed territory alongside a firmer showing in India and a modest uptick in Hong Kong, which still sits near the foot of the global ranking at -1.48 SD.",
+        "Two concrete catalysts explain why buyers stepped back into Chinese risk this week. First, Monday's Communist Party Politburo meeting, chaired by President Xi Jinping, formally pledged to strengthen capital market stabilisation mechanisms and strive to stabilise the property market, pairing those commitments with promises of more proactive fiscal policy and moderately loose monetary settings for 2027. For equity traders weary of piecemeal easing, seeing explicit market-floor language written into the leadership readout shifted short-term positioning.",
+        "Second, China's customs bureau reported on Monday that November exports surged 30.2% year-on-year while imports jumped 41.8%, producing a record $117.54 billion monthly trade surplus and lifting the eleven-month cumulative surplus to $1.16 trillion. Front-loading ahead of potential tariff friction and booming global demand for electronics hardware are keeping China's external engine running hot even while domestic households and developers remain fragile.",
+        "Elsewhere, the starkest regional divide sits inside Europe itself. Poland, Italy, Norway, and Spain all trade near the upper edge of their multi-decade ranges, buoyed by bank net interest margins, energy cash flows, and a nearly 40% annual surge in Warsaw. London's FTSE 100 joined that old-economy parade on Friday by crossing 11,000 for the first time, before easing to 10,951.7 on Tuesday after soft BRC-KPMG retail sales figures and a steep single-stock drop in Moonpig cooled enthusiasm ahead of Washington's rate call."
+      ],
+      "chart_id": "countries"
+    },
+    {
+      "heading": "The sterling paradox: why Wall Street looks stretched in New York yet cheap in London",
+      "paragraphs": [
+        "Compare the 28-country ranking against the cross-asset sterling spectrum and an apparent contradiction jumps out immediately. In local dollar price terms, the S&P 500 at 7,257.08 sits well above its long-run trend, whereas London's headline FTSE 100 price index hovers barely above neutral. Yet in the sterling accumulation wrappers used by UK portfolio builders, those rankings flip completely upside down.",
+        "London-listed FTSE 100 accumulator CUKX now sits near the top of the cross-asset ladder at 22,680p after a relentless dividend-fuelled advance. Meanwhile, the unhedged S&P 500 accumulator CSP1 has slipped to -0.95 SD at 59,901p, triggering SD Desk's systematic rule to deploy fresh capital into US large-cap equities and sweep parked reserves out of short-dated UK gilts.",
+        "Two mechanical realities resolve that puzzle without magic. First is dividend reinvestment and trend slope. The headline FTSE 100 price index strips out Britain's heavy cash distributions from miners, banks, and energy majors, making London look sedate on price charts even while total-return sterling holders compound comfortably ahead of a 6.7% post-2010 trajectory. Conversely, CSP1's post-2010 sterling trend climbed at a scorching 15.3% annualised pace. Because the S&P 500 has spent recent quarters digesting its valuation multiple and now sits roughly flat on its rolling ten-year channel, merely treading water leaves the UK ETF well behind its post-2010 slope.",
+        "Second is currency and central bank alignment. Cable (GBP/USD) spent Tuesday pinned around 1.3000, barely above last Friday's twenty-month low near 1.2918. Traders have fully priced a quarter-point Federal Reserve hike to 4.00%-4.25% on Wednesday and expect the Bank of England to match with a 25-basis-point increase from 4.00% on 17 December. Because both central banks are tightening simultaneously into sticky services inflation, currency translation offers little cushion when Wall Street leadership wobbles, leaving unhedged sterling funds sensitive to both US tech pullbacks and dollar swings."
+      ],
+      "chart_id": "cross-asset"
+    },
+    {
+      "heading": "Navigating global dispersion without mistaking a trend line for destiny",
+      "paragraphs": [
+        "The practical lesson across this week's tape is to distinguish cheapness driven by structural damage from a tactical pause inside a healthy compounder. Hong Kong and Mexico sit well below their historical channels, yet neither offers a free lunch without sustained domestic earnings repair or relief on US trade policy. Denmark's sudden stumble proves that even defensive European markets can suffer violent air pockets when index weights cluster around a few flagship names.",
+        "For sterling allocators, the cross-asset ladder offers cleaner discipline than chasing Warsaw or Milan after a forty-per-cent run. Short-dated UK gilts in IGL5 remain stretched near the upper edge of their channel as a liquid parking bay, while Japan and emerging markets sit calmly in mid-range without extreme froth. Using parked gilt carry to fund a measured entry into CSP1 captures Wall Street's pullback below its post-2010 pace without pretending that long-dated bonds or speculative digital assets have solved the five-per-cent rate regime."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "What the research says: country shocks, industry mix, and currency rebalancing",
+    "paragraphs": [
+      "Steven Heston and Geert Rouwenhorst's classic 1994 Journal of Financial Economics study, Does industrial structure explain the benefits of international diversification?, remains directly relevant to this week's split between Copenhagen, Taipei, and London. Many investors assume national indices diverge solely because one country houses chipmakers while another houses banks or energy firms. Heston and Rouwenhorst decomposed European stock returns and showed that country-specific shocks, from domestic policy pledges like Beijing's Politburo readout to local regulatory and operational events, drive a large share of cross-market variance independently of sector weights.",
+      "Nelson Camanho, Harald Hau, and Helene Rey's 2022 Review of Financial Studies paper, Global Portfolio Rebalancing and Exchange Rates (NBER Working Paper 24320), illuminates the second half of today's sterling paradox. Because global equity funds do not fully hedge foreign exchange exposure, outsized relative equity moves between the United States and foreign markets prompt cross-border portfolio rebalancing that feeds directly into currency markets, with their granular estimates showing roughly $3.9 billion of net equity outflows moving the dollar by around one per cent. As capital rotates toward London, Milan, and rebounding Chinese equities ahead of the Fed and Bank of England decisions, equity returns and exchange rates act as two gears of the same global allocation engine."
+    ]
+  },
+  "charts": [
+    {
+      "id": "countries",
+      "file": "data/dispatches/charts/2026-12-08-02-countries.png",
+      "title": "Global equity dispersion: 28 national benchmarks",
+      "caption": "All 28 developed and emerging country indices ranked by full-history log Z-score, with 1-week changes in parentheses."
+    },
+    {
+      "id": "cross-asset",
+      "file": "data/dispatches/charts/2026-12-08-01-cross-asset.png",
+      "title": "Cross-asset valuation spectrum",
+      "caption": "Full-history weekly log-regression Z-scores across the core 5-ETF desk, sovereign bonds, commodities, and crypto."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Daily Market Outlook - December 8, 2026",
+      "outlet": "Tickmill",
+      "date": "8 Dec 2026",
+      "url": "https://www.tickmill.com/blog/daily-market-outlook-december-8-2026"
+    },
+    {
+      "title": "FTSE 100 falls to 10,951 as retail stocks slide and Moonpig plunges 19%",
+      "outlet": "Share Talk",
+      "date": "8 Dec 2026",
+      "url": "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/"
+    },
+    {
+      "title": "London's FTSE 100 breaks through 11,000-point barrier for first time",
+      "outlet": "The Guardian",
+      "date": "4 Dec 2026",
+      "url": "https://www.theguardian.com/business/2026/dec/04/london-ftse-100-breaks-11000-point-barrier-first-time"
+    },
+    {
+      "title": "GBP/USD registers minimal losses as investors' focus shifts towards the Fed decision",
+      "outlet": "FXStreet",
+      "date": "8 Dec 2026",
+      "url": "https://www.fxstreet.com/news/pound-sterling-price-news-forecast-gbp-usd-registers-minimal-losses-as-investors-focus-shifts-towards-the-fed-decision-202612081609"
+    },
+    {
+      "title": "Denmark stocks lower at close of trade: OMX Copenhagen 20 down 2.44%",
+      "outlet": "Investing.com",
+      "date": "7 Dec 2026",
+      "url": "https://www.investing.com/news/stock-market-news/denmark-stocks-lower-at-close-of-trade-omx-copenhagen-20-down-244-5071431"
+    },
+    {
+      "title": "Vestas confirms blade break at Hollandse Kust West offshore windfarm",
+      "outlet": "Riviera Maritime Media",
+      "date": "Dec 2026",
+      "url": "https://www.rivieramm.com/news-content-hub/vestas-confirms-blade-break-at-hollandse-kust-west-offshore-windfarm-90795"
+    },
+    {
+      "title": "China property stocks rally on Politburo pledge to stabilise housing market",
+      "outlet": "South China Morning Post",
+      "date": "Dec 2026",
+      "url": "https://www.scmp.com/business/china-business/article/3377124/china-property-stocks-rally-politburo-pledge-stabilise-housing-market"
+    },
+    {
+      "title": "China Balance of Trade (November 2026 surplus)",
+      "outlet": "Trading Economics",
+      "date": "Dec 2026",
+      "url": "https://tradingeconomics.com/china/balance-of-trade"
+    },
+    {
+      "title": "Poland Stock Market (WIG / WIG30)",
+      "outlet": "Trading Economics",
+      "date": "Dec 2026",
+      "url": "https://tradingeconomics.com/poland/stock-market"
+    },
+    {
+      "title": "Does industrial structure explain the benefits of international diversification? (Journal of Financial Economics Vol. 36, No. 1, pp. 3-27)",
+      "outlet": "Steven L. Heston & K. Geert Rouwenhorst",
+      "date": "1994",
+      "url": "https://www.sciencedirect.com/science/article/pii/0304405X94900280"
+    },
+    {
+      "title": "Global Portfolio Rebalancing and Exchange Rates (The Review of Financial Studies Vol. 35, No. 11, pp. 5228-5274, NBER WP 24320)",
+      "outlet": "Nelson Camanho, Harald Hau & Helene Rey",
+      "date": "2022",
+      "url": "https://doi.org/10.1093/rfs/hhac023"
+    }
+  ],
+  "word_count": 1265,
+  "read_time_min": 6,
+  "published_at": "2026-12-08T22:49:16Z"
+}
