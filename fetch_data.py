@@ -60,46 +60,6 @@ ASSETS = [
         "t212_tickers": ["SJPAl_EQ", "SJPA_L_EQ", "VJPBl_EQ", "VJPNl_EQ"],
     },
     {
-        "id": "CSWG",
-        "yf": "CSWG.L",
-        "min_date": "2022-10-03",
-        # Yahoo's CSWG.L closes before 2022-10-03 (the Lyxor to Amundi merger) are in the wrong units,
-        # with windows about 30 to 45 times too high. Back-splice to Sept 2010 with iShares MSCI Switzerland
-        # (EWL, USD) converted to GBP. Check against justETF NAV: 12.62 vs 12.67%/yr (2012-2016),
-        # 8.39 vs 8.19%/yr (2017 to Sept 2022).
-        "splice_proxy_yf": "EWL",
-        "splice_fx_yf": "GBP=X",
-        "splice_min_date": "2010-09-13",
-        "name": "Amundi MSCI Switzerland UCITS ETF (Acc)",
-        "region": "Switzerland",
-        "isin": "LU1681044993",
-        "ocf": 0.25,
-        "currency": "GBX",
-        "role": "equity",
-        "color": "#F59E0B",
-        "t212_tickers": ["CSWGl_EQ", "CSWG_L_EQ", "CSWUl_EQ", "18MNd_EQ", "540Jd_EQ"],
-    },
-    {
-        "id": "VDPG",
-        "yf": "VDPG.L",
-        "min_date": "2019-10-01",
-        # VDPG listed 24 Sept 2019. Yahoo shows a false 19% drop on 2019-09-26, so start the native
-        # series in Oct 2019. Back-splice to Sept 2010 with a daily-rebalanced 40/60 blend of iShares
-        # MSCI South Korea (EWY) and iShares MSCI Pacific ex Japan (EPP), in GBP. Check: the blend
-        # makes 8.28%/yr against 8.33%/yr for the justETF chain (VAPX, then VDPG), June 2013 to Nov 2026.
-        "splice_blend_yf": [["EWY", 0.40], ["EPP", 0.60]],
-        "splice_fx_yf": "GBP=X",
-        "splice_min_date": "2010-09-13",
-        "name": "Vanguard FTSE Developed Asia Pacific ex Japan UCITS ETF (Acc)",
-        "region": "Korea & Australia",
-        "isin": "IE00BK5BQZ41",
-        "ocf": 0.15,
-        "currency": "GBP",
-        "role": "equity",
-        "color": "#A3E635",
-        "t212_tickers": ["VDPGl_EQ", "VDPG_L_EQ", "VAPXl_EQ"],
-    },
-    {
         "id": "IGL5",
         "yf": "IGL5.L",
         "splice_yf": "IGLS.L",
@@ -612,7 +572,7 @@ def build_dataset() -> dict[str, Any]:
             df_w = _fetch_bars(meta["yf"], "1wk", min_date=min_dt)
             df_d = _fetch_bars(meta["yf"], "1d", min_date=min_dt)
 
-        # Back-splice equity sleeves whose pre-merger LSE history is broken on Yahoo (e.g. CSWG via EWL*GBP)
+        # Back-splice equity sleeves whose pre-merger LSE history is broken on Yahoo (for example a pre-merger unit break)
         if meta.get("splice_proxy_yf") and meta.get("splice_fx_yf"):
             pw, pd_ = _fetch_fx_proxy(
                 meta["splice_proxy_yf"],

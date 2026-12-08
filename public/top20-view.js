@@ -173,7 +173,7 @@
 
     const gen = state.data.generated_at ? state.data.generated_at.replace("T", " ").slice(0, 16) + " UTC" : "";
     if (isEtf) {
-      $("t20Meta").textContent = `LSE GBP / GBX total return · ${gen} · Back-spliced: CSWG (EWL), VDPG (EWY+EPP), IGL5 (IGLS), VWRP (VWRL).`;
+      $("t20Meta").textContent = `LSE GBP / GBX total return · ${gen} · Back-spliced: IGL5 (IGLS), VWRP (VWRL).`;
     } else {
       const skipped = state.data.skipped_short_history || [];
       const skipNote = skipped.length
@@ -183,7 +183,7 @@
     }
 
     const rule1 = isEtf
-      ? "Core 6 SD Desk sleeves (CSP1, CUKX, SJPA, CSWG, VDPG, IGL5) + SWDA &amp; VWRP"
+      ? "Core 4 SD Desk sleeves (CSP1, CUKX, SJPA, IGL5) + SWDA &amp; VWRP"
       : "In global Top 20 investable market cap (drop out = sell)";
 
     el.innerHTML = `

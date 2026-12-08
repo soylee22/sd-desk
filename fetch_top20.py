@@ -32,14 +32,9 @@ CORE_ETFS = [
     {"rank": 1, "id": "CSP1", "ticker": "CSP1.L", "name": "iShares Core S&P 500 (Acc)", "role": "US Large Cap", "currency": "GBX", "splice_mode": None},
     {"rank": 2, "id": "CUKX", "ticker": "CUKX.L", "name": "iShares Core FTSE 100 (Acc)", "role": "UK Large Cap", "currency": "GBX", "splice_mode": None},
     {"rank": 3, "id": "SJPA", "ticker": "SJPA.L", "name": "iShares Core MSCI Japan IMI (Acc)", "role": "Japan", "currency": "GBX", "splice_mode": None},
-    # "market_data" reads the corrected daily series from market_data.json (built by fetch_data.py):
-    # Yahoo's CSWG.L closes before Oct 2022 are in the wrong units, so use the EWL splice. VDPG
-    # listed in Sept 2019, so use its EWY and EPP blend before that.
-    {"rank": 4, "id": "CSWG", "ticker": "CSWG.L", "name": "Amundi MSCI Switzerland (Acc)", "role": "Switzerland", "currency": "GBX", "splice_mode": "market_data"},
-    {"rank": 5, "id": "VDPG", "ticker": "VDPG.L", "name": "Vanguard FTSE Dev Asia Pacific ex Japan (Acc)", "role": "Korea & Australia", "currency": "GBP", "splice_mode": "market_data"},
-    {"rank": 6, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
-    {"rank": 7, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
-    {"rank": 8, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
+    {"rank": 4, "id": "IGL5", "ticker": "IGL5.L", "name": "iShares UK Gilts 0-5yr (Acc)", "role": "UK Gilts 0-5y", "currency": "GBP", "splice_mode": "yf_splice:IGLS.L"},
+    {"rank": 5, "id": "SWDA", "ticker": "SWDA.L", "name": "iShares Core MSCI World (Acc)", "role": "MSCI World", "currency": "GBX", "splice_mode": None},
+    {"rank": 6, "id": "VWRP", "ticker": "VWRP.L", "name": "Vanguard FTSE All-World (Acc)", "role": "FTSE All-World", "currency": "GBP", "splice_mode": "yf_splice:VWRL.L"},
 ]
 
 INVESTABLE_COUNTRIES = {
@@ -538,7 +533,7 @@ def scan_core_etfs() -> list[dict[str, Any]]:
         if mode == "market_data" and e["id"] in md_series:
             md_df = md_series[e["id"]]
             native = md_df.loc[md_df.index >= md_df.index[-1] - pd.DateOffset(years=10)]
-            spliced_note = {"CSWG": "Spliced pre-Oct 2022 via EWL in GBP", "VDPG": "Spliced pre-Oct 2019 via 40/60 EWY+EPP in GBP"}.get(e["id"])
+            spliced_note = "Spliced in market_data.json"
         elif isinstance(mode, str) and mode.startswith("yf_splice:"):
             proxy_sym = mode.split(":", 1)[1]
             proxy = _download_ohlc(proxy_sym, period="10y")
@@ -608,7 +603,7 @@ def main() -> None:
     watching = [r for r in rows if r["action"] in ("WAIT", "OVERRIDE")]
     watching.sort(key=lambda r: (-r["zone"], r["pct_sma"]))
 
-    print("\nScanning Core ETFs (5 SD Desk + SWDA + VWRP)...")
+    print("\nScanning Core ETFs (4 SD Desk + SWDA + VWRP)...")
     etf_rows = scan_core_etfs()
     etf_picks = [r for r in etf_rows if r["action"] == "DEPLOY"]
     etf_picks.sort(key=lambda r: (-r["zone"], r["m_ctm"]["value"] if r["m_ctm"]["value"] is not None else 999.0))

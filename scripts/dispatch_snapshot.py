@@ -2,7 +2,7 @@
 """Extract a verified multi-pillar snapshot from all SD Desk datasets and render rotatable FT-style PNG charts.
 
 Reads:
-  - public/data/market_data.json       (Core 6-ETF LSE desk + SWDA Signals & tilt)
+  - public/data/market_data.json       (Core 4-ETF LSE desk + SWDA Signals & tilt)
   - public/data/global_macro.json      (28 countries, sovereign bond curves, commodities, crypto)
   - public/data/global_stocks.json     (~869 S&P 500, FTSE 100, Euro Stoxx 50, Nikkei 225 stocks)
   - public/data/global_funds.json      (~2,891 Trading 212 ETFs + AIC investment trusts)
@@ -106,7 +106,7 @@ def build_snapshot(edition_date: str) -> dict[str, Any]:
     t20 = _load_json("top20_sma.json", optional=True)
     idx_doc = _load_json("dispatches/index.json", optional=True)
 
-    # 1. Core LSE 6-ETF desk + SWDA Signals
+    # 1. Core LSE 4-ETF desk + SWDA Signals
     core_sleeves = []
     for aid in md["order"]:
         a = md["assets"][aid]
@@ -549,7 +549,7 @@ def render_chart_cross_asset(snap: dict[str, Any], out_path: Path) -> dict[str, 
         "id": "cross-asset",
         "file": f"data/dispatches/charts/{out_path.name}",
         "title": "Cross-asset valuation spectrum",
-        "caption": "Full-history weekly log-regression Z-scores across the core 6-ETF desk, sovereign bonds, commodities, and crypto.",
+        "caption": "Full-history weekly log-regression Z-scores across the core 4-ETF desk, sovereign bonds, commodities, and crypto.",
     }
 
 
