@@ -17,13 +17,18 @@
       note: "Runs after the US close.",
     },
     {
+      key: "returns", wf: "etf-returns", label: "ETF returns",
+      covers: "Returns",
+      note: "About 50 minutes per run.",
+    },
+    {
       key: "email", wf: "daily-email", label: "Daily email",
       covers: "Inbox briefing",
       note: "Sends once per weekday. Later slots only retry a failed send.",
       oncePerDay: true,
     },
   ];
-  const ext = { radar: null, email: null };
+  const ext = { radar: null, email: null, returns: null };
 
   /* ---------- cron (UTC) ---------- */
   function field(spec, lo, hi) {
@@ -119,6 +124,7 @@
       return ts.length ? new Date(Math.max.apply(null, ts)) : null;
     }
     if (key === "email") return ext.email && ext.email.sent_at ? new Date(ext.email.sent_at) : null;
+    if (key === "returns") return ext.returns && ext.returns.generated ? new Date(ext.returns.generated.replace(/Z$/, ":00Z")) : null;
     return null;
   }
 
@@ -185,9 +191,11 @@
         return r.ok ? r.json() : null;
       } catch (_) { return null; }
     };
-    const [radar, email] = await Promise.all([get("./data/global_status.json"), get("./data/last_daily.json")]);
+    const [radar, email, returns] = await Promise.all([get("./data/global_status.json"), get("./data/last_daily.json"),
+      get("./data/etf_returns_status.json")]);
     if (radar) ext.radar = radar;
     if (email) ext.email = email;
+    if (returns) ext.returns = returns;
     render();
   }
 

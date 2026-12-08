@@ -1,0 +1,117 @@
+name: ETF returns weekly scan
+
+on:
+  schedule:
+    # Sunday 06:40 UTC, after the Friday close prices settle on justETF
+    - cron: '40 6 * * 0'
+  workflow_dispatch:
+
+concurrency:
+  group: sd-desk-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: Europe/London
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Fetch justETF total-return series for every Trading 212 ETF
+        run: python scripts/fetch_etf_returns.py
+
+      - name: Validate etf_returns.json
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          p = Path("public/data/etf_returns.json")
+          raw = p.read_text(encoding="utf-8")
+          doc = json.loads(raw)
+          n = len(doc["rows"])
+          print(f"rows={n} asof={doc['asof']} size={p.stat().st_size / 1e6:.2f}MB")
+          if n < 2000 or "NaN" in raw or "Infinity" in raw:
+              print("VALIDATION FAILED", file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: Verify frontend JavaScript syntax
+        run: |
+          for f in public/*.js; do
+            node --check "$f"
+          done
+
+      - name: Commit refreshed ETF returns
+        run: |
+          git config user.name "soylee22"
+          git config user.email "leeslater1992@gmail.com"
+          git add public/data/etf_returns.json public/data/etf_returns_status.json
+          if git diff --staged --quiet; then
+            echo "ETF returns unchanged"
+          else
+            git commit -m "data: ETF returns $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Encrypt private Trading 212 snapshot (Pages artifact only, never committed)
+        env:
+          T212_KEY_ID: ${{ secrets.T212_KEY_ID }}
+          T212_SECRET: ${{ secrets.T212_SECRET }}
+          SD_DESK_VIEW_PASSWORD: ${{ secrets.SD_DESK_VIEW_PASSWORD }}
+        run: python scripts/publish_t212.py
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+          include-hidden-files: true
+
+  deploy:
+    needs: scan
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for github-pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 20); do
+            count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" --jq '.total_count')
+            if [ "${count:-0}" -ge 1 ]; then
+              echo "Artifact github-pages visible (attempt $i)"
+              exit 0
+            fi
+            echo "Waiting for artifact metadata (attempt $i)..."
+            sleep 3
+          done
+          echo "::warning::Proceeding to deploy after wait timeout"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

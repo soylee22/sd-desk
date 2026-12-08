@@ -55,6 +55,7 @@
         <button class="tv-tool-btn" data-view="macro">Macro</button>
         <button class="tv-tool-btn" data-view="scanner">Scanner</button>
         <button class="tv-tool-btn" data-view="top20">Top 20</button>
+        <button class="tv-tool-btn" data-view="returns">Returns</button>
         <button class="tv-tool-btn" data-view="dispatch">Dispatch</button>
       </div>
 
@@ -98,6 +99,9 @@
       </button>
       <button class="tv-rail-btn" data-view="top20" title="Top 20 Rotation (21M SMA + CTM)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18h16"/><path d="M4 13c3-4 6-4 9-1s5-5 7-7"/><circle cx="13" cy="12" r="2"/></svg>
+      </button>
+      <button class="tv-rail-btn" data-view="returns" title="ETF Returns: every Trading 212 ETF ranked by 1 to 15-year return">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h9"/><path d="M4 10h15"/><path d="M4 15h11"/><path d="M4 20h6"/></svg>
       </button>
       <button class="tv-rail-btn" data-view="reading" title="Sleeve Reading: trust annual and half-year reports">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1V5z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1V5z"/></svg>
@@ -675,6 +679,42 @@
           </div>
         </section>
 
+        <!-- VIEW: ETF RETURNS (every T212 ETF, trailing GBP total return, justETF, refreshed weekly) -->
+        <section class="view-panel" id="view-returns">
+          <div class="tv-subbar">
+            <div class="tv-subbar-group">
+              <span style="color:var(--tv-white);font-weight:700;letter-spacing:0.03em;">ETF RETURNS</span>
+              <span class="tv-sep"></span>
+              <button class="tv-tool-btn" data-ret-period="r1">1Y</button>
+              <button class="tv-tool-btn" data-ret-period="r2">2Y</button>
+              <button class="tv-tool-btn" data-ret-period="r3">3Y</button>
+              <button class="tv-tool-btn active" data-ret-period="r5">5Y</button>
+              <button class="tv-tool-btn" data-ret-period="r10">10Y</button>
+              <button class="tv-tool-btn" data-ret-period="r15">15Y</button>
+              <span class="tv-sep"></span>
+              <input type="search" id="retSearch" class="gv-input" placeholder="Search ticker, name or ISIN" aria-label="Search ticker, name or ISIN" />
+              <button class="tv-tool-btn active" id="retDedupe" aria-pressed="true" title="Show one line per fund: Acc and Dist classes of the same fund collapse to the class with the longest history. Hedged classes stay separate.">One line per fund</button>
+            </div>
+            <div class="tv-subbar-group">
+              <span class="gv-count-tag" id="retCount"></span>
+              <span class="tv-asof" id="retAsof"></span>
+              <button class="tv-tool-btn" id="retCsv">Export CSV</button>
+            </div>
+          </div>
+          <div class="gv-chips" id="retChips"></div>
+          <div class="rt-note">Annualised total return in GBP with dividends reinvested, from justETF, refreshed each Sunday. A blank cell means the fund has less history than the period. Closed funds are not on Trading 212, so the list shows only funds that survived. After a merger, justETF can show an older fund's prices before launch. The Data from column shows where prices start. Past returns do not predict future returns.</div>
+          <div class="rt-split">
+            <div class="rt-card">
+              <div id="retBarsHead"></div>
+              <div class="rt-bars" id="retBars"></div>
+            </div>
+            <div class="rt-table-pane">
+              <table class="tv-table rt-table"><thead><tr id="retHead"></tr></thead><tbody id="retBody"></tbody></table>
+              <div class="gv-more"><button class="tv-tool-btn" id="retMore" hidden></button></div>
+            </div>
+          </div>
+        </section>
+
         <!-- VIEW 10: DAILY MACRO DISPATCH (FT-STYLE LONG-FORM ARCHIVE) -->
         <!-- VIEW: SLEEVE READING (trust reports per region, links checked 8 Dec 2026) -->
         <section class="view-panel" id="view-reading">
@@ -907,6 +947,7 @@
   <script src="./global-views.js"></script>
   <script src="./swda-view.js"></script>
   <script src="./top20-view.js"></script>
+  <script src="./returns-view.js"></script>
   <script src="./dispatch-view.js"></script>
   <script src="./app.js"></script>
   <script src="./data-status.js"></script>

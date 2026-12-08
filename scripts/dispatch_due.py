@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "soylee22/sd-desk"
 GH = shutil.which("gh") or "/opt/homebrew/bin/gh"
-WORKFLOWS = ["site-refresh.yml", "global-radar.yml", "daily-email.yml"]
+WORKFLOWS = ["site-refresh.yml", "global-radar.yml", "daily-email.yml", "etf-returns.yml"]
 MAX_AGE = timedelta(hours=20)  # do not start a slot older than this
 
 

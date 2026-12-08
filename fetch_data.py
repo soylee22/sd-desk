@@ -567,7 +567,7 @@ def workflow_schedules() -> dict[str, list[str]]:
     """Read the cron lines from each GitHub Actions workflow so the site shows the real schedule."""
     out: dict[str, list[str]] = {}
     wf_dir = ROOT / ".github" / "workflows"
-    for name in ("site-refresh", "global-radar", "daily-email"):
+    for name in ("site-refresh", "global-radar", "daily-email", "etf-returns"):
         path = wf_dir / f"{name}.yml"
         if path.exists():
             out[name] = re.findall(r"cron:\s*['\"]([^'\"]+)['\"]", path.read_text(encoding="utf-8"))
