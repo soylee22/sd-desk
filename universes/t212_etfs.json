@@ -20196,6 +20196,17 @@
   "t212": "IWHGl_EQ"
  },
  {
+  "ticker": "IWLR.AS",
+  "alt": "",
+  "name": "iShares MSCI All Country World IMI Swap (Dist)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE000AXZGHD3",
+  "t212": "IWLRa_EQ"
+ },
+ {
   "ticker": "IWQE.MI",
   "alt": "",
   "name": "iShares MSCI World Quality Factor Advanced (Acc)",
@@ -20216,6 +20227,17 @@
   "currency": "GBX",
   "isin": "IE00B0M62Q58",
   "t212": "IWRDl_EQ"
+ },
+ {
+  "ticker": "IWRL.L",
+  "alt": "",
+  "name": "iShares MSCI All Country World IMI Swap (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE0000ZUYO74",
+  "t212": "IWRLl_EQ"
  },
  {
   "ticker": "IWVG.L",
@@ -31779,17 +31801,6 @@
   "t212": "UEDAs_EQ"
  },
  {
-  "ticker": "UEDD.AS",
-  "alt": "",
-  "name": "iShares USD UltraShort Bond ESG SRI (Dist)",
-  "kind": "ETF",
-  "sector": "Cash / money market",
-  "detail": "",
-  "currency": "USD",
-  "isin": "IE00BJP26C72",
-  "t212": "UEDDa_EQ"
- },
- {
   "ticker": "UEEF.DE",
   "alt": "",
   "name": "iShares USD High Yield Corp Bond ESG (Acc)",
@@ -36012,6 +36023,17 @@
   "currency": "USD",
   "isin": "IE000A89Y2G7",
   "t212": "WUTSs_EQ"
+ },
+ {
+  "ticker": "WWLD.L",
+  "alt": "",
+  "name": "iShares MSCI World IMI (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000AOK2013",
+  "t212": "WWLDl_EQ"
  },
  {
   "ticker": "WWRD.MI",
