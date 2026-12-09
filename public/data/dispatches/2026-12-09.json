@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-09",
+  "beat": "top20-rotation",
+  "kicker": "MEGA-CAP ROTATION",
+  "title": "As Microsoft slips below trend, the AI trade splits between memory and cloud",
+  "standfirst": "Five of the world's twenty largest companies now trade beneath their 21-month moving averages after a hawkish Federal Reserve hike and a Brussels regulatory blow hit Microsoft. Yet memory chipmakers are surging, showing that capital is rotating inside the artificial intelligence supply chain rather than fleeing equities altogether.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-09 (21:31 UTC) · Global Macro & Scanners 2026-12-09 (22:32 UTC)",
+  "summary_points": [
+    "**Microsoft joins the pullback club:** Shares in Microsoft dropped 3.98% on Wednesday to $457.89, slipping 1.03% below their 21-month moving average after the European Commission designated Azure a Digital Markets Act gatekeeper.",
+    "**A hawkish Fed sharpens mega-cap dispersion:** The Federal Reserve raised rates by 25 basis points to 4.00%-4.25% and signalled two more increases in 2027, leaving five of the global Top 20 below their long-term trend.",
+    "**Memory chips defy the GPU slump:** Micron rallied 11.11% to $739.08 as a two-year CHIPS Act buyback restriction expired, standing nearly 50% above its 21-month average while Nvidia still sits 26% beneath trend.",
+    "**Breadth tilts away from Wall Street:** Roughly a quarter of S&P 500 stocks languish deep below their multi-year trends compared with fewer than a tenth in London, where banks, energy, and healthcare anchor broad gains."
+  ],
+  "key_table": {
+    "title": "Global Top 20 divergence: memory winners, defensive hold-outs, and pullback watchlist (9 December 2026)",
+    "headers": [
+      "Company",
+      "Ticker",
+      "Close",
+      "1D Chg",
+      "vs 21M SMA",
+      "W-CTM (Regime)"
+    ],
+    "rows": [
+      [
+        "Micron Technology",
+        "MU",
+        "$739.08",
+        "+11.11%",
+        "+49.23%",
+        "35.7 (BASE)"
+      ],
+      [
+        "AMD",
+        "AMD",
+        "$437.85",
+        "+4.51%",
+        "+40.18%",
+        "39.7 (BASE)"
+      ],
+      [
+        "Eli Lilly",
+        "LLY",
+        "$1,407.69",
+        "-1.15%",
+        "+37.50%",
+        "86.2 (STRONG UP)"
+      ],
+      [
+        "Apple",
+        "AAPL",
+        "$352.27",
+        "-0.50%",
+        "+28.02%",
+        "78.1 (UPTREND)"
+      ],
+      [
+        "SK Hynix",
+        "000660.KS",
+        "1,270,000 KRW",
+        "+2.92%",
+        "+26.59%",
+        "35.2 (BASE)"
+      ],
+      [
+        "TSMC",
+        "TSM",
+        "$341.43",
+        "+1.12%",
+        "+3.67%",
+        "21.9 (BASE)"
+      ],
+      [
+        "Meta Platforms",
+        "META",
+        "$651.17",
+        "-1.43%",
+        "+0.52%",
+        "53.3 (BASE)"
+      ],
+      [
+        "Microsoft",
+        "MSFT",
+        "$457.89",
+        "-3.98%",
+        "-1.03%",
+        "46.9 (BASE)"
+      ],
+      [
+        "Tesla",
+        "TSLA",
+        "$349.02",
+        "-4.30%",
+        "-8.48%",
+        "48.8 (BASE)"
+      ],
+      [
+        "NVIDIA",
+        "NVDA",
+        "$132.82",
+        "+2.28%",
+        "-26.36%",
+        "9.4 (DOWNTREND)"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Microsoft joins the five-stock club beneath its 21-month line",
+      "paragraphs": [
+        "On the surface, Wall Street barely flinched on Wednesday. The S&P 500 finished virtually flat at 7,258.07 and the Nasdaq Composite clawed back an afternoon dip to add 0.16%. Yet beneath that calm index print, the world's twenty largest listed companies are pulling apart along a sharper fault line than at any point since the artificial intelligence boom began.",
+        "The immediate catalyst came from Washington and Brussels within twenty-four hours of each other. On Wednesday afternoon, the Federal Reserve raised its policy rate by 25 basis points to a 4.00%-4.25% range and published economic projections pointing to two further increases in 2027, keeping the 10-year Treasury yield pinned near 5.01%. For companies whose valuations rest heavily on cloud budgets and future software cash flows, a higher terminal rate is an unforgiving hurdle.",
+        "Microsoft absorbed a second, company-specific blow. Its shares fell 3.98% to $457.89 after the European Commission designated Microsoft Azure, alongside Amazon Web Services, as a gatekeeper under the Digital Markets Act. Even though neither cloud giant crossed the law's standard quantitative thresholds, Brussels used a qualitative review to impose strict interoperability, data-portability, and anti-bundling rules within six months. That slide pushed Microsoft 1.03% below its 21-month moving average of $462.67, making it the fifth global mega-cap in SD Desk's pullback zone alongside Nvidia, Tesla, Broadcom, and Alphabet.",
+        "Tesla had troubles of its own, shedding 4.30% to $349.02 and sinking 8.48% under its 21-month average. Investors are still marking down the electric vehicle maker after Tesla and SpaceX disclosed on Monday that they had terminated merger talks following an impasse over valuation terms, forcing analysts to re-anchor on standalone automotive margins rather than an aerospace combination. Meanwhile, Meta Platforms eased 1.43% to $651.17, clinging by just half a percentage point to its own 21-month line."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Inside the chip trade, memory feasts while Nvidia digests",
+      "paragraphs": [
+        "If higher rates and regulatory friction were simply bursting a generic tech bubble, every semiconductor stock would be sinking together. Instead, the Top 20 leaderboard shows a violent internal rotation from yesterday's undisputed GPU champion into memory and challenger silicon.",
+        "Micron Technology leapt 11.11% on Wednesday to close at $739.08, stretching 49.23% above its 21-month moving average and nearly threefold above its 200-week trend. The trigger was mechanical as much as operational: 9 December marked the expiry of a two-year restriction on large share repurchases tied to Micron's 2024 federal CHIPS Act funding awards. That milestone unlocked an expanded $35.16 billion buyback authorisation at a moment when high-bandwidth memory capacity for AI accelerators remains effectively booked out through 2027.",
+        "Micron's surge pulled peers higher across both sides of the Pacific. AMD gained 4.51% to stand 40.18% above its 21-month average, while South Korea's SK Hynix rose 2.92% to widen its cushion to 26.59%. Samsung Electronics sits comfortably 12.83% above trend, and Taiwan's TSMC holds a modest 3.67% buffer even as the broader Taipei benchmark cools from multi-year highs.",
+        "Contrast that strength with Nvidia. Even after Wednesday's 2.28% relief bounce ahead of delayed quarterly filings, Nvidia trades at $132.82, still 26.36% beneath its 21-month moving average. Crucially, its weekly Chande Trend Meter sits at 9.4 in an explicit downtrend, and monthly momentum has rolled over into a weak base. Alphabet and Broadcom show similarly bruised weekly momentum, which is why SD Desk's trend filter stamps all five pullback names with a patient WAIT rather than an immediate green light. On the exchange-traded fund tape, leveraged Micron trackers and global memory chip ETFs jumped sharply on Wednesday even as Taiwan and European technology wrappers remained pinned near multi-year lows."
+      ],
+      "chart_id": "top20-sma"
+    },
+    {
+      "heading": "Defensive cash compounders take the baton from long-duration software",
+      "paragraphs": [
+        "Look at the top half of the global market-capitalisation ladder and another pattern stands out just as clearly. Outside memory chips, the steadiest uptrends belong to cash-generative franchises whose profits land today rather than in 2030. Apple, holding the world's largest valuation at $5.12 trillion, trades 28.02% above its 21-month average in an intact monthly uptrend. Eli Lilly sits 37.50% above trend, flanked by Visa, Johnson & Johnson, Exxon Mobil, Walmart, and Berkshire Hathaway, all displaying far cleaner weekly trend health than the hyperscalers.",
+        "Stepping down from the twenty largest firms into the 870-stock global scanner reveals why. The market is not selling equities indiscriminately. Instead, it is repricing software and discretionary compounders whose multiples depend on cheap money and frictionless enterprise IT expansion. Within the S&P 500, classic high-fit compounders such as Fair Isaac, Oracle, Intuit, and ServiceNow sit deeply compressed well below their multi-year regression paths, with ServiceNow crossing below -3 SD on Wednesday. Across the Atlantic, French luxury titan Hermès suffers a similar multiple compression.",
+        "At the opposite extreme, investors have crowded into defensive healthcare, legacy networking, and regulated utilities. Names such as Amgen, Quest Diagnostics, Gilead Sciences, Cisco, and Britain's United Utilities trade stretched near the upper boundary of their ten-year channels, alongside cybersecurity funds that benefit from rising enterprise compliance budgets rather than discretionary software seats. Even in corporate credit, European and dollar high-yield bond ETFs sit stretched toward the bottom of their historical bands while floating-rate Treasury funds hug their highs, confirming how systematically investors are shortening duration."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Wall Street's hollow breadth meets London's quiet strength",
+      "paragraphs": [
+        "That internal sorting explains a striking transatlantic divide visible across SD Desk's global equity scanner. Although the headline S&P 500 still trades comfortably above its long-run dollar curve, the median constituent inside the index sits fractionally negative at -0.02 SD. Roughly 25.1% of the 498 US stocks tracked sit more than a standard deviation below their multi-year trend, while only 21.7% stretch above +1 SD. A cap-weighted index can mask that hollowing out for months when Apple, Eli Lilly, and Micron rally on the same afternoon that Microsoft and Tesla slide.",
+        "London looks the mirror image. The median FTSE 100 member trades at +0.85 SD, with almost 47% of constituents in the upper band and only 9.2% languishing in depressed territory. Tokyo's Nikkei 225 and the Euro Stoxx 50 show similarly broad participation. Across eighteen global sectors, foods, banking, chemicals, machinery, and energy lead the board, while consumer discretionary, materials, and consumer staples bring up the rear. When miners, banks, and regulated utilities carry an index, breadth tends to outlast narrow technology narratives.",
+        "For sterling investors following the core five-ETF desk, that rotation produces a familiar allocation verdict. London's dividend-rich FTSE 100 accumulation tracker sits near the top of its historical channel, whereas the unhedged S&P 500 wrapper CSP1 trails its steep post-2010 pace after digesting months of mega-cap churn. SD Desk's systematic rule therefore sweeps parked short-dated gilt reserves into CSP1, capturing Wall Street's pause without chasing already crowded European banks."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "Reading the split without mistaking cheapness for a turn",
+      "paragraphs": [
+        "The lesson from Wednesday's tape is to treat the 21-month moving average as a filter for patience rather than a trigger for heroics. When five of the world's largest companies sit below their long-term trend simultaneously, index-level resilience can lull passive investors into thinking nothing has changed. In reality, capital has moved up the hardware stack toward scarce memory capacity and outward toward healthcare, energy, and cash-returning stalwarts.",
+        "Waiting for weekly momentum to turn upward before stepping into bruised hyperscalers avoids catching falling knives while 5% bond yields and Brussels antitrust deadlines test earnings multiples. Until cloud operators prove that massive capital budgets translate into accelerating free cash flow, the market will keep rewarding bottlenecks and balance-sheet discipline over grand promises."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "What the research says: AI capital arithmetic and time-series trend discipline",
+    "paragraphs": [
+      "Jessica A. Wachter and Jonathan D. Wachter's 2026 NBER Working Paper (No. 35290), What Investment Data Implies about the AI Transition, frames the valuation pressure hitting Microsoft, Alphabet, and their hyperscaler peers. Calibrating a two-sector growth model to the hundreds of billions of dollars committed to AI infrastructure by a handful of US tech giants, the authors show that such outlays make economic sense only if the AI sector achieves a productivity leap of roughly 2.7 to 3.5 times. Their asset-pricing equilibrium also implies upward pressure on real risk-free rates and the equity risk premium, helping explain why a hawkish Federal Reserve hits long-duration cloud valuations harder than current-cashflow memory suppliers executing buybacks.",
+      "Tobias Moskowitz, Yao Hua Ooi, and Lasse Heje Pedersen's landmark 2012 Journal of Financial Economics paper, Time series momentum, explains why SD Desk pairs a 21-month valuation zone with an upward momentum check before buying pullbacks. Studying futures across equities, bonds, currencies, and commodities, they documented strong return persistence over one to twelve months that reverses over longer horizons, rooted in initial investor under-reaction followed by delayed over-reaction. Requiring weekly Chande Trend Meter confirmation prevents an investor from buying into persistent negative drift on Nvidia or Microsoft before institutional selling has run its course."
+    ]
+  },
+  "charts": [
+    {
+      "id": "top20-sma",
+      "file": "data/dispatches/charts/2026-12-09-04-top20-sma.png",
+      "title": "Global Top 20 mega-caps vs 21-month moving average",
+      "caption": "Where the world's 20 largest listed companies trade relative to their 21-month SMA, alongside Weekly CTM momentum readings."
+    },
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-09-06-stocks-sectors.png",
+      "title": "Under the surface of 870 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Reserve issues FOMC statement (target range raised to 4.00%-4.25%)",
+      "outlet": "Board of Governors of the Federal Reserve System",
+      "date": "9 Dec 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+      "title": "Stock Market Today, Dec. 9: Nasdaq Gains as Micron Soars 11% Despite Fed's Warning of More Rate Hikes",
+      "outlet": "The Motley Fool",
+      "date": "9 Dec 2026",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/"
+    },
+    {
+      "title": "Micron's Expanded Buyback Can Start Dec. 9: Here's What I Think of the Stock Now",
+      "outlet": "Nasdaq",
+      "date": "9 Dec 2026",
+      "url": "https://www.nasdaq.com/articles/microns-expanded-buyback-can-start-dec-9-heres-what-i-think-stock-now"
+    },
+    {
+      "title": "Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act",
+      "outlet": "European Commission",
+      "date": "8 Dec 2026",
+      "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en"
+    },
+    {
+      "title": "Elon Musk's Tesla and SpaceX end merger talks",
+      "outlet": "The Guardian",
+      "date": "7 Dec 2026",
+      "url": "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks"
+    },
+    {
+      "title": "What Investment Data Implies about the AI Transition (NBER Working Paper No. 35290)",
+      "outlet": "Jessica A. Wachter & Jonathan D. Wachter",
+      "date": "2026",
+      "url": "https://www.nber.org/papers/w35290"
+    },
+    {
+      "title": "Time series momentum (Journal of Financial Economics Vol. 104, No. 2, pp. 228-250)",
+      "outlet": "Tobias J. Moskowitz, Yao Hua Ooi & Lasse Heje Pedersen",
+      "date": "2012",
+      "url": "https://doi.org/10.1016/j.jfineco.2011.11.003"
+    }
+  ],
+  "word_count": 1455,
+  "read_time_min": 6,
+  "published_at": "2026-12-09T23:12:06Z"
+}

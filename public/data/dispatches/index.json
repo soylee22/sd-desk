@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-08T22:49:16Z",
-  "count": 6,
-  "latest": "2026-12-08",
+  "updated_at": "2026-12-09T23:12:06Z",
+  "count": 7,
+  "latest": "2026-12-09",
   "editions": [
+    {
+      "date": "2026-12-09",
+      "beat": "top20-rotation",
+      "kicker": "MEGA-CAP ROTATION",
+      "title": "As Microsoft slips below trend, the AI trade splits between memory and cloud",
+      "standfirst": "Five of the world's twenty largest companies now trade beneath their 21-month moving averages after a hawkish Federal Reserve hike and a Brussels regulatory blow hit Microsoft. Yet memory chipmakers are surging, showing that capital is rotating inside the artificial intelligence supply chain rather than fleeing equities altogether.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 6,
+      "word_count": 1455,
+      "published_at": "2026-12-09T23:12:06Z",
+      "file": "data/dispatches/2026-12-09.json"
+    },
     {
       "date": "2026-12-08",
       "beat": "countries-fx",
