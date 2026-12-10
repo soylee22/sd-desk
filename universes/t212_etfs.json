@@ -33145,7 +33145,7 @@
  {
   "ticker": "V3GE.AS",
   "alt": "",
-  "name": "Vanguard ESG Global Corporate Bond UCITS ESG (Dist)",
+  "name": "Vanguard ESG Global Corporate Bond (Dist)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
@@ -33156,7 +33156,7 @@
  {
   "ticker": "V3GF.DE",
   "alt": "",
-  "name": "Vanguard ESG Global Corporate Bond UCITS ESG (Acc)",
+  "name": "Vanguard ESG Global Corporate Bond (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
@@ -33165,9 +33165,20 @@
   "t212": "V3GFd_EQ"
  },
  {
+  "ticker": "V3GH.SW",
+  "alt": "",
+  "name": "Vanguard ESG Global Corporate Bond CHF Hedged (Dist)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "CHF",
+  "isin": "IE00BNDS1S60",
+  "t212": "V3GHs_EQ"
+ },
+ {
   "ticker": "V3GP.L",
   "alt": "",
-  "name": "Vanguard ESG Global Corporate Bond UCITS ESG (Dist)",
+  "name": "Vanguard ESG Global Corporate Bond (Dist)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
@@ -33178,13 +33189,35 @@
  {
   "ticker": "V3GS.L",
   "alt": "",
-  "name": "Vanguard ESG Global Corporate Bond UCITS ESG (Acc)",
+  "name": "Vanguard ESG Global Corporate Bond (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
   "currency": "GBP",
   "isin": "IE00BNDS1T77",
   "t212": "V3GSl_EQ"
+ },
+ {
+  "ticker": "V3GU.L",
+  "alt": "",
+  "name": "Vanguard ESG Global Corporate Bond USD Hedged (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE00BNDS1W07",
+  "t212": "V3GUl_EQ"
+ },
+ {
+  "ticker": "V3GX.SW",
+  "alt": "",
+  "name": "Vanguard ESG Global Corporate Bond CHF Hedged (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "CHF",
+  "isin": "IE00BNDS1R53",
+  "t212": "V3GXs_EQ"
  },
  {
   "ticker": "V3MB.L",
@@ -33264,6 +33297,17 @@
   "t212": "V3RFd_EQ"
  },
  {
+  "ticker": "V3RP.L",
+  "alt": "",
+  "name": "Vanguard ESG EUR Corporate Bond GBP Hedged (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000UQLOH05",
+  "t212": "V3RPl_EQ"
+ },
+ {
   "ticker": "V3YL.DE",
   "alt": "",
   "name": "Vanguard ESG North America All Cap (Dist)",
@@ -33306,6 +33350,28 @@
   "currency": "USD",
   "isin": "IE000CVUM3N6",
   "t212": "VACDl_EQ"
+ },
+ {
+  "ticker": "VAEA.DE",
+  "alt": "",
+  "name": "Vanguard Active EUR Corporate Bond (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000Y090178",
+  "t212": "VAEAd_EQ"
+ },
+ {
+  "ticker": "VAEC.DE",
+  "alt": "",
+  "name": "Vanguard Active EUR Corporate Bond (Dist)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE0008JY19B2",
+  "t212": "VAECd_EQ"
  },
  {
   "ticker": "VAGE.DE",
@@ -33361,6 +33427,39 @@
   "currency": "USD",
   "isin": "IE00BG47KJ78",
   "t212": "VAGUl_EQ"
+ },
+ {
+  "ticker": "VAGX.SW",
+  "alt": "",
+  "name": "Vanguard Global Aggregate Bond CHF Hedged (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "CHF",
+  "isin": "IE00BG47KF31",
+  "t212": "VAGXs_EQ"
+ },
+ {
+  "ticker": "VAHA.L",
+  "alt": "",
+  "name": "Vanguard Active USD High Yield Corporate Bond (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE0004NSES78",
+  "t212": "VAHAl_EQ"
+ },
+ {
+  "ticker": "VAHD.L",
+  "alt": "",
+  "name": "Vanguard Active USD High Yield Corporate Bond (Dist)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE0001Z91FY3",
+  "t212": "VAHDl_EQ"
  },
  {
   "ticker": "VALL.L",
@@ -33506,6 +33605,17 @@
   "t212": "VDTEd_EQ"
  },
  {
+  "ticker": "VDTS.L",
+  "alt": "",
+  "name": "Vanguard USD Treasury Bond GBP Hedged (Dist)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000S0PSP47",
+  "t212": "VDTSl_EQ"
+ },
+ {
   "ticker": "VECA.DE",
   "alt": "",
   "name": "Vanguard EUR Corporate Bond (Acc)",
@@ -33526,6 +33636,17 @@
   "currency": "GBP",
   "isin": "IE00BZ163G84",
   "t212": "VECPl_EQ"
+ },
+ {
+  "ticker": "VECU.L",
+  "alt": "",
+  "name": "Vanguard EUR Corporate Bond USD Hedged (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE00BGYWT510",
+  "t212": "VECUl_EQ"
  },
  {
   "ticker": "VEDA.DE",
@@ -33759,6 +33880,17 @@
   "t212": "VGEAd_EQ"
  },
  {
+  "ticker": "VGED.L",
+  "alt": "",
+  "name": "Vanguard EUR Eurozone Government Bond USD Hedged (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE00BH04GM46",
+  "t212": "VGEDl_EQ"
+ },
+ {
   "ticker": "VGER.L",
   "alt": "",
   "name": "Vanguard Germany All Cap (Dist)",
@@ -33812,6 +33944,28 @@
   "currency": "GBP",
   "isin": "IE000AI6QNJ5",
   "t212": "VGGSl_EQ"
+ },
+ {
+  "ticker": "VGGU.L",
+  "alt": "",
+  "name": "Vanguard Global Government Bond USD Hedged (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE0006YIB0U2",
+  "t212": "VGGUl_EQ"
+ },
+ {
+  "ticker": "VGGX.SW",
+  "alt": "",
+  "name": "Vanguard Global Government Bond CHF Hedged (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "CHF",
+  "isin": "IE000F16FMX1",
+  "t212": "VGGXs_EQ"
  },
  {
   "ticker": "VGOV.L",
@@ -34199,6 +34353,17 @@
   "t212": "VPNGl_EQ"
  },
  {
+  "ticker": "VRGD.L",
+  "alt": "",
+  "name": "Vanguard Russell 1000 US Growth (Dist)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE000EJFRI08",
+  "t212": "VRGDl_EQ"
+ },
+ {
   "ticker": "VRGG.L",
   "alt": "",
   "name": "Vanguard Russell 1000 US Growth (Acc)",
@@ -34208,6 +34373,17 @@
   "currency": "GBP",
   "isin": "IE000J7AY5Y3",
   "t212": "VRGGl_EQ"
+ },
+ {
+  "ticker": "VRMD.L",
+  "alt": "",
+  "name": "Vanguard Russell US Mid-Cap (Dist)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE000X4K3704",
+  "t212": "VRMDl_EQ"
  },
  {
   "ticker": "VRMG.L",
@@ -34232,6 +34408,17 @@
   "t212": "VRPSl_EQ"
  },
  {
+  "ticker": "VRSD.L",
+  "alt": "",
+  "name": "Vanguard Russell 2000 US Small-Cap (Dist)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE000LRGEN55",
+  "t212": "VRSDl_EQ"
+ },
+ {
   "ticker": "VRSG.L",
   "alt": "",
   "name": "Vanguard Russell 2000 US Small-Cap (Acc)",
@@ -34241,6 +34428,17 @@
   "currency": "GBP",
   "isin": "IE000GTBEXG4",
   "t212": "VRSGl_EQ"
+ },
+ {
+  "ticker": "VRVD.L",
+  "alt": "",
+  "name": "Vanguard Russell 1000 US Value (Dist)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE000ELFEBZ3",
+  "t212": "VRVDl_EQ"
  },
  {
   "ticker": "VRVG.L",
@@ -35990,6 +36188,17 @@
   "currency": "GBX",
   "isin": "IE000MO2MB07",
   "t212": "WTNRl_EQ"
+ },
+ {
+  "ticker": "WTPM.DE",
+  "alt": "",
+  "name": "WisdomTree Gold and Precious Metals (Acc)",
+  "kind": "ETF",
+  "sector": "Commodity",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE0000RZCP41",
+  "t212": "WTPMd_EQ"
  },
  {
   "ticker": "WTWE.DE",
