@@ -207,15 +207,6 @@
   "isin": "GB0000609296"
  },
  {
-  "ticker": "AUSC.L",
-  "name": "Aberdeen UK Smaller Companies Growth",
-  "kind": "IT",
-  "sector": "Factor / style",
-  "detail": "UK Smaller Companies",
-  "currency": "GBX",
-  "isin": "GB0002959582"
- },
- {
   "ticker": "AWEM.L",
   "name": "Ashoka WhiteOak Emerging Markets",
   "kind": "IT",
