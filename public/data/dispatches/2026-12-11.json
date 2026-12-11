@@ -1,215 +1,209 @@
 {
   "date": "2026-12-11",
-  "beat": "core-liquidity",
-  "kicker": "LIQUIDITY & CORE ALLOCATION",
-  "title": "When liquidity drains, Bitcoin, long bonds, and AI credit crack together",
-  "standfirst": "Thursday's inflation report left annual US price growth stuck at 3.7 per cent the day after a hawkish Federal Reserve hike, knocking Bitcoin back below $48,000 and dragging global equities toward key technical support. For sterling investors, the pullback has pushed unhedged US large-cap exposure cheap enough against its long-term path to sweep short-dated gilt reserves back into Wall Street.",
+  "beat": "funds-trusts",
+  "kicker": "LONDON TRUSTS & ETFS",
+  "title": "Cash ETFs rule while London private equity trusts pay for patience",
+  "standfirst": "A hawkish Federal Reserve hike and sticky US inflation have pushed money-market and floating-rate funds to the top of Europe's ETF rankings. Across London's closed-end investment trusts, shareholders are demanding steeper discounts from locked-up buyout and property vehicles even as boards fight back with tender offers and monthly payouts.",
   "desk_action": "BUY CSP1 + SWEEP IGL5",
   "desk_tone": "deploy",
-  "data_asof": "Core & Top 20 2026-12-10 (21:31 UTC) · Global Macro & Scanners 2026-12-10 (22:32 UTC)",
+  "data_asof": "Core & Top 20 2026-12-11 (21:31 UTC) · Global Macro & Scanners 2026-12-11 (22:29 UTC)",
   "summary_points": [
-    "**Liquidity pressure hits the market's outer edge:** Bitcoin tumbled more than 6 per cent on Thursday to $47,365, anchoring the bottom of SD Desk's cross-asset spectrum alongside long-dated US Treasuries and Eurozone sovereigns after sticky 3.7 per cent annual US CPI reinforced the Federal Reserve's hawkish 4.00%-4.25% rate stance.",
-    "**AI infrastructure feels the credit squeeze:** UK-based, Nvidia-backed data-centre developer Nscale paused construction on its West Virginia Monarch Compute Campus for Anthropic over incomplete financing, compounding a 5.46% drop in Nvidia shares and leaving seven of the global Top 20 beneath their 21-month moving averages.",
-    "**MSCI World clings to trend while sterling triggers a sweep:** iShares Core MSCI World (SWDA) fell 0.97% to 10,595p, just 0.17% above its 40-week average, while S&P 500 tracker CSP1 slipped 2.16% on the week into negative territory to trigger a full sweep out of rich front-end UK gilts.",
-    "**Short duration stays cushioned:** Cash and money-market ETFs lead all 2,731 Trading 212 exchange-traded funds while front-end UK gilts sit near the top of their multi-year range, even as twenty-year Treasuries and UK linkers absorb the brunt of higher real rates."
+    "**Floating-rate cash wins a tightening week:** After the Federal Reserve lifted its target range to 4.00% to 4.25% on Wednesday and raised its end-2027 median projection to 4.6%, cash and money-market funds climbed to first place among all 2,731 Trading 212 exchange-traded funds, led by WisdomTree's USD Floating Rate Treasury Bond tracker.",
+    "**Private equity and property trusts stay trapped in the cellar:** Across 241 London-listed investment trusts, buyout and commercial property vehicles remain deep below their long-run growth paths, with HgCapital Trust slipping to 357.5p despite committing £18.2m to a fresh $330m growth deal in AI lending platform Setpoint.",
+    "**Boards are paying up to narrow the wrapper gap:** EJF Investments rallied this week after settling a 5% liquidity tender at a discount to net asset value, while Pershing Square Holdings plans to switch to a $2.00 annual monthly dividend schedule in January to address a roughly 35% discount.",
+    "**Headline bond ETF screens hide an ex-dividend quirk:** Amundi's distributing euro high-yield corporate bond tracker topped the week's ETF fallers only because it went ex-dividend for an annual €4.67 payout on Tuesday, a reminder to separate mechanical distributions from genuine credit stress."
   ],
   "key_table": {
-    "title": "Cross-asset liquidity dashboard: core desk, sovereign curves, and crypto (10 December 2026)",
+    "title": "Inside the fund tape: floating-rate winners vs discounted London trusts (11 December 2026)",
     "headers": [
-      "Instrument",
-      "Ticker",
-      "Close",
-      "1W / 1D Move",
-      "Log Z-Score",
-      "Desk Signal"
+      "Vehicle (Ticker)",
+      "Wrapper & Focus",
+      "Close (11 Dec)",
+      "2500D Log Z",
+      "Trend Fit (R)"
     ],
     "rows": [
       [
-        "Bitcoin",
-        "BTC-USD",
-        "$47,364.90",
-        "~-6.1% (1D)",
-        "-2.21 SD",
-        "Deep liquidity drag"
+        "WisdomTree USD FRN (TFRP.L)",
+        "UCITS ETF: Floating Treasury",
+        "4,810.5p",
+        "+3.54 SD",
+        "0.859"
       ],
       [
-        "US Treasuries 20y+",
-        "TLT",
-        "$81.55",
-        "+0.07 SD (1W)",
-        "-2.04 SD",
-        "Long-end duration stress"
+        "Rize Cybersecurity (CYBP.L)",
+        "UCITS ETF: Cyber & Privacy",
+        "1,079.4p",
+        "+3.12 SD",
+        "0.789"
       ],
       [
-        "Euro Govt 15-30y",
-        "IBGL.L",
-        "€129.79",
-        "+0.04 SD (1W)",
-        "-1.63 SD",
-        "Long-end duration stress"
+        "iShares US Biotech (BTEK.L)",
+        "UCITS ETF: Biotechnology",
+        "£8.50",
+        "+2.84 SD",
+        "0.833"
       ],
       [
-        "Ethereum",
-        "ETH-USD",
-        "$1,460.38",
-        "+0.04 SD (1W)",
-        "-1.60 SD",
-        "Crypto beta pullback"
+        "BlackRock Inc. & Growth (BRIG.L)",
+        "AIC IT: UK Equity Income",
+        "254.0p",
+        "+2.52 SD",
+        "0.869"
       ],
       [
-        "UK Index-Linked Gilts",
-        "INXG.L",
-        "£10.66",
-        "+0.07 SD (1W)",
-        "-1.49 SD",
-        "Real-rate sensitivity"
+        "EJF Investments (EJFI.L)",
+        "AIC IT: Structured Finance",
+        "150.0p",
+        "+2.52 SD (+0.60 wk)",
+        "-0.678"
       ],
       [
-        "iShares Core S&P 500 (GBP)",
-        "CSP1.L",
-        "59,564p",
-        "-2.16% (1W) / -0.97% (1D)",
-        "-1.04 SD",
-        "BUY + SWEEP IGL5"
+        "BioPharma Credit (BPCR.L)",
+        "AIC IT: Life Sciences Debt",
+        "$0.984",
+        "+2.24 SD",
+        "0.958"
       ],
       [
-        "iShares MSCI World (GBP)",
-        "SWDA.L",
-        "10,595p",
-        "-1.96% (1W) / -0.97% (1D)",
-        "+0.17% vs 40W SMA",
-        "5Y channel BELOW"
+        "Pershing Square Holdings (PSH.L)",
+        "AIC IT: North America",
+        "3,970.0p",
+        "-2.00 SD",
+        "0.959"
       ],
       [
-        "iShares UK Gilts 0-5y",
-        "IGL5.L",
-        "£5.71",
-        "+0.18% (1W) / 0.00% (1D)",
-        "+2.01 SD",
-        "Above +1.5 SD gate (Sweep)"
+        "Oakley Capital Inv. (OCI.L)",
+        "AIC IT: Private Equity",
+        "514.0p",
+        "-2.10 SD",
+        "0.956"
       ],
       [
-        "iShares Core FTSE 100 (GBP)",
-        "CUKX.L",
-        "22,540p",
-        "-0.97% (1W) / -0.94% (1D)",
-        "+2.21 SD",
-        "Stretched equity hold"
+        "HgCapital Trust (HGT.L)",
+        "AIC IT: Software Buyouts",
+        "357.5p",
+        "-2.86 SD",
+        "0.913"
       ]
     ]
   },
   "sections": [
     {
-      "heading": "One liquidity pipe connects Bitcoin, long bonds, and West Virginia data centres",
+      "heading": "The price of keeping cash at arm's length",
       "paragraphs": [
-        "At first glance, Thursday's sell-off looked like three separate accidents happening on different trading desks. In Washington, the Bureau of Labor Statistics reported that November consumer prices edged down 0.1 per cent from October on an 8.6 per cent slump in petrol, yet annual headline inflation held stubbornly at 3.7 per cent and core prices climbed to 2.9 per cent. Within hours, the S&P 500 sank 2.91 per cent to 7,046.57, the Nasdaq Composite lost 3.03 per cent, and the Dow Jones Industrial Average shed more than 1,300 points.",
-        "Behind that equity drop sat two sharper tremors at the speculative and credit-sensitive edges of global markets. Bitcoin plunged more than 6 per cent to $47,365, erasing its recent hold above $50,000 and dropping to -2.21 SD, the deepest valuation compression on SD Desk's cross-asset spectrum. Hours later, UK-based artificial intelligence cloud developer Nscale announced a temporary halt to construction at its 2,250-acre Monarch Compute Campus in Mason County, West Virginia, citing incomplete financing for a site anchored to a $45 billion six-year cloud agreement with Anthropic.",
-        "Those shocks share a single transmission belt. Twenty-four hours earlier, the Federal Reserve lifted its target rate by 25 basis points to a 4.00%-4.25% range and projected further tightening in 2027. When marginal dollar funding turns scarce and ten-year US Treasury yields push near 4.97% before settling around 4.92%, investors mark down every claim that relies on cheap external credit or distant cash flows. Long-duration US Treasuries, European thirty-year sovereigns, and non-yielding crypto tokens now sit crowded together at the bottom of the valuation table because they react first when the global liquidity tide goes out."
+        "Every big central bank week leaves its cleanest footprints not in headline equity indices, which can turn on two semiconductor stocks before lunch, but in the plumbing of collective funds. On Wednesday the Federal Reserve voted 12 to 0 to lift its federal funds target range by a quarter point to 4.00% to 4.25% and stunned bond desks by nudging its median end-2027 rate projection up from 4.1% to 4.6%. On Thursday morning the Bureau of Labor Statistics reported that annual US consumer price inflation held at 3.7% in November, as rising shelter and food bills offset an 8.6% monthly drop in petrol.",
+        "London woke on Friday to a different domestic worry. Official figures showed UK gross domestic product stalled at zero growth in October, missing expectations for a modest expansion and pulling the FTSE 100 down 0.79% to 10,790.9 as Brent crude slid toward $82.74 a barrel. Thirty-year UK gilt yields dropped to 5.516%, their lowest level since July, as traders trimmed bets on aggressive domestic tightening ahead of next week's Bank of England decision.",
+        "Across 2,731 Trading 212 exchange-traded funds and 241 Association of Investment Companies investment trusts, those cross-currents have produced one unmistakable sorting rule. Investors are paying a generous premium for vehicles that deliver cash immediately or reset their coupons alongside policy rates, while marking down any wrapper that asks shareholders to wait through multi-year private exits or volatile software valuations."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Money-market shelters and an ex-dividend mirage",
+      "paragraphs": [
+        "Look at the left-hand side of the fund tape and the winner of the tightening cycle is plain. Cash and money-market exchange-traded funds sit atop every non-leveraged category at a median of +1.02 SD across 33 trackers, comfortably ahead of multi-asset and factor funds. At the individual fund level, WisdomTree's USD Floating Rate Treasury Bond ETF leads the entire clean pack at 4,810.5p (+3.54 SD), extending a steady climb that has outpaced every sovereign duration play.",
+        "The attraction is mechanical rather than speculative. Floating-rate Treasury bills reset their coupons directly off short-term US rates while carrying virtually zero maturity risk, turning a hawkish Federal Reserve dot plot into an instant pay rise. By contrast, crypto exchange-traded products sit anchored at the foot of the sector rankings after Bitcoin's slide below $47,000, while broad European and global technology trackers trade well below their multi-year trend lines. Only two growth pockets have broken clear of that drag: cybersecurity trackers such as Rize Cybersecurity and US biotechnology funds such as iShares Nasdaq US Biotechnology, both supported by mandatory security spending and clinical milestones rather than cheap funding.",
+        "One prominent outlier in Friday's scanner calls for a closer look before anyone declares a credit crunch. Amundi's distributing EUR High Yield Corporate Bond ESG tracker plunged to the bottom of the ETF table this week, dropping more than two standard deviations in five sessions to €101.65. Yet the move had nothing to do with corporate defaults. The fund went ex-dividend on Tuesday 8 December for an annual payout of €4.67 per share. Stripping out that cash distribution, European junk credit has held together far better than long-dated government debt, though fixed-coupon spreads still struggle to compete with risk-free bills above 4%."
+      ],
+      "chart_id": "funds-sectors"
+    },
+    {
+      "heading": "Buyout trusts do deals while London marks down the wrapper",
+      "paragraphs": [
+        "If open-ended ETFs show investors crowding into immediate yield, London's closed-end investment trusts reveal the mirror image: deep impatience with illiquid, unquoted assets. Property trusts and listed private equity sit at the bottom of the AIC sector standings, dragged down by flagship portfolios whose underlying businesses continue to trade and transact at far healthier prices than their London shares suggest.",
+        "HgCapital Trust remains the sharpest case study. Shares in the software-focused buyout vehicle slid further this week to 357.5p (-2.86 SD), widening their discount around 30% below September's 539.1p net asset value. Yet on Wednesday Hg announced a $330m growth equity investment into Setpoint, an Austin-based artificial intelligence platform serving asset-backed finance, with the listed trust committing £18.2m through Hg Genesis. Public markets are effectively charging an upfront haircut both for enterprise software multiple risk and for the wait until exits turn into distributed cash.",
+        "The pattern repeats across the private equity peer group. Partners Group Private Equity trades deep below its historical path at €6.90 on the very day its Swiss parent announced January 2027 executive rotations elevating private credit chief Andrew Bellis alongside Yves Schneller. Oakley Capital Investments sits similarly bruised around 514p even as its board continues buying back shares for cancellation near 520p. Meanwhile, uranium trust Geiger Counter shows how leverage punishes thematic conviction when risk appetite fades: despite fresh management under Manulife CQS and long-term hyperscaler nuclear power contracts, structural gearing of 14% to 20% has magnified hedge fund de-grossing into a steep pullback."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Tenders, monthly dividends, and the sterling deploy signal",
+      "paragraphs": [
+        "Faced with stubborn discounts, trust boards that hand back cash or manufacture liquidity events are starting to separate from the pack. EJF Investments surged more than half a standard deviation this week to 150p after completing its 2026 Liquidity Option tender on Wednesday. By repurchasing 2.90 million shares, or 5% of issued capital, at a discount to its 177.0p net asset value alongside a 11.45p annual dividend target, the board delivered immediate accretion for remaining holders. BioPharma Credit sits near the top of the high-fit trust rankings for a related reason: its secured loans to life-sciences firms generate high contractual income paired with active discount control.",
+        "Traditional equity-income trusts enjoy the same tailwind without complex engineering. BlackRock Income & Growth, which cleared regulatory inside-information rules this month to resume buybacks ahead of full-year results, trades near the top of its ten-year path alongside North American Income Trust and Murray International. Even Pershing Square Holdings, stuck near a 35% discount to its $79.50 net asset value despite steady London repurchases, announced this week that it will move from quarterly payouts to a $2.00 annual monthly dividend starting in January.",
+        "Across the wider cross-asset spectrum, the same preference for short duration explains why front-end UK gilts sit stretched high (+2.11 SD) while twenty-year US Treasuries (-2.03 SD) and Bitcoin sit pinned near the floor. For a sterling systematic desk, however, that divergence has triggered a clear allocation shift. Unhedged S&P 500 accumulator CSP1 slipped below its long-run growth path (-1.04 SD) this week while short-dated UK gilts sit well above the +1.5 SD sweep gate, calling for regular contributions and parked gilt reserves to be deployed back into US equities while patience remains cheap."
       ],
       "chart_id": "cross-asset"
-    },
-    {
-      "heading": "Short-dated bills hold the high ground as sovereign duration stays pinned",
-      "paragraphs": [
-        "Across government bond markets, the penalty for owning duration has rarely looked cleaner. Front-end instruments continue to absorb higher policy rates without flinching: short-dated UK gilts in IGL5 sit near the top of their multi-year channel, while one-to-three-year US Treasury and Eurozone sovereign trackers remain comfortably positive. With Bank Rate anchored at 4.00% ahead of next week's Bank of England meeting and UK two-to-five-year gilt yields offering roughly 4.67% to 4.79%, cash-like paper is paying investors handsomely to wait.",
-        "Move out past seven years on the curve and the picture flips abruptly. Twenty-year-plus US Treasuries sit two standard deviations below their post-2010 trend, mirrored by deep discounts in Eurozone fifteen-to-thirty-year government bonds, medium-dated Treasuries, and UK index-linked gilts. Even inflation-protected paper has offered little shelter while long-end sterling yields cling near 5.60%, because sticky core inflation keeps pushing real discount rates upward rather than allowing central banks to ease.",
-        "The same preference for immediate cash over distant promises runs straight through the 2,731 non-leveraged exchange-traded funds tracked on Trading 212. Cash and money-market funds lead every sector category across the scanner, followed by multi-asset and defensive style sleeves. At the opposite pole, crypto exchange-traded products and technology wrappers are the only categories sitting in meaningful negative territory, confirming that fund flows are actively shortening duration across both fixed income and equities."
-      ],
-      "chart_id": "bond-curves"
-    },
-    {
-      "heading": "Credit discipline catches up with the mega-cap AI build-out",
-      "paragraphs": [
-        "Nscale's pause in West Virginia turned an abstract funding concern into a concrete equity catalyst. As debt-heavy neocloud operators delay public listings and search for bridge loans or supplier credit backstops, investors are questioning how smoothly private AI infrastructure pledges will convert into billed semiconductor revenue. Nvidia shares dropped 5.46% on Thursday to $125.57, compounded by a delayed quarterly 10-Q filing that flagged reasonably possible fines over US export-control compliance on shipments to a Taiwanese customer.",
-        "That drop left Nvidia trading 30.25% below its 21-month moving average with weekly momentum languishing at 9.0 in an explicit downtrend. It was hardly alone. AMD tumbled 6.94%, TSMC lost 5.03%, Alphabet fell 3.68%, Microsoft shed 3.56%, and JPMorgan Chase gave back 3.04%, expanding SD Desk's Top 20 pullback club to seven mega-caps beneath their 21-month lines while Meta Platforms clung just 0.25% above support.",
-        "Yet the sell-off still drew sharp distinctions between credit-dependent hype and near-term cash visibility. Broadcom climbed 1.99% to $322.66 against Thursday's broad rout, becoming the sole Top 20 constituent to flash an upward weekly momentum turn and earn an active deployment tag. Meanwhile, defensive compounders such as Apple, Eli Lilly, Visa, Berkshire Hathaway, and Walmart remain comfortably above their long-term averages, cushioning headline indices even as the median S&P 500 stock sits negative beneath the surface."
-      ],
-      "chart_id": "top20-sma"
-    },
-    {
-      "heading": "Why SWDA clings to support while sterling sweeps into the S&P 500",
-      "paragraphs": [
-        "Thursday's cross-currents have brought global passive benchmarks to a revealing inflection point for British investors. iShares Core MSCI World (SWDA) fell 0.97% on the day and 1.96% over the week to close at 10,595p, leaving the world equity tracker clinging by just 0.17% above its 40-week moving average of 10,576.85p. On SD Desk's five-year regression window, SWDA has already slipped into a negative regime, signalling that global market-cap beta is no longer gliding effortlessly above trend.",
-        "Look closer at the Core 5-ETF desk and an apparent currency paradox jumps out. In US dollars, the headline S&P 500 still sits above its post-2010 pace even after Thursday's 2.91% slide. Yet in sterling, unhedged S&P 500 tracker CSP1 has fallen to 59,564p, or -1.04 SD against its steep post-2010 GBP path, even after sterling eased roughly 1% toward $1.294 on the day, as months of mega-cap churn pulled US equity returns behind their historical slope.",
-        "At the exact same moment, short-dated UK gilts in IGL5 sit at +2.01 SD, clearing the +1.5 SD gilt gate with room to spare, while FTSE 100 tracker CUKX sits near the top of its historical band after months of bank, utility, and commodity leadership. With 22 calendar days left until the New Year trading session on Monday 4 January 2027, SD Desk's systematic rule executes a clear rotation: BUY CSP1 + SWEEP IGL5, exchanging rich front-end gilt reserves for discounted US large-cap compounding rather than chasing crowded London defensives."
-      ],
-      "chart_id": null
-    },
-    {
-      "heading": "Disciplined rebalancing beats guessing the bottom on speculative beta",
-      "paragraphs": [
-        "The difference between sweeping gilts into a broad S&P 500 index fund and trying to catch falling knives in crypto or individual chipmakers comes down to balance-sheet resilience and trend structure. Broad US large-cap equities generate deep internal cash flows across healthcare, payments, consumer staples, and profitable platforms, allowing a rules-based sterling buyer to accumulate weakness below trend without relying on marginal external credit.",
-        "Speculative liquidity barometers work in reverse. Bitcoin's slide below $48,000 and the stalled West Virginia data-centre build show what happens when assets depend on abundant wholesale funding and benign central banks. Until weekly momentum turns higher on bruised mega-caps and inflation gives Washington and London genuine room to pause, investors are better served respecting the liquidity message at the edge while letting systematic valuation rules redeploy parked cash into the core."
-      ],
-      "chart_id": null
     }
   ],
   "academic_box": {
-    "title": "What the research says: the global financial cycle and Bitcoin's macro turn",
+    "title": "Academic lens: shadow-bank rate pass-through and private equity liquidity discounts",
     "paragraphs": [
-      "Silvia Miranda-Agrippino and Hélène Rey's landmark study, U.S. Monetary Policy and the Global Financial Cycle (Review of Economic Studies, 2020, and NBER Working Paper No. 21722), explains why a single 25-basis-point Federal Reserve move ripples simultaneously through sovereign curves, leveraged infrastructure, and global equities. Analysing asset prices and cross-border capital flows worldwide, they demonstrate that one global factor explains a large share of risky-asset co-movement. When US monetary policy tightens, global financial intermediaries deleverage, credit spreads widen, and risk appetite contracts across borders regardless of local fundamentals.",
-      "Sören Karau's peer-reviewed study, Monetary policy and Bitcoin (Journal of International Money and Finance, Vol. 137, 2023, originally Deutsche Bundesbank Discussion Paper No. 41/2021), clarifies why crypto now sits at the sharpest end of that liquidity squeeze. Examining high-frequency responses around Federal Reserve and European Central Bank announcements, Karau documents a structural shift from late 2020 onward: as institutional participation deepened, Bitcoin stopped behaving like an insulated monetary hedge and began trading like a high-beta risk asset that sells off sharply when central bank tightening drains dollar liquidity."
+      "Two empirical studies explain why floating-rate ETFs soar while listed buyout trusts trade at thirty-point discounts in a tightening cycle. In **The Review of Financial Studies** (2020), Kairong Xiao documents a shadow-banking deposit channel: when central banks raise policy rates, yield-sensitive investors exit sluggish bank deposits and fixed-coupon assets for money-market and floating-rate vehicles that pass rate increases through immediately. That rapid transmission helps explain why cash trackers and WisdomTree's floating-rate Treasury ETF sit atop Trading 212's rankings after the Fed's December hike.",
+      "On the closed-end side, **Taylor D. Nadauld, Berk A. Sensoy, Keith Vorkink, and Michael S. Weisbach** examine proprietary secondary-market private equity trades in the **Journal of Financial Economics** (2019, and NBER Working Paper 22404). They find that secondary buyers acquire stakes at discounts to reported net asset value and outperform sellers by roughly five percentage points a year on a market-adjusted basis, earning an average public market equivalent of 1.023 versus 0.976. Because London's listed buyout trusts operate as a daily secondary market, discounts naturally widen whenever safe short-term yields raise the opportunity cost of waiting for illiquid realisations."
     ]
   },
   "charts": [
+    {
+      "id": "funds-sectors",
+      "file": "data/dispatches/charts/2026-12-11-05-funds-sectors.png",
+      "title": "Inside the fund tape: ETF sectors and London investment trusts",
+      "caption": "Median Z-scores by category across non-leveraged Trading 212 ETFs (left) alongside the most stretched and depressed established AIC investment trusts (right)."
+    },
     {
       "id": "cross-asset",
       "file": "data/dispatches/charts/2026-12-11-01-cross-asset.png",
       "title": "Cross-asset valuation spectrum",
       "caption": "Full-history weekly log-regression Z-scores across the core 5-ETF desk, sovereign bonds, commodities, and crypto."
-    },
-    {
-      "id": "bond-curves",
-      "file": "data/dispatches/charts/2026-12-11-03-bond-curves.png",
-      "title": "Sovereign bond duration curves",
-      "caption": "Duration-bucketed weekly log Z-scores across UK Gilts, US Treasuries, and Eurozone government bonds."
-    },
-    {
-      "id": "top20-sma",
-      "file": "data/dispatches/charts/2026-12-11-04-top20-sma.png",
-      "title": "Global Top 20 mega-caps vs 21-month moving average",
-      "caption": "Where the world's 20 largest listed companies trade relative to their 21-month SMA, alongside Weekly CTM momentum readings."
     }
   ],
   "sources": [
     {
-      "title": "Consumer Price Index Summary - November 2026",
-      "outlet": "U.S. Bureau of Labor Statistics",
-      "date": "10 Dec 2026",
-      "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
-    },
-    {
-      "title": "Federal Reserve issues FOMC statement (target range raised to 4.00%-4.25%)",
+      "title": "Federal Reserve issues FOMC statement (Target range raised to 4 to 4-1/4 percent)",
       "outlet": "Board of Governors of the Federal Reserve System",
       "date": "9 Dec 2026",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
     },
     {
-      "title": "Nscale's Anthropic data center on hold as Nvidia's austerity bites",
-      "outlet": "TechCrunch",
+      "title": "Consumer Price Index Summary, November 2026 (3.7% 12-month change)",
+      "outlet": "U.S. Bureau of Labor Statistics",
       "date": "10 Dec 2026",
-      "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/"
+      "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
     },
     {
-      "title": "Crypto Market Today, Dec. 10: Bitcoin Falls Back Below $50,000 as Macro Inflation Pressures Weigh",
-      "outlet": "The Motley Fool",
-      "date": "10 Dec 2026",
-      "url": "https://www.fool.com/investing/2026/12/10/crypto-market-today-dec-10-bitcoin-falls-back-belo/"
+      "title": "GDP monthly estimate, UK: October 2026 (0.0% monthly growth)",
+      "outlet": "Office for National Statistics",
+      "date": "11 Dec 2026",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026"
     },
     {
-      "title": "U.S. Monetary Policy and the Global Financial Cycle (Review of Economic Studies, Vol. 87, No. 6, NBER WP 21722)",
-      "outlet": "Silvia Miranda-Agrippino & Hélène Rey",
+      "title": "Hg announces an investment in Setpoint (HgCapital Trust £18.2m commitment)",
+      "outlet": "HgCapital Trust plc",
+      "date": "9 Dec 2026",
+      "url": "https://www.hgcapitaltrust.com/news-and-insights/news/hg-announces-an-investment-in-setpoint/"
+    },
+    {
+      "title": "Partners Group announces rotations to Executive Team and Partner promotions",
+      "outlet": "Partners Group",
+      "date": "11 Dec 2026",
+      "url": "https://www.partnersgroup.com/en/insights/news/partners-group-announces-rotations-to-executive-team-and-partner-promotions"
+    },
+    {
+      "title": "Results of 2026 Liquidity Option (2,904,397 shares repurchased)",
+      "outlet": "London Stock Exchange / EJF Investments Ltd",
+      "date": "Dec 2026",
+      "url": "https://www.londonstockexchange.com/news-exchange/EJFI/results-of-2026-liquidity-option-replacement/16773347"
+    },
+    {
+      "title": "Pershing Square Holdings, Ltd. Announces 2027 Monthly Dividend Schedule",
+      "outlet": "Pershing Square Holdings",
+      "date": "Dec 2026",
+      "url": "https://pershingsquareholdings.com/corporate/psh-dividend-information/"
+    },
+    {
+      "title": "Monetary Transmission through Shadow Banks (The Review of Financial Studies Vol. 33, No. 6, pp. 2379-2420)",
+      "outlet": "Kairong Xiao",
       "date": "2020",
-      "url": "https://doi.org/10.1093/restud/rdaa019"
+      "url": "https://academic.oup.com/rfs/article/33/6/2379/5582313"
     },
     {
-      "title": "Monetary policy and Bitcoin (Journal of International Money and Finance, Vol. 137, Bundesbank DP 41/2021)",
-      "outlet": "Sören Karau",
-      "date": "2023",
-      "url": "https://doi.org/10.1016/j.jimonfin.2023.102880"
+      "title": "The Liquidity Cost of Private Equity Investments: Evidence from Secondary Market Transactions (Journal of Financial Economics Vol. 132, No. 3, pp. 158-181)",
+      "outlet": "Taylor D. Nadauld, Berk A. Sensoy, Keith Vorkink & Michael S. Weisbach",
+      "date": "2019",
+      "url": "https://doi.org/10.1016/j.jfineco.2018.11.007"
     }
   ],
-  "word_count": 1323,
+  "word_count": 1283,
   "read_time_min": 6,
-  "published_at": "2026-12-11T08:00:56Z"
+  "published_at": "2026-12-11T22:49:28Z"
 }

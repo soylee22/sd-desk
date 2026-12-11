@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-11T08:00:57Z",
+  "updated_at": "2026-12-11T22:49:28Z",
   "count": 8,
   "latest": "2026-12-11",
   "editions": [
     {
       "date": "2026-12-11",
-      "beat": "core-liquidity",
-      "kicker": "LIQUIDITY & CORE ALLOCATION",
-      "title": "When liquidity drains, Bitcoin, long bonds, and AI credit crack together",
-      "standfirst": "Thursday's inflation report left annual US price growth stuck at 3.7 per cent the day after a hawkish Federal Reserve hike, knocking Bitcoin back below $48,000 and dragging global equities toward key technical support. For sterling investors, the pullback has pushed unhedged US large-cap exposure cheap enough against its long-term path to sweep short-dated gilt reserves back into Wall Street.",
+      "beat": "funds-trusts",
+      "kicker": "LONDON TRUSTS & ETFS",
+      "title": "Cash ETFs rule while London private equity trusts pay for patience",
+      "standfirst": "A hawkish Federal Reserve hike and sticky US inflation have pushed money-market and floating-rate funds to the top of Europe's ETF rankings. Across London's closed-end investment trusts, shareholders are demanding steeper discounts from locked-up buyout and property vehicles even as boards fight back with tender offers and monthly payouts.",
       "desk_action": "BUY CSP1 + SWEEP IGL5",
       "desk_tone": "deploy",
       "read_time_min": 6,
-      "word_count": 1323,
-      "published_at": "2026-12-11T08:00:56Z",
+      "word_count": 1283,
+      "published_at": "2026-12-11T22:49:28Z",
       "file": "data/dispatches/2026-12-11.json"
     },
     {
