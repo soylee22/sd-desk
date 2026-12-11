@@ -31790,17 +31790,6 @@
   "t212": "UCRPd_EQ"
  },
  {
-  "ticker": "UEDA.SW",
-  "alt": "",
-  "name": "iShares USD UltraShort Bond ESG SRI (Acc)",
-  "kind": "ETF",
-  "sector": "Cash / money market",
-  "detail": "",
-  "currency": "USD",
-  "isin": "IE0005QL4147",
-  "t212": "UEDAs_EQ"
- },
- {
   "ticker": "UEEF.DE",
   "alt": "",
   "name": "iShares USD High Yield Corp Bond ESG (Acc)",
@@ -36190,15 +36179,15 @@
   "t212": "WTNRl_EQ"
  },
  {
-  "ticker": "WTPM.DE",
+  "ticker": "WTPG.L",
   "alt": "",
   "name": "WisdomTree Gold and Precious Metals (Acc)",
   "kind": "ETF",
   "sector": "Commodity",
   "detail": "",
-  "currency": "EUR",
+  "currency": "GBX",
   "isin": "IE0000RZCP41",
-  "t212": "WTPMd_EQ"
+  "t212": "WTPGl_EQ"
  },
  {
   "ticker": "WTWE.DE",
