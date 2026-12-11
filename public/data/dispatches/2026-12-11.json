@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-11",
+  "beat": "core-liquidity",
+  "kicker": "LIQUIDITY & CORE ALLOCATION",
+  "title": "When liquidity drains, Bitcoin, long bonds, and AI credit crack together",
+  "standfirst": "Thursday's inflation report left annual US price growth stuck at 3.7 per cent the day after a hawkish Federal Reserve hike, knocking Bitcoin back below $48,000 and dragging global equities toward key technical support. For sterling investors, the pullback has pushed unhedged US large-cap exposure cheap enough against its long-term path to sweep short-dated gilt reserves back into Wall Street.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-10 (21:31 UTC) · Global Macro & Scanners 2026-12-10 (22:32 UTC)",
+  "summary_points": [
+    "**Liquidity pressure hits the market's outer edge:** Bitcoin tumbled more than 6 per cent on Thursday to $47,365, anchoring the bottom of SD Desk's cross-asset spectrum alongside long-dated US Treasuries and Eurozone sovereigns after sticky 3.7 per cent annual US CPI reinforced the Federal Reserve's hawkish 4.00%-4.25% rate stance.",
+    "**AI infrastructure feels the credit squeeze:** UK-based, Nvidia-backed data-centre developer Nscale paused construction on its West Virginia Monarch Compute Campus for Anthropic over incomplete financing, compounding a 5.46% drop in Nvidia shares and leaving seven of the global Top 20 beneath their 21-month moving averages.",
+    "**MSCI World clings to trend while sterling triggers a sweep:** iShares Core MSCI World (SWDA) fell 0.97% to 10,595p, just 0.17% above its 40-week average, while S&P 500 tracker CSP1 slipped 2.16% on the week into negative territory to trigger a full sweep out of rich front-end UK gilts.",
+    "**Short duration stays cushioned:** Cash and money-market ETFs lead all 2,731 Trading 212 exchange-traded funds while front-end UK gilts sit near the top of their multi-year range, even as twenty-year Treasuries and UK linkers absorb the brunt of higher real rates."
+  ],
+  "key_table": {
+    "title": "Cross-asset liquidity dashboard: core desk, sovereign curves, and crypto (10 December 2026)",
+    "headers": [
+      "Instrument",
+      "Ticker",
+      "Close",
+      "1W / 1D Move",
+      "Log Z-Score",
+      "Desk Signal"
+    ],
+    "rows": [
+      [
+        "Bitcoin",
+        "BTC-USD",
+        "$47,364.90",
+        "~-6.1% (1D)",
+        "-2.21 SD",
+        "Deep liquidity drag"
+      ],
+      [
+        "US Treasuries 20y+",
+        "TLT",
+        "$81.55",
+        "+0.07 SD (1W)",
+        "-2.04 SD",
+        "Long-end duration stress"
+      ],
+      [
+        "Euro Govt 15-30y",
+        "IBGL.L",
+        "€129.79",
+        "+0.04 SD (1W)",
+        "-1.63 SD",
+        "Long-end duration stress"
+      ],
+      [
+        "Ethereum",
+        "ETH-USD",
+        "$1,460.38",
+        "+0.04 SD (1W)",
+        "-1.60 SD",
+        "Crypto beta pullback"
+      ],
+      [
+        "UK Index-Linked Gilts",
+        "INXG.L",
+        "£10.66",
+        "+0.07 SD (1W)",
+        "-1.49 SD",
+        "Real-rate sensitivity"
+      ],
+      [
+        "iShares Core S&P 500 (GBP)",
+        "CSP1.L",
+        "59,564p",
+        "-2.16% (1W) / -0.97% (1D)",
+        "-1.04 SD",
+        "BUY + SWEEP IGL5"
+      ],
+      [
+        "iShares MSCI World (GBP)",
+        "SWDA.L",
+        "10,595p",
+        "-1.96% (1W) / -0.97% (1D)",
+        "+0.17% vs 40W SMA",
+        "5Y channel BELOW"
+      ],
+      [
+        "iShares UK Gilts 0-5y",
+        "IGL5.L",
+        "£5.71",
+        "+0.18% (1W) / 0.00% (1D)",
+        "+2.01 SD",
+        "Above +1.5 SD gate (Sweep)"
+      ],
+      [
+        "iShares Core FTSE 100 (GBP)",
+        "CUKX.L",
+        "22,540p",
+        "-0.97% (1W) / -0.94% (1D)",
+        "+2.21 SD",
+        "Stretched equity hold"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "One liquidity pipe connects Bitcoin, long bonds, and West Virginia data centres",
+      "paragraphs": [
+        "At first glance, Thursday's sell-off looked like three separate accidents happening on different trading desks. In Washington, the Bureau of Labor Statistics reported that November consumer prices edged down 0.1 per cent from October on an 8.6 per cent slump in petrol, yet annual headline inflation held stubbornly at 3.7 per cent and core prices climbed to 2.9 per cent. Within hours, the S&P 500 sank 2.91 per cent to 7,046.57, the Nasdaq Composite lost 3.03 per cent, and the Dow Jones Industrial Average shed more than 1,300 points.",
+        "Behind that equity drop sat two sharper tremors at the speculative and credit-sensitive edges of global markets. Bitcoin plunged more than 6 per cent to $47,365, erasing its recent hold above $50,000 and dropping to -2.21 SD, the deepest valuation compression on SD Desk's cross-asset spectrum. Hours later, UK-based artificial intelligence cloud developer Nscale announced a temporary halt to construction at its 2,250-acre Monarch Compute Campus in Mason County, West Virginia, citing incomplete financing for a site anchored to a $45 billion six-year cloud agreement with Anthropic.",
+        "Those shocks share a single transmission belt. Twenty-four hours earlier, the Federal Reserve lifted its target rate by 25 basis points to a 4.00%-4.25% range and projected further tightening in 2027. When marginal dollar funding turns scarce and ten-year US Treasury yields push near 4.97% before settling around 4.92%, investors mark down every claim that relies on cheap external credit or distant cash flows. Long-duration US Treasuries, European thirty-year sovereigns, and non-yielding crypto tokens now sit crowded together at the bottom of the valuation table because they react first when the global liquidity tide goes out."
+      ],
+      "chart_id": "cross-asset"
+    },
+    {
+      "heading": "Short-dated bills hold the high ground as sovereign duration stays pinned",
+      "paragraphs": [
+        "Across government bond markets, the penalty for owning duration has rarely looked cleaner. Front-end instruments continue to absorb higher policy rates without flinching: short-dated UK gilts in IGL5 sit near the top of their multi-year channel, while one-to-three-year US Treasury and Eurozone sovereign trackers remain comfortably positive. With Bank Rate anchored at 4.00% ahead of next week's Bank of England meeting and UK two-to-five-year gilt yields offering roughly 4.67% to 4.79%, cash-like paper is paying investors handsomely to wait.",
+        "Move out past seven years on the curve and the picture flips abruptly. Twenty-year-plus US Treasuries sit two standard deviations below their post-2010 trend, mirrored by deep discounts in Eurozone fifteen-to-thirty-year government bonds, medium-dated Treasuries, and UK index-linked gilts. Even inflation-protected paper has offered little shelter while long-end sterling yields cling near 5.60%, because sticky core inflation keeps pushing real discount rates upward rather than allowing central banks to ease.",
+        "The same preference for immediate cash over distant promises runs straight through the 2,731 non-leveraged exchange-traded funds tracked on Trading 212. Cash and money-market funds lead every sector category across the scanner, followed by multi-asset and defensive style sleeves. At the opposite pole, crypto exchange-traded products and technology wrappers are the only categories sitting in meaningful negative territory, confirming that fund flows are actively shortening duration across both fixed income and equities."
+      ],
+      "chart_id": "bond-curves"
+    },
+    {
+      "heading": "Credit discipline catches up with the mega-cap AI build-out",
+      "paragraphs": [
+        "Nscale's pause in West Virginia turned an abstract funding concern into a concrete equity catalyst. As debt-heavy neocloud operators delay public listings and search for bridge loans or supplier credit backstops, investors are questioning how smoothly private AI infrastructure pledges will convert into billed semiconductor revenue. Nvidia shares dropped 5.46% on Thursday to $125.57, compounded by a delayed quarterly 10-Q filing that flagged reasonably possible fines over US export-control compliance on shipments to a Taiwanese customer.",
+        "That drop left Nvidia trading 30.25% below its 21-month moving average with weekly momentum languishing at 9.0 in an explicit downtrend. It was hardly alone. AMD tumbled 6.94%, TSMC lost 5.03%, Alphabet fell 3.68%, Microsoft shed 3.56%, and JPMorgan Chase gave back 3.04%, expanding SD Desk's Top 20 pullback club to seven mega-caps beneath their 21-month lines while Meta Platforms clung just 0.25% above support.",
+        "Yet the sell-off still drew sharp distinctions between credit-dependent hype and near-term cash visibility. Broadcom climbed 1.99% to $322.66 against Thursday's broad rout, becoming the sole Top 20 constituent to flash an upward weekly momentum turn and earn an active deployment tag. Meanwhile, defensive compounders such as Apple, Eli Lilly, Visa, Berkshire Hathaway, and Walmart remain comfortably above their long-term averages, cushioning headline indices even as the median S&P 500 stock sits negative beneath the surface."
+      ],
+      "chart_id": "top20-sma"
+    },
+    {
+      "heading": "Why SWDA clings to support while sterling sweeps into the S&P 500",
+      "paragraphs": [
+        "Thursday's cross-currents have brought global passive benchmarks to a revealing inflection point for British investors. iShares Core MSCI World (SWDA) fell 0.97% on the day and 1.96% over the week to close at 10,595p, leaving the world equity tracker clinging by just 0.17% above its 40-week moving average of 10,576.85p. On SD Desk's five-year regression window, SWDA has already slipped into a negative regime, signalling that global market-cap beta is no longer gliding effortlessly above trend.",
+        "Look closer at the Core 5-ETF desk and an apparent currency paradox jumps out. In US dollars, the headline S&P 500 still sits above its post-2010 pace even after Thursday's 2.91% slide. Yet in sterling, unhedged S&P 500 tracker CSP1 has fallen to 59,564p, or -1.04 SD against its steep post-2010 GBP path, even after sterling eased roughly 1% toward $1.294 on the day, as months of mega-cap churn pulled US equity returns behind their historical slope.",
+        "At the exact same moment, short-dated UK gilts in IGL5 sit at +2.01 SD, clearing the +1.5 SD gilt gate with room to spare, while FTSE 100 tracker CUKX sits near the top of its historical band after months of bank, utility, and commodity leadership. With 22 calendar days left until the New Year trading session on Monday 4 January 2027, SD Desk's systematic rule executes a clear rotation: BUY CSP1 + SWEEP IGL5, exchanging rich front-end gilt reserves for discounted US large-cap compounding rather than chasing crowded London defensives."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Disciplined rebalancing beats guessing the bottom on speculative beta",
+      "paragraphs": [
+        "The difference between sweeping gilts into a broad S&P 500 index fund and trying to catch falling knives in crypto or individual chipmakers comes down to balance-sheet resilience and trend structure. Broad US large-cap equities generate deep internal cash flows across healthcare, payments, consumer staples, and profitable platforms, allowing a rules-based sterling buyer to accumulate weakness below trend without relying on marginal external credit.",
+        "Speculative liquidity barometers work in reverse. Bitcoin's slide below $48,000 and the stalled West Virginia data-centre build show what happens when assets depend on abundant wholesale funding and benign central banks. Until weekly momentum turns higher on bruised mega-caps and inflation gives Washington and London genuine room to pause, investors are better served respecting the liquidity message at the edge while letting systematic valuation rules redeploy parked cash into the core."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "What the research says: the global financial cycle and Bitcoin's macro turn",
+    "paragraphs": [
+      "Silvia Miranda-Agrippino and Hélène Rey's landmark study, U.S. Monetary Policy and the Global Financial Cycle (Review of Economic Studies, 2020, and NBER Working Paper No. 21722), explains why a single 25-basis-point Federal Reserve move ripples simultaneously through sovereign curves, leveraged infrastructure, and global equities. Analysing asset prices and cross-border capital flows worldwide, they demonstrate that one global factor explains a large share of risky-asset co-movement. When US monetary policy tightens, global financial intermediaries deleverage, credit spreads widen, and risk appetite contracts across borders regardless of local fundamentals.",
+      "Sören Karau's peer-reviewed study, Monetary policy and Bitcoin (Journal of International Money and Finance, Vol. 137, 2023, originally Deutsche Bundesbank Discussion Paper No. 41/2021), clarifies why crypto now sits at the sharpest end of that liquidity squeeze. Examining high-frequency responses around Federal Reserve and European Central Bank announcements, Karau documents a structural shift from late 2020 onward: as institutional participation deepened, Bitcoin stopped behaving like an insulated monetary hedge and began trading like a high-beta risk asset that sells off sharply when central bank tightening drains dollar liquidity."
+    ]
+  },
+  "charts": [
+    {
+      "id": "cross-asset",
+      "file": "data/dispatches/charts/2026-12-11-01-cross-asset.png",
+      "title": "Cross-asset valuation spectrum",
+      "caption": "Full-history weekly log-regression Z-scores across the core 5-ETF desk, sovereign bonds, commodities, and crypto."
+    },
+    {
+      "id": "bond-curves",
+      "file": "data/dispatches/charts/2026-12-11-03-bond-curves.png",
+      "title": "Sovereign bond duration curves",
+      "caption": "Duration-bucketed weekly log Z-scores across UK Gilts, US Treasuries, and Eurozone government bonds."
+    },
+    {
+      "id": "top20-sma",
+      "file": "data/dispatches/charts/2026-12-11-04-top20-sma.png",
+      "title": "Global Top 20 mega-caps vs 21-month moving average",
+      "caption": "Where the world's 20 largest listed companies trade relative to their 21-month SMA, alongside Weekly CTM momentum readings."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consumer Price Index Summary - November 2026",
+      "outlet": "U.S. Bureau of Labor Statistics",
+      "date": "10 Dec 2026",
+      "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    },
+    {
+      "title": "Federal Reserve issues FOMC statement (target range raised to 4.00%-4.25%)",
+      "outlet": "Board of Governors of the Federal Reserve System",
+      "date": "9 Dec 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+      "title": "Nscale's Anthropic data center on hold as Nvidia's austerity bites",
+      "outlet": "TechCrunch",
+      "date": "10 Dec 2026",
+      "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/"
+    },
+    {
+      "title": "Crypto Market Today, Dec. 10: Bitcoin Falls Back Below $50,000 as Macro Inflation Pressures Weigh",
+      "outlet": "The Motley Fool",
+      "date": "10 Dec 2026",
+      "url": "https://www.fool.com/investing/2026/12/10/crypto-market-today-dec-10-bitcoin-falls-back-belo/"
+    },
+    {
+      "title": "U.S. Monetary Policy and the Global Financial Cycle (Review of Economic Studies, Vol. 87, No. 6, NBER WP 21722)",
+      "outlet": "Silvia Miranda-Agrippino & Hélène Rey",
+      "date": "2020",
+      "url": "https://doi.org/10.1093/restud/rdaa019"
+    },
+    {
+      "title": "Monetary policy and Bitcoin (Journal of International Money and Finance, Vol. 137, Bundesbank DP 41/2021)",
+      "outlet": "Sören Karau",
+      "date": "2023",
+      "url": "https://doi.org/10.1016/j.jimonfin.2023.102880"
+    }
+  ],
+  "word_count": 1323,
+  "read_time_min": 6,
+  "published_at": "2026-12-11T08:00:56Z"
+}

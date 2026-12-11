@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-09T23:12:06Z",
-  "count": 7,
-  "latest": "2026-12-09",
+  "updated_at": "2026-12-11T08:00:57Z",
+  "count": 8,
+  "latest": "2026-12-11",
   "editions": [
+    {
+      "date": "2026-12-11",
+      "beat": "core-liquidity",
+      "kicker": "LIQUIDITY & CORE ALLOCATION",
+      "title": "When liquidity drains, Bitcoin, long bonds, and AI credit crack together",
+      "standfirst": "Thursday's inflation report left annual US price growth stuck at 3.7 per cent the day after a hawkish Federal Reserve hike, knocking Bitcoin back below $48,000 and dragging global equities toward key technical support. For sterling investors, the pullback has pushed unhedged US large-cap exposure cheap enough against its long-term path to sweep short-dated gilt reserves back into Wall Street.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 6,
+      "word_count": 1323,
+      "published_at": "2026-12-11T08:00:56Z",
+      "file": "data/dispatches/2026-12-11.json"
+    },
     {
       "date": "2026-12-09",
       "beat": "top20-rotation",
