@@ -569,7 +569,7 @@
     }
   }
 
-  const GLOBAL_VIEWS = ["countries", "macro", "scanner", "top20", "returns", "dispatch"];
+  const GLOBAL_VIEWS = ["countries", "macro", "scanner", "top20", "returns", "dispatch", "valuation"];
 
   function switchView(viewName, extraArg) {
     state.view = viewName;
@@ -585,6 +585,7 @@
       else if (viewName === "top20" && window.SDTop20) window.SDTop20.activate(false, extraArg || null);
       else if (viewName === "dispatch" && window.SDDispatch) window.SDDispatch.activate(extraArg || null);
       else if (viewName === "returns" && window.SDReturns) window.SDReturns.activate();
+      else if (viewName === "valuation" && window.SDValuation) window.SDValuation.activate();
       else if (viewName === "portfolio") {
         if (!state.t212) syncT212(false);
         else renderPortfolio();

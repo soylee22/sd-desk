@@ -115,6 +115,10 @@ jobs:
           print("validation OK")
           PY
 
+      - name: Refresh valuation data (Siblis P/E, Bank of England gilt yields, FTSE 250 bottom-up)
+        continue-on-error: true
+        run: python fetch_valuation.py
+
       - name: Verify frontend JavaScript syntax
         run: |
           for f in public/*.js; do
@@ -127,6 +131,7 @@ jobs:
           git config user.name "soylee22"
           git config user.email "leeslater1992@gmail.com"
           git add public/data/global_macro.json public/data/global_stocks.json public/data/global_status.json
+          git add public/data/valuation.json 2>/dev/null || true
           git add public/data/global_funds.json universes/t212_etfs.json universes/uk_investment_trusts.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Global radar data unchanged"

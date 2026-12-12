@@ -48,6 +48,7 @@
         <button class="tv-tool-btn" data-view="portfolio">Portfolio</button>
         <button class="tv-tool-btn" data-view="swda">SWDA Signals</button>
         <button class="tv-tool-btn" data-view="reading">Reading</button>
+        <button class="tv-tool-btn" data-view="valuation">Valuation</button>
 
         <span class="tv-sep"></span>
 
@@ -105,6 +106,9 @@
       </button>
       <button class="tv-rail-btn" data-view="reading" title="Sleeve Reading: trust annual and half-year reports">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1V5z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1V5z"/></svg>
+      </button>
+      <button class="tv-rail-btn" data-view="valuation" title="Valuation: each sleeve's P/E or yield against its own history">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7h6l-3-7z"/><path d="M19 7l-3 7h6l-3-7z"/><path d="M8 21h8"/></svg>
       </button>
       <button class="tv-rail-btn" data-view="dispatch" title="Daily Macro Dispatch">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/><path d="M19 8h1a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3"/><line x1="8" y1="9" x2="15" y2="9"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
@@ -716,6 +720,50 @@
         </section>
 
         <!-- VIEW 10: DAILY MACRO DISPATCH (FT-STYLE LONG-FORM ARCHIVE) -->
+        <!-- VIEW: VALUATION (forward P/E, trailing P/E and gilt yield against each sleeve's own history) -->
+        <section class="view-panel" id="view-valuation">
+          <div class="tv-subbar">
+            <div class="tv-subbar-group">
+              <span style="color:var(--tv-white);font-weight:700;letter-spacing:0.03em;">VALUATION</span>
+              <span class="tv-sep"></span>
+              <button class="tv-tool-btn active" data-vl-sc="z" title="Standard deviations from each sleeve's own average">SD</button>
+              <button class="tv-tool-btn" data-vl-sc="lvl" title="Raw P/E (gilts drop out of the chart)">P/E</button>
+              <span class="tv-sep"></span>
+              <span class="vl-lbl">Average</span>
+              <button class="tv-tool-btn active" data-vl-av="2006">Since 2006</button>
+              <button class="tv-tool-btn" data-vl-av="all">Full</button>
+              <button class="tv-tool-btn" data-vl-av="10y">10Y</button>
+              <button class="tv-tool-btn" data-vl-av="5y">5Y</button>
+              <span class="tv-sep"></span>
+              <span class="vl-lbl">Chart</span>
+              <button class="tv-tool-btn" data-vl-rg="all">All</button>
+              <button class="tv-tool-btn active" data-vl-rg="2006">2006 on</button>
+              <button class="tv-tool-btn" data-vl-rg="10">10Y</button>
+            </div>
+            <div class="tv-subbar-group">
+              <span class="tv-asof" id="vlAsof"></span>
+            </div>
+          </div>
+          <div class="rt-note" id="vlNote">Negative means cheaper than its own average. For gilts the sign is flipped: a high yield is a cheap price.</div>
+          <div class="vl-cards" id="vlCards"></div>
+          <div class="vl-chart-card">
+            <div class="gv-chips vl-chips" id="vlChips"></div>
+            <div class="vl-chart-wrap"><svg id="vlChart" class="vl-chart"></svg><div class="vl-tip" id="vlTip"></div></div>
+          </div>
+          <div class="vl-split">
+            <div class="vl-card">
+              <div class="vl-h">Standard deviations from average, by window</div>
+              <table class="tv-table vl-table" id="vlZtbl"></table>
+            </div>
+            <div class="vl-card">
+              <div class="vl-h">Shares against gilts: earnings yield minus the 5-year gilt yield</div>
+              <table class="tv-table vl-table" id="vlGap"></table>
+              <div class="vl-small">Earnings yield = 100 / P/E. A smaller gap than usual means shares pay less extra over gilts than usual.</div>
+            </div>
+          </div>
+          <div class="vl-card vl-src" id="vlSrc"></div>
+        </section>
+
         <!-- VIEW: SLEEVE READING (trust reports per region, links checked 8 Dec 2026) -->
         <section class="view-panel" id="view-reading">
           <div class="tv-subbar">
@@ -994,6 +1042,7 @@
   <script src="./swda-view.js"></script>
   <script src="./top20-view.js"></script>
   <script src="./returns-view.js"></script>
+  <script src="./valuation-view.js"></script>
   <script src="./dispatch-view.js"></script>
   <script src="./app.js"></script>
   <script src="./data-status.js"></script>

@@ -13,7 +13,7 @@
     },
     {
       key: "radar", wf: "global-radar", label: "Global radar",
-      covers: "Countries · Macro · Scanner",
+      covers: "Countries · Macro · Scanner · Valuation",
       note: "Runs after the US close.",
     },
     {
