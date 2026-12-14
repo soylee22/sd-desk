@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+from ctm import last_ctm
 from fetch_data import _clean_spikes, _extract_ohlcv, welford_ols
 
 ROOT = Path(__file__).resolve().parent
@@ -114,6 +115,7 @@ STOCK_FIELDS = [
     "ticker", "name", "index", "sector", "currency", "close",
     "d2500_log", "d2500_lin", "max_log", "max_lin",
     "cross", "w0", "w1", "px",
+    "ctm_d", "ctm_w", "ctm_m",
 ]
 
 
@@ -364,6 +366,9 @@ def repair_breaks(df: pd.DataFrame, fx: pd.DataFrame | None, ccy: str = "") -> t
     after = br[::-1].cumprod()[::-1].shift(-1).fillna(1.0)
     out = df.copy()
     out["close"] = c * after
+    for col in ("high", "low"):
+        if col in out.columns:
+            out[col] = out[col].astype(float) * after
     return out, n
 
 
@@ -413,6 +418,7 @@ def build_instrument(meta: dict[str, Any], min_weekly: int) -> dict[str, Any] | 
     entry["weekly"] = pack_series(df_w)
     entry["daily_2500"] = pack_series(df_d2500) if len(df_d2500) >= MIN_DAILY_BARS else {"t0": "", "dt": [], "c": []}
     entry["stats"] = stats
+    entry["ctm"] = last_ctm(df_d)
     return entry
 
 
@@ -670,10 +676,11 @@ def scan_universe(universe: list[dict[str, Any]], prior_z: dict[str, float],
         counts[meta["index"]] = counts.get(meta["index"], 0) + 1
 
         meta["asof"] = df_d.index[-1].strftime("%Y-%m-%d")
+        ctm = last_ctm(df_d)
         rows.append([
             ticker, meta["name"], meta["index"], meta["sector"], meta["currency"], close,
             stat_tuple(b_dlog), stat_tuple(b_dlin), stat_tuple(b_mlog), stat_tuple(b_mlin),
-            cross, w0, w1, px,
+            cross, w0, w1, px, ctm["d"], ctm["w"], ctm["m"],
         ] + [meta.get(f, "") for f in extra_fields])
         if cross:
             crossings.append({

@@ -100,6 +100,13 @@ def _extract_ohlcv(raw: pd.DataFrame) -> pd.DataFrame:
         close = raw["Close"]
         vol = raw["Volume"] if "Volume" in raw.columns else pd.Series(0, index=close.index)
     df = pd.DataFrame({"close": pd.to_numeric(close, errors="coerce"), "volume": pd.to_numeric(vol, errors="coerce").fillna(0.0)})
+    # High and low feed the Chande Trend Meter (ctm.py). Missing columns fall back to close.
+    for col in ("High", "Low"):
+        if col in raw.columns.get_level_values(0):
+            s = raw[col].iloc[:, 0] if isinstance(raw.columns, pd.MultiIndex) else raw[col]
+            df[col.lower()] = pd.to_numeric(s, errors="coerce")
+        else:
+            df[col.lower()] = df["close"]
     df.index = pd.to_datetime(df.index).tz_localize(None)
     df = df[df["close"].notna() & (df["close"] > 0)].sort_index()
     df = df[~df.index.duplicated(keep="last")]

@@ -66,10 +66,10 @@
 
   function ctmColor(v) {
     if (v == null) return "#707070";
-    if (v >= 80) return "#089981";
-    if (v >= 60) return "#22c55e";
-    if (v >= 45) return "#eab308";
-    if (v >= 20) return "#f59e0b";
+    if (v >= 90) return "#10d070";
+    if (v >= 80) return "#22c55e";
+    if (v >= 60) return "#86efac";
+    if (v >= 20) return "#c99a2e";
     return "#f23645";
   }
 

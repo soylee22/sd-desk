@@ -1798,3 +1798,11 @@ body.sd-modal-lock { overflow: hidden; }
 .vl-src b { color: var(--tv-muted); }
 .vl-bad { color: var(--tv-red); }
 @media (max-width: 760px) { .vl-chart { height: 300px; } .vl-split { grid-template-columns: 1fr; } }
+
+/* Chande Trend Meter cells (StockCharts zones) */
+.ctm-tag { font-variant-numeric: tabular-nums; font-weight: 600; }
+.ctm-vs { color: #10d070; }
+.ctm-s { color: #22c55e; }
+.ctm-w { color: #86efac; }
+.ctm-f { color: #c99a2e; }
+.ctm-d { color: #f23645; }

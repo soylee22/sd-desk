@@ -88,6 +88,23 @@
     return "z-hot";
   }
 
+  /* Chande Trend Meter (rebuilt, ctm.py). StockCharts zones: 90+ very strong up,
+     80-90 strong up, 60-80 weak up, 20-60 flat or weak down, under 20 strong down. */
+  function ctmCls(v) {
+    if (v == null || !Number.isFinite(v)) return "";
+    if (v >= 90) return "ctm-vs";
+    if (v >= 80) return "ctm-s";
+    if (v >= 60) return "ctm-w";
+    if (v >= 20) return "ctm-f";
+    return "ctm-d";
+  }
+  function ctmCell(v, tf) {
+    if (v == null || !Number.isFinite(v)) return `<td class="num-r" style="color:var(--tv-dim)" title="Needs 101 ${tf} bars">-</td>`;
+    return `<td class="num-r ctm-tag ${ctmCls(v)}">${v.toFixed(1)}</td>`;
+  }
+  const CTM_TIP = { d: "daily", w: "weekly", m: "monthly" };
+  const ctmCells = (obj) => ["d", "w", "m"].map((k) => ctmCell(obj ? obj[k] : null, CTM_TIP[k])).join("");
+
   function zFill(z) {
     if (z == null || !Number.isFinite(z)) return UNMAPPED_FILL;
     for (let i = 0; i < Z_SCALE.length; i++) {
@@ -331,11 +348,15 @@
     { key: "r", label: "R", num: true },
     { key: "trend_pct", label: "Trend / yr", num: true },
     { key: "to_mean_1y_pct", label: "To +1Y Mean", num: true },
+    { key: "ctm_d", label: "CTM D", num: true, tip: "Chande Trend Meter on daily bars" },
+    { key: "ctm_w", label: "CTM W", num: true, tip: "Chande Trend Meter on weekly bars" },
+    { key: "ctm_m", label: "CTM M", num: true, tip: "Chande Trend Meter on monthly bars (needs about 8.5 years)" },
   ];
 
   function ctrySortValue(entry, key) {
     if (key === "country" || key === "name" || key === "group") return entry.row[key];
     if (key === "close") return entry.row.close;
+    if (key.startsWith("ctm_")) return entry.row.ctm ? entry.row.ctm[key.slice(4)] : null;
     return entry.st ? entry.st[key] : null;
   }
 
@@ -346,7 +367,7 @@
     head.innerHTML = CTRY_COLS.map((c) => {
       const label = c.key === "dz" ? `${barWord(state.ctry)} ΔZ` : c.label;
       const sorted = c.key === state.ctry.sort ? (state.ctry.dir > 0 ? " sorted-asc" : " sorted-desc") : "";
-      return `<th class="${c.num ? "num-r" : ""}${sorted}"${c.nosort ? "" : ` data-ctry-sort="${c.key}"`}>${label}</th>`;
+      return `<th class="${c.num ? "num-r" : ""}${sorted}"${c.tip ? ` title="${c.tip}"` : ""}${c.nosort ? "" : ` data-ctry-sort="${c.key}"`}>${label}</th>`;
     }).join("");
 
     let rows = countryRows();
@@ -376,6 +397,7 @@
         <td class="num-r">${s ? num(s.r, 3) : "-"}</td>
         <td class="num-r ${s && s.trend_pct >= 0 ? "up" : "dn"}">${s ? signed(s.trend_pct, 1) + "%" : "-"}</td>
         <td class="num-r ${s && s.to_mean_1y_pct >= 0 ? "up" : "dn"}">${s ? signed(s.to_mean_1y_pct, 1) + "%" : "-"}</td>
+        ${ctmCells(r.ctm)}
       </tr>`;
     }).join("");
   }
@@ -447,6 +469,7 @@
         <td class="num-r ${s && s.trend_pct >= 0 ? "up" : "dn"}">${s ? signed(s.trend_pct, 1) + "%" : "-"}</td>
         <td class="num-r">${s ? fmtVal(s.mean_1y) : "-"}</td>
         <td class="num-r ${s && s.to_mean_1y_pct >= 0 ? "up" : "dn"}">${s ? signed(s.to_mean_1y_pct, 1) + "%" : "-"}</td>
+        ${ctmCells(r.ctm)}
       </tr>`;
     }).join("");
   }
@@ -478,6 +501,9 @@
     { key: "trend_pct", label: "Trend / yr", num: true },
     { key: "close", label: "Close", num: true },
     { key: "mean_now", label: "Mean", num: true },
+    { key: "ctm_d", label: "CTM D", num: true, tip: "Chande Trend Meter on daily bars. Click to sort, click again to flip." },
+    { key: "ctm_w", label: "CTM W", num: true, tip: "Chande Trend Meter on weekly bars. Click to sort, click again to flip." },
+    { key: "ctm_m", label: "CTM M", num: true, tip: "Chande Trend Meter on monthly bars (needs about 8.5 years). Click to sort, click again to flip." },
   ];
 
   function scanBlock(row) {
@@ -621,6 +647,7 @@
     if (key === "ticker" || key === "name" || key === "index" || key === "sector") return row[F[key]];
     if (key === "close") return row[F.close];
     if (key === "hist") return histYears(row);
+    if (key.startsWith("ctm_")) return F[key] == null ? null : row[F[key]];
     const b = scanBlock(row);
     return b ? b[key] : null;
   }
@@ -704,7 +731,7 @@
     $("scanHead").innerHTML = SCAN_COLS.map((c) => {
       const label = c.key === "dz" ? `${barWord(state.scan)} ΔZ` : c.label;
       const sorted = c.key === state.scan.sort ? (state.scan.dir > 0 ? " sorted-asc" : " sorted-desc") : "";
-      return `<th class="${c.num ? "num-r" : ""}${sorted}"${c.nosort ? "" : ` data-scan-sort="${c.key}"`}>${label}</th>`;
+      return `<th class="${c.num ? "num-r" : ""}${sorted}"${c.tip ? ` title="${c.tip}"` : ""}${c.nosort ? "" : ` data-scan-sort="${c.key}"`}>${label}</th>`;
     }).join("");
 
     const shown = rows.slice(0, state.scan.shown);
@@ -726,6 +753,7 @@
         <td class="num-r ${b.trend_pct >= 0 ? "up" : "dn"}">${signed(b.trend_pct, 1)}%</td>
         <td class="num-r">${fmtVal(row[F.close])}</td>
         <td class="num-r">${fmtVal(b.mean_now)}</td>
+        ${ctmCells({ d: row[F.ctm_d], w: row[F.ctm_w], m: row[F.ctm_m] })}
       </tr>`;
     }).join("") : `<tr><td colspan="${SCAN_COLS.length}" class="gv-empty">No rows match. Clear the search, a zone chip or lower the R filter.</td></tr>`;
 
@@ -741,7 +769,7 @@
     if (!lastScanRows.length) return;
     const F = state.stocks._F;
     const head = ["ticker", "name", "index", "kind", "sector", "detail", "currency", "history_years", "data_from", "window", "scale",
-      "sd_position", "delta_z", "pearson_r", "bars", "trend_pct_yr", "close", "mean_now", "mean_1y", "to_mean_1y_pct", "crossing"];
+      "sd_position", "delta_z", "pearson_r", "bars", "trend_pct_yr", "close", "mean_now", "mean_1y", "to_mean_1y_pct", "crossing", "ctm_daily", "ctm_weekly", "ctm_monthly"];
     const win = state.scan.lookback === "2500" ? "2500D" : "Max";
     const sc = state.scan.scale === "log" ? "Log" : "Lin";
     const lines = [head.join(",")].concat(lastScanRows.map((row) => {
@@ -749,7 +777,8 @@
       const hy = histYears(row);
       return [row[F.ticker], row[F.name], row[F.index], row[F.kind], row[F.sector], row[F.detail], row[F.currency],
         hy == null ? null : hy.toFixed(1), row[F.w0], win, sc,
-        b.z, b.dz, b.r, b.n, b.trend_pct, row[F.close], b.mean_now, b.mean_1y, b.to_mean_1y_pct, row[F.cross]]
+        b.z, b.dz, b.r, b.n, b.trend_pct, row[F.close], b.mean_now, b.mean_1y, b.to_mean_1y_pct, row[F.cross],
+        row[F.ctm_d], row[F.ctm_w], row[F.ctm_m]]
         .map((v) => (v == null ? "" : `"${String(v).replace(/"/g, '""')}"`)).join(",");
     }));
     const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });

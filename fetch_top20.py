@@ -24,6 +24,8 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+from ctm import ctm_series, ctm_zone
+
 ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / "public" / "data" / "top20_sma.json"
 MARKET_DATA_JSON = ROOT / "public" / "data" / "market_data.json"
@@ -187,60 +189,10 @@ def fetch_top_20_universe(prior: dict[str, Any]) -> tuple[list[dict[str, Any]], 
 
 
 def calculate_ctm_series(ohlc: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-    """Chande Trend Meter (Monthly Investor preset, exact PineScript port)."""
-    closes = ohlc["Close"].astype(float)
-    highs = ohlc["High"].astype(float)
-    lows = ohlc["Low"].astype(float)
-
-    if len(closes) < 54:
-        empty = pd.Series(np.nan, index=ohlc.index)
-        return empty, empty
-
-    def bb_score(price_series: pd.Series, length: int) -> pd.Series:
-        basis = closes.rolling(length).mean()
-        dev = closes.rolling(length).std() * 2.0
-        upper = basis + dev
-        lower = basis - dev
-        width = upper - lower
-        safe_width = width.where(width > 1e-10, 1.0)
-        raw = (price_series - lower) / safe_width
-        return raw.where(width > 1e-10, 0.5).clip(0.0, 1.0)
-
-    def rsi(series: pd.Series, length: int = 14) -> pd.Series:
-        delta = series.diff()
-        gain = delta.clip(lower=0).rolling(length).mean()
-        loss = (-delta.clip(upper=0)).rolling(length).mean()
-        safe_loss = loss.where(loss > 0, 1e-10)
-        rs = gain / safe_loss
-        return 100.0 - (100.0 / (1.0 + rs))
-
-    bb_lengths = [12, 24, 36, 48]
-    weights = [1.00, 1.15, 1.30, 1.45]
-    bb_total = pd.Series(0.0, index=ohlc.index)
-    for length, w in zip(bb_lengths, weights):
-        bb_total = bb_total + w * (
-            bb_score(highs, length) + bb_score(lows, length) + bb_score(closes, length)
-        )
-
-    rsi_score = rsi(closes, 14) / 100.0
-
-    price_change = closes - closes.shift(48)
-    stdev_48 = closes.rolling(48).std()
-    safe_stdev = stdev_48.where(stdev_48 > 1e-10, 1.0)
-    stdev_score = (0.5 + np.arctan((price_change / safe_stdev) / 3.0) / np.pi).clip(0.0, 1.0)
-
-    hi = highs.shift(1).rolling(3).max()
-    lo = lows.shift(1).rolling(3).min()
-    ch_w = hi - lo
-    safe_ch = ch_w.where(ch_w > 1e-10, 1.0)
-    chn_score = ((closes - lo) / safe_ch).clip(0.0, 1.0)
-
-    w_rsi, w_std, w_chn = 0.90, 1.20, 0.65
-    weight_sum = 3.0 * sum(weights) + w_rsi + w_std + w_chn
-    ctm_raw = (bb_total + rsi_score * w_rsi + stdev_score * w_std + chn_score * w_chn) / weight_sum * 100.0
-
-    ctm = ctm_raw.ewm(span=3, adjust=False).mean()
-    signal = ctm.ewm(span=6, adjust=False).mean()
+    """Chande Trend Meter, rebuilt (ctm.py, port of research/ctm_rebuild/ctm_rebuild.pine),
+    plus the 6-bar EMA signal line that sets the direction arrow."""
+    ctm = ctm_series(ohlc)
+    signal = ctm.ewm(span=6, adjust=False).mean().where(ctm.notna())
     return ctm, signal
 
 
@@ -260,14 +212,7 @@ def ctm_summary(ctm: pd.Series, sig: pd.Series) -> dict[str, Any]:
     else:
         direction = "flat"
 
-    if v >= 80:
-        regime = "STRONG UP"
-    elif v >= 60:
-        regime = "UPTREND"
-    elif v >= 20:
-        regime = "BASE"
-    else:
-        regime = "DOWNTREND"
+    regime = ctm_zone(v)
     return {
         "value": round(v, 1),
         "signal": round(sv, 1) if sv is not None else None,
@@ -296,7 +241,7 @@ def _guess_currency(ticker: str) -> str:
     return "USD"
 
 
-def _download_ohlc(ticker: str, period: str = "7y") -> pd.DataFrame:
+def _download_ohlc(ticker: str, period: str = "max") -> pd.DataFrame:
     data = pd.DataFrame()
     for attempt in range(3):
         try:
@@ -467,7 +412,7 @@ def _compute_metrics_from_ohlc(
 
 def scan_ticker(item: dict[str, Any]) -> dict[str, Any] | None:
     ticker = item["ticker"]
-    data = _download_ohlc(ticker, period="7y")
+    data = _download_ohlc(ticker, period="max")
     if data.empty:
         print(f"  [skip] {ticker}: no Yahoo price history")
         return None
@@ -528,16 +473,16 @@ def scan_core_etfs() -> list[dict[str, Any]]:
 
     etf_rows: list[dict[str, Any]] = []
     for e in CORE_ETFS:
-        native = _download_ohlc(e["ticker"], period="10y")
+        native = _download_ohlc(e["ticker"], period="max")
         spliced_note = None
         mode = e.get("splice_mode")
         if mode == "market_data" and e["id"] in md_series:
             md_df = md_series[e["id"]]
-            native = md_df.loc[md_df.index >= md_df.index[-1] - pd.DateOffset(years=10)]
+            native = md_df
             spliced_note = "Spliced in market_data.json"
         elif isinstance(mode, str) and mode.startswith("yf_splice:"):
             proxy_sym = mode.split(":", 1)[1]
-            proxy = _download_ohlc(proxy_sym, period="10y")
+            proxy = _download_ohlc(proxy_sym, period="max")
             if not proxy.empty:
                 native = _splice_ohlc_with_proxy(native, proxy)
                 spliced_note = f"Back-spliced via {proxy_sym.replace('.L', '')}"
@@ -617,7 +562,7 @@ def main() -> None:
         "rules": {
             "sma_months": SMA_LENGTH,
             "atr_months": ATR_LENGTH,
-            "ctm_preset": "Monthly Investor (BB 12/24/36/48 + RSI 14 + StdDev 48 + Ch 3, EMA3/EMA6)",
+            "ctm_preset": "Rebuilt StockCharts CTM (60% BB 20/50/75/100, 15% 100-bar change/sd, 15% RSI 14, 10% 2-bar breakout), EMA6 signal",
             "gate": "In Top 20 by Market Cap -> Below 21M SMA (ATR zone) -> Weekly CTM > Signal (up arrow)",
         },
         "membership_changes": {"added": added, "dropped": dropped},
