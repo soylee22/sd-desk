@@ -11858,7 +11858,7 @@
   "t212": "EROl_EQ"
  },
  {
-  "ticker": "ES50.SW",
+  "ticker": "ES50.DE",
   "alt": "",
   "name": "iShares EURO STOXX 50 ESG (Acc)",
   "kind": "ETF",
@@ -11866,7 +11866,7 @@
   "detail": "",
   "currency": "EUR",
   "isin": "IE000LXEN6X4",
-  "t212": "ES50s_EQ"
+  "t212": "ES50d_EQ"
  },
  {
   "ticker": "ESAA.DE",
@@ -20207,15 +20207,15 @@
   "t212": "IWLRa_EQ"
  },
  {
-  "ticker": "IWQE.MI",
+  "ticker": "IWQE.AS",
   "alt": "",
   "name": "iShares MSCI World Quality Factor Advanced (Acc)",
   "kind": "ETF",
   "sector": "Factor / style",
   "detail": "",
-  "currency": "EUR",
+  "currency": "USD",
   "isin": "IE000U1MQKJ2",
-  "t212": "IWQEm_EQ"
+  "t212": "IWQEa_EQ"
  },
  {
   "ticker": "IWRD.L",
@@ -27720,6 +27720,17 @@
   "t212": "METPl_EQ"
  },
  {
+  "ticker": "SECA.DE",
+  "alt": "",
+  "name": "iShares Euro Govt Bond Climate (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE00BLDGH553",
+  "t212": "SECAd_EQ"
+ },
+ {
   "ticker": "SECA.L",
   "alt": "",
   "name": "Schroder Global Equity Custom Active (Acc)",
@@ -27729,17 +27740,6 @@
   "currency": "USD",
   "isin": "IE000GML9HQ4",
   "t212": "SECAl_EQ"
- },
- {
-  "ticker": "SECA.SW",
-  "alt": "",
-  "name": "iShares Euro Govt Bond Climate (Acc)",
-  "kind": "ETF",
-  "sector": "Bonds and debt",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00BLDGH553",
-  "t212": "SECAs_EQ"
  },
  {
   "ticker": "SECD.DE",
@@ -27885,17 +27885,6 @@
   "t212": "SERAl_EQ"
  },
  {
-  "ticker": "SESW.SW",
-  "alt": "",
-  "name": "iShares MSCI World SRI (Dist)",
-  "kind": "ETF",
-  "sector": "Broad market",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00BMZ17W23",
-  "t212": "SESWs_EQ"
- },
- {
   "ticker": "SEU3.L",
   "alt": "",
   "name": "WisdomTree Short EUR Long USD 3x",
@@ -27962,15 +27951,15 @@
   "t212": "SFB3l_EQ"
  },
  {
-  "ticker": "SFNP.L",
+  "ticker": "SFNE.L",
   "alt": "",
   "name": "GraniteShares 1x Short FAANG",
   "kind": "ETF",
   "sector": "Leveraged / inverse",
   "detail": "",
-  "currency": "GBX",
+  "currency": "EUR",
   "isin": "XS2679090162",
-  "t212": "SFNPl_EQ"
+  "t212": "SFNEl_EQ"
  },
  {
   "ticker": "SGB3.L",
@@ -31788,6 +31777,17 @@
   "currency": "EUR",
   "isin": "LU1806495575",
   "t212": "UCRPd_EQ"
+ },
+ {
+  "ticker": "UEEA.DE",
+  "alt": "",
+  "name": "iShares MSCI World SRI EUR Hedged (Dist)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE00BMZ17W23",
+  "t212": "UEEAd_EQ"
  },
  {
   "ticker": "UEEF.DE",
