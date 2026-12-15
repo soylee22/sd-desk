@@ -2035,28 +2035,6 @@
   "t212": "3SAMl_EQ"
  },
  {
-  "ticker": "3SAZ.L",
-  "alt": "",
-  "name": "GraniteShares 3x Short AstraZeneca",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "GBX",
-  "isin": "XS2703639117",
-  "t212": "3SAZl_EQ"
- },
- {
-  "ticker": "3SBA.L",
-  "alt": "",
-  "name": "GraniteShares 3x Short BAE Systems",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "GBX",
-  "isin": "XS2698604563",
-  "t212": "3SBAl_EQ"
- },
- {
   "ticker": "3SBC.L",
   "alt": "",
   "name": "GraniteShares 3x Short Barclays",
@@ -2176,17 +2154,6 @@
   "currency": "GBX",
   "isin": "XS3069879768",
   "t212": "3SIPl_EQ"
- },
- {
-  "ticker": "3SLL.L",
-  "alt": "",
-  "name": "GraniteShares 3x Short Lloyds Banking Group",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "GBX",
-  "isin": "XS2703639893",
-  "t212": "3SLLl_EQ"
  },
  {
   "ticker": "3SLM.L",
@@ -2365,28 +2332,6 @@
   "t212": "3SRAl_EQ"
  },
  {
-  "ticker": "3SRD.L",
-  "alt": "",
-  "name": "GraniteShares 3x Short Royal Dutch Shell",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "GBX",
-  "isin": "XS2698604308",
-  "t212": "3SRDl_EQ"
- },
- {
-  "ticker": "3SRI.L",
-  "alt": "",
-  "name": "GraniteShares 3x Short Rio Tinto",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "GBX",
-  "isin": "XS2596086350",
-  "t212": "3SRIl_EQ"
- },
- {
   "ticker": "3SRR.L",
   "alt": "",
   "name": "GraniteShares 3x Short Rolls-Royce",
@@ -2429,6 +2374,17 @@
   "currency": "GBP",
   "isin": "XS3091646797",
   "t212": "3SSMl_EQ"
+ },
+ {
+  "ticker": "3SSQ.MI",
+  "alt": "",
+  "name": "GraniteShares 3x Short Square",
+  "kind": "ETF",
+  "sector": "Leveraged / inverse",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "XS2836701123",
+  "t212": "3SSQm_EQ"
  },
  {
   "ticker": "3STP.L",
@@ -29766,17 +29722,6 @@
   "t212": "SSQl_EQ"
  },
  {
-  "ticker": "SSQ3.L",
-  "alt": "",
-  "name": "GraniteShares 3x Short Square",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "GBX",
-  "isin": "XS2836701123",
-  "t212": "SSQ3l_EQ"
- },
- {
   "ticker": "SST3.L",
   "alt": "",
   "name": "Leverage Shares -3x Short EURO STOXX 50 (Acc)",
@@ -33603,6 +33548,28 @@
   "currency": "GBP",
   "isin": "IE000S0PSP47",
   "t212": "VDTSl_EQ"
+ },
+ {
+  "ticker": "VEAI.DE",
+  "alt": "",
+  "name": "Vanguard EUR High Yield Corporate Bond (Dist)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000BHNZ4V0",
+  "t212": "VEAId_EQ"
+ },
+ {
+  "ticker": "VEAY.DE",
+  "alt": "",
+  "name": "Vanguard EUR High Yield Corporate Bond (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000GL5QEA4",
+  "t212": "VEAYd_EQ"
  },
  {
   "ticker": "VECA.DE",
