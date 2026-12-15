@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly EMA ribbon and Fib</title>
+<meta name="claude:search" content="A screen of about 3,800 stocks, ETFs and investment trusts rated on the monthly chart by a five-line EMA ribbon (50 to 250 months) and an automatic Fibonacci retracement over 150 months. A clickable grid counts names by ribbon stack and Fib depth, and a sortable, searchable table lists every name. Dark trading-terminal style, like a TradingView screener.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131722);--panel:light-dark(#f0f3fa,#1e222d);--line:light-dark(#d6dae4,#2a2e39);--ink:light-dark(#131722,#d1d4dc);--mute:light-dark(#5d606b,#8b8f9a);--blue:#2962ff;--teal:#26a69a;--red:#ef5350;--yel:#ffd54f;--org:#ff7043;--cyan:#00bcd4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(30px,4.2vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 14px;max-width:24ch}
+h2{font:600 24px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.mute{color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:22px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:7.6em repeat(5,minmax(0,1fr));gap:3px;font-size:14px}
+.grid div{padding:8px 4px;text-align:center;border-radius:3px}
+.grid .h{color:var(--mute);font-size:13px;line-height:1.2;padding:4px 2px}
+.grid .rl{text-align:left;color:var(--mute);font-size:13px;line-height:1.2;display:flex;align-items:center}
+.grid button{font:600 15px Inter,sans-serif;border:0;border-radius:3px;min-height:44px;color:var(--ink);cursor:pointer;background:var(--panel)}
+.grid button.on{outline:2px solid var(--blue);outline-offset:-2px}
+.grid button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sep{grid-column:1/-1;height:6px}
+.desk{display:grid;gap:8px}
+.card{background:var(--panel);border-radius:4px;padding:12px 14px}
+.card b{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;align-items:baseline}
+.fib{position:relative;height:10px;border-radius:5px;background:var(--line);margin:8px 0 2px;min-width:90px}
+.fib i{position:absolute;top:0;bottom:0;left:38.2%;width:23.6%;opacity:.45}
+.fib s{position:absolute;top:-3px;width:4px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+input,select{font:16px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 10px}
+input{flex:1 1 220px}
+.chip,.pg button{font:500 14px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 14px;cursor:pointer}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mute);text-align:right;padding:8px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th.s{color:var(--ink)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td.nm{white-space:normal;min-width:180px}
+td.nm small{display:block;color:var(--mute);font-size:13px}
+.up{color:var(--teal)}.dn{color:var(--red)}
+.tag{display:inline-block;border-radius:3px;padding:1px 7px;font-size:13px;font-weight:500}
+.pg{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.key span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+details{margin-top:18px;font-size:15px}
+details summary{cursor:pointer;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <p class="mute" id="asof">Loading 3,840 names…</p>
+  <h1 id="head">Monthly EMA ribbon and Auto Fib across the desk</h1>
+  <p id="lede" class="mute"></p>
+  <div class="key"><span style="--c:#2962ff">EMA 50</span><span style="--c:#00bcd4">EMA 100</span><span style="--c:#26a69a">EMA 150</span><span style="--c:#ffd54f">EMA 200</span><span style="--c:#ff7043">EMA 250 (months)</span></div>
+  <div class="top">
+    <div>
+      <h2>Stack against Fib depth</h2>
+      <p class="mute">Count of names. Fib level 0 is the swing end the trend points to, 1 is its start. Click a cell to filter the table.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div>
+      <h2>Desk sleeves</h2>
+      <p class="mute">Bar shows where the close sits on the 150-month Fib. Shaded band is 0.382 to 0.618.</p>
+      <div class="desk" id="desk"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Every name</h2>
+  <div class="ctl">
+    <input id="q" type="search" placeholder="Search name or ticker" aria-label="Search name or ticker">
+    <select id="grp" aria-label="Group"><option value="">All groups</option></select>
+  </div>
+  <div class="ctl" id="chips"></div>
+  <p class="mute" id="count"></p>
+  <div class="scroll"><table id="tb"><thead></thead><tbody></tbody></table></div>
+  <div class="pg"><button id="prev">Previous 100</button><span id="pgl" class="mute"></span><button id="next">Next 100</button></div>
+  <details>
+    <summary>Method and limits</summary>
+    <p>Port of the Pine script "EMA Ribbon (50–250) &amp; Auto Fib Zones" at its default inputs, run on monthly bars. The last bar is the month in progress, as on a TradingView monthly chart. Prices are Yahoo monthly bars, split-adjusted and not dividend-adjusted, which matches a default TradingView chart.</p>
+    <p>EMA: Pine <code>ta.ema</code>, seeded with the SMA of the first n bars, so an EMA has no value until n months of history exist. EMA 250 needs nearly 21 years. Only 856 names have all five lines, and no ETF does. Names with two to four lines get a partial stack, such as "Bullish (4 EMAs)". Ribbon score: half the share of live EMAs below the close, half the share of adjacent EMA pairs in bullish order. 100 means above every line with the stack fully up.</p>
+    <p>Fib: swing high and low over the last 150 monthly bars, or the whole history if shorter. Uptrend if the high came after the low. Linear levels. Uptrend reading: Near high below 0.236, Shallow pullback to 0.382, Buy zone 0.382 to 0.618, Deep pullback to 0.786, Near low beyond. Downtrend reading mirrors it as a bounce off the low: Weak bounce, Sell zone, Strong bounce.</p>
+    <p>Checked against TradingView's monthly technicals for AAPL, Shell (LSE) and CSP1: EMA 50 and 100 agree within 0.1% on the same close. EMA 200 differs by 1 to 2% where Yahoo's history starts later than TradingView's. Bad Yahoo wicks (a high above 2x the closes either side, a low below half) are clamped. GBX/GBP unit switches are rescaled.</p>
+  </details>
+</div></section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GROUPS = {SP500:'S&P 500', FTSE100:'FTSE 100', SX50E:'Euro Stoxx 50', N225:'Nikkei 225', ETF:'ETF', IT:'Investment trust'};
+const DESK = ['CSP1.L','CUKX.L','SJPA.L','SEMA.L','IGL5.L'];
+const BINS = [[0,.236,'0–0.236'],[.236,.382,'0.236–0.382'],[.382,.6185,'0.382–0.618'],[.6185,.786,'0.618–0.786'],[.786,1.001,'0.786–1']];
+const STK = [['bull','Bull stack'],['mix','Mixed'],['bear','Bear stack'],['short','Under 2 EMAs']];
+const stk = r => r.ev < 2 ? 'short' : /Bullish/.test(r.st) ? 'bull' : /Bearish/.test(r.st) ? 'bear' : 'mix';
+const bin = r => r.r == null ? -1 : BINS.findIndex(b => r.r >= b[0] && r.r < b[1]);
+const pct = v => v == null ? '–' : `<span class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>`;
+const labCol = l => ({'Buy zone':'var(--teal)','Sell zone':'var(--red)','Near high':'var(--blue)','Near low':'var(--org)'}[l] || 'var(--mute)');
+const fibBar = r => r.r == null ? '' : `<div class="fib"><i style="background:${r.dir === 'Uptrend' ? 'var(--teal)' : 'var(--red)'}"></i><s style="left:${(r.r * 100).toFixed(1)}%"></s></div>`;
+
+let rows = [], view = [], page = 0, sortK = 'rs', sortD = -1, cell = null, preset = '';
+const PRESETS = [
+  ['', 'All'],
+  ['pull', 'Buy zone in a bull stack'],
+  ['top', 'Near high, above every EMA'],
+  ['bounce', 'Downtrend bounce into sell zone'],
+  ['under', 'Below every EMA'],
+];
+const COLS = [
+  ['n','Name'], ['g','Group'], ['st','Stack'], ['ab','Above'], ['rs','Ribbon'], ['d50','vs EMA 50'],
+  ['dslow','vs slowest'], ['d200','vs EMA 200'], ['dir','Fib trend'], ['r','Fib level'], ['lab','Fib reading'], ['hd','Swing high'], ['ld','Swing low'], ['mo','Months'],
+];
+
+function load() {
+  fetch('data.json').then(async res => {
+    const reader = res.body.getReader(); let got = 0; const parts = [];
+    for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; $('#asof').textContent = `Loading… ${(got / 1024).toFixed(0)} KB`; }
+    const d = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+    rows = d.rows.map(a => Object.fromEntries(d.fields.map((f, i) => [f, a[i]])));
+    start(d.asof);
+  }).catch(e => { $('#asof').textContent = 'Could not load data.json: ' + e.message; });
+}
+
+function start(asof) {
+  const full = rows.filter(r => r.ev === 5), fb = full.filter(r => r.st === 'Full Bullish').length;
+  const pull = rows.filter(r => r.dir === 'Uptrend' && r.lab === 'Buy zone' && stk(r) === 'bull').length;
+  const [y, m] = asof.split('-');
+  $('#asof').textContent = `${rows.length.toLocaleString()} stocks, ETFs and trusts · monthly bars to ${new Date(+y, +m - 1, 1).toLocaleString('en-GB', {month: 'long', year: 'numeric'})} (month in progress)`;
+  $('#head').textContent = `${fb} of ${full.length} long-history names sit in a full bullish monthly ribbon. ${pull} are pulling back into a Fib buy zone.`;
+  $('#lede').textContent = `Only names with 250+ months of data carry all five EMAs. ${rows.filter(r => r.r != null && r.r < .236 && r.dir === 'Uptrend').length.toLocaleString()} names trade within 0.236 of their 150-month swing high.`;
+  for (const [k, v] of Object.entries(GROUPS)) $('#grp').insertAdjacentHTML('beforeend', `<option value="${k}">${v}</option>`);
+  $('#chips').innerHTML = PRESETS.map(([k, v]) => `<button class="chip${k === preset ? ' on' : ''}" data-p="${k}">${v}</button>`).join('');
+  drawGrid(); drawDesk(); apply();
+}
+
+function drawGrid() {
+  let h = `<div></div>${BINS.map(b => `<div class="h">${b[2]}</div>`).join('')}`;
+  for (const dir of ['Uptrend', 'Downtrend']) {
+    h += `<div class="sep"></div><div class="rl" style="grid-column:1/-1;color:var(--ink);font-weight:600">${dir === 'Uptrend' ? 'Uptrend: depth of pullback from the high' : 'Downtrend: height of bounce off the low'}</div>`;
+    for (const [sk, sl] of STK) {
+      h += `<div class="rl">${sl}</div>`;
+      BINS.forEach((b, bi) => {
+        const n = rows.filter(r => r.dir === dir && stk(r) === sk && bin(r) === bi).length;
+        const max = dir === 'Uptrend' ? 700 : 150;
+        const col = bi === 2 ? (dir === 'Uptrend' ? '38,166,154' : '239,83,80') : '41,98,255';
+        const a = n ? Math.min(.85, .1 + n / max) : 0;
+        const id = `${dir}|${sk}|${bi}`;
+        h += `<button data-c="${id}" class="${cell === id ? 'on' : ''}" style="background:${n ? `rgba(${col},${a.toFixed(2)})` : 'var(--panel)'}" aria-label="${dir}, ${sl}, Fib ${b[2]}: ${n} names">${n || ''}</button>`;
+      });
+    }
+  }
+  $('#grid').innerHTML = h;
+}
+
+function drawDesk() {
+  $('#desk').innerHTML = DESK.map(t => rows.find(r => r.t === t)).filter(Boolean).map(r => `
+    <div class="card">
+      <div class="row"><b>${esc(r.t.replace('.L', ''))}</b><span class="mute">${esc(r.n)}</span></div>
+      <div class="row"><span>${esc(r.st)}</span><span>Ribbon ${r.rs ?? '–'}</span><span>vs EMA ${r.slow ?? '–'} ${pct(r.dslow)}</span></div>
+      ${fibBar(r)}
+      <div class="ticks"><span>0</span><span style="color:${labCol(r.lab)}">${esc(r.dir)} · ${esc(r.lab)} ${r.r?.toFixed(2) ?? ''}</span><span>1</span></div>
+    </div>`).join('');
+}
+
+function apply() {
+  const q = $('#q').value.trim().toLowerCase(), g = $('#grp').value;
+  view = rows.filter(r => {
+    if (g && r.g !== g) return false;
+    if (q && !r.n.toLowerCase().includes(q) && !r.t.toLowerCase().includes(q)) return false;
+    if (cell) { const [d, s, b] = cell.split('|'); if (r.dir !== d || stk(r) !== s || bin(r) !== +b) return false; }
+    if (preset === 'pull') return r.dir === 'Uptrend' && r.lab === 'Buy zone' && stk(r) === 'bull';
+    if (preset === 'top') return r.dir === 'Uptrend' && r.lab === 'Near high' && r.ev > 0 && r.ab === r.ev;
+    if (preset === 'bounce') return r.dir === 'Downtrend' && r.lab === 'Sell zone';
+    if (preset === 'under') return r.ev >= 2 && r.ab === 0;
+    return true;
+  });
+  view.sort((a, b) => {
+    const x = a[sortK], y = b[sortK];
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sortD;
+  });
+  page = 0; draw();
+}
+
+function draw() {
+  $('#tb thead').innerHTML = '<tr>' + COLS.map(([k, l]) => `<th data-k="${k}" class="${k === sortK ? 's' : ''}" aria-sort="${k === sortK ? (sortD > 0 ? 'ascending' : 'descending') : 'none'}">${l}${k === sortK ? (sortD > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>';
+  const pages = Math.max(1, Math.ceil(view.length / 100));
+  $('#count').textContent = `${view.length.toLocaleString()} names${cell ? ' in the selected grid cell' : ''}. Click a header to sort.`;
+  $('#tb tbody').innerHTML = view.slice(page * 100, page * 100 + 100).map(r => `<tr>
+    <td class="nm">${esc(r.n)}<small>${esc(r.t)}${r.sec ? ' · ' + esc(r.sec) : ''}</small></td>
+    <td>${esc(GROUPS[r.g] || r.g)}</td>
+    <td style="text-align:left">${esc(r.st)}</td>
+    <td>${r.ev ? `${r.ab}/${r.ev}` : '–'}</td>
+    <td>${r.rs ?? '–'}</td>
+    <td>${pct(r.d50)}</td>
+    <td>${r.slow ? `${pct(r.dslow)} <small class="mute">${r.slow}</small>` : '–'}</td>
+    <td>${pct(r.d200)}</td>
+    <td class="${r.dir === 'Uptrend' ? 'up' : 'dn'}">${esc(r.dir)}</td>
+    <td style="min-width:120px">${r.r?.toFixed(2) ?? '–'}${fibBar(r)}</td>
+    <td><span class="tag" style="color:${labCol(r.lab)}">${esc(r.lab)}</span></td>
+    <td>${esc(r.hd)}</td><td>${esc(r.ld)}</td><td>${r.mo}</td></tr>`).join('');
+  $('#pgl').textContent = `Page ${page + 1} of ${pages}`;
+  $('#prev').disabled = page === 0; $('#next').disabled = page >= pages - 1;
+}
+
+$('#q').addEventListener('input', apply);
+$('#grp').addEventListener('change', apply);
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; preset = b.dataset.p; cell = null; drawGrid(); for (const c of document.querySelectorAll('.chip')) c.classList.toggle('on', c.dataset.p === preset); apply(); });
+$('#grid').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cell = cell === b.dataset.c ? null : b.dataset.c; preset = ''; for (const c of document.querySelectorAll('.chip')) c.classList.toggle('on', c.dataset.p === ''); drawGrid(); apply(); document.querySelector('#count').scrollIntoView({block: 'start'}); });
+$('#tb').addEventListener('click', e => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.k; sortD = k === sortK ? -sortD : (['n','g','st','dir','lab'].includes(k) ? 1 : -1); sortK = k; apply(); });
+$('#prev').addEventListener('click', () => { page--; draw(); });
+$('#next').addEventListener('click', () => { page++; draw(); });
+load();
+}
+</script>
+</body>
+</html>

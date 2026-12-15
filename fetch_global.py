@@ -20,6 +20,7 @@ import pandas as pd
 import yfinance as yf
 
 from ctm import last_ctm
+from ema_fib import SCAN_FIELDS as RIBBON_FIB_FIELDS, download_monthly, scan_fields as ribbon_fib
 from fetch_data import _clean_spikes, _extract_ohlcv, welford_ols
 
 ROOT = Path(__file__).resolve().parent
@@ -116,7 +117,7 @@ STOCK_FIELDS = [
     "d2500_log", "d2500_lin", "max_log", "max_lin",
     "cross", "w0", "w1", "px",
     "ctm_d", "ctm_w", "ctm_m",
-]
+] + RIBBON_FIB_FIELDS  # monthly EMA ribbon and Auto Fib (ema_fib.py)
 
 
 # --------------------------------------------------------------------------------------
@@ -634,6 +635,12 @@ def scan_universe(universe: list[dict[str, Any]], prior_z: dict[str, float],
                 n_alt += 1
         print(f"  fallback symbols: {n_alt}/{len(alts)} returned bars")
 
+    # Monthly EMA ribbon and Auto Fib need unadjusted bars (TradingView default), so they
+    # get their own monthly pull. Light: one bar a month per symbol.
+    used = {t: by_ticker[t].get("yf_used", t) for t in symbols if t in frames}
+    monthly = download_monthly(sorted(set(used.values())))
+    print(f"  monthly bars for ribbon and Fib: {sum(1 for v in used.values() if v in monthly)}/{len(used)}")
+
     rows: list[list[Any]] = []
     crossings: list[dict[str, Any]] = []
     counts: dict[str, int] = {}
@@ -677,11 +684,14 @@ def scan_universe(universe: list[dict[str, Any]], prior_z: dict[str, float],
 
         meta["asof"] = df_d.index[-1].strftime("%Y-%m-%d")
         ctm = last_ctm(df_d)
+        # Funds get the 0.4..2.5 monthly break check, except leveraged and crypto funds.
+        fund_breaks = fx is not None and meta.get("sector") not in ("Leveraged / inverse", "Crypto")
+        rf = ribbon_fib(monthly.get(used.get(ticker, ticker)), fund_breaks)
         rows.append([
             ticker, meta["name"], meta["index"], meta["sector"], meta["currency"], close,
             stat_tuple(b_dlog), stat_tuple(b_dlin), stat_tuple(b_mlog), stat_tuple(b_mlin),
             cross, w0, w1, px, ctm["d"], ctm["w"], ctm["m"],
-        ] + [meta.get(f, "") for f in extra_fields])
+        ] + rf + [meta.get(f, "") for f in extra_fields])
         if cross:
             crossings.append({
                 "ticker": ticker, "name": meta["name"], "index": meta["index"],

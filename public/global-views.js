@@ -68,7 +68,7 @@
       zones: new Set(), sort: "z", dir: 1, shown: 300,
       // Tick-box filters. Each set holds the values the viewer unticked.
       f: { kind: new Set(), type: new Set(), venue: new Set(), cls: new Set(),
-           hideHedged: false, hideEsg: false, minYears: 0 },
+           stack: new Set(), fib: new Set(), hideHedged: false, hideEsg: false, minYears: 0 },
     },
   };
   let lastScanRows = [];
@@ -504,7 +504,51 @@
     { key: "ctm_d", label: "CTM D", num: true, tip: "Chande Trend Meter on daily bars. Click to sort, click again to flip." },
     { key: "ctm_w", label: "CTM W", num: true, tip: "Chande Trend Meter on weekly bars. Click to sort, click again to flip." },
     { key: "ctm_m", label: "CTM M", num: true, tip: "Chande Trend Meter on monthly bars (needs about 8.5 years). Click to sort, click again to flip." },
+    { key: "rib", label: "Ribbon M", num: true, tip: "Monthly EMA ribbon 50/100/150/200/250, score 0-100: half the share of live EMAs below the close, half the share of EMA pairs in bullish order. Colour is the stack. EMA n needs n months of history. Click to sort." },
+    { key: "fib_r", label: "Fib M", num: true, tip: "Close on the monthly Auto Fib over 150 months. Uptrend: 0 at the swing high, 1 at the low, buy zone 0.382-0.618. Downtrend: 0 at the low, 1 at the high, sell zone 0.382-0.618. Click to sort." },
   ];
+
+  /* Monthly EMA ribbon and Auto Fib (ema_fib.py). Codes: rib_st B/X/R = bull, mixed, bear
+     stack over the live EMAs, W = under 2 EMAs. fib_dir U/D. */
+  const RIB_EMAS = [50, 100, 150, 200, 250];
+  const STACK_NAME = { B: "Bull stack", X: "Mixed", R: "Bear stack", W: "Under 2 EMAs" };
+  const FIB_ORDER = ["Near high", "Shallow pullback", "Buy zone", "Deep pullback", "Near low",
+    "Weak bounce", "Sell zone", "Strong bounce", "Near high (downtrend)", "Near low (downtrend)"];
+  function stackOf(row) {
+    const F = state.stocks._F;
+    return F.rib_st == null || row[F.rib_st] == null ? null : STACK_NAME[row[F.rib_st]];
+  }
+  function fibOf(row) {
+    const F = state.stocks._F;
+    const r = F.fib_r == null ? null : row[F.fib_r];
+    if (r == null) return null;
+    if (row[F.fib_dir] === "U") {
+      return r < 0.236 ? "Near high" : r < 0.382 ? "Shallow pullback" : r <= 0.618 ? "Buy zone" : r <= 0.786 ? "Deep pullback" : "Near low";
+    }
+    return r < 0.236 ? "Near low (downtrend)" : r < 0.382 ? "Weak bounce" : r <= 0.618 ? "Sell zone" : r <= 0.786 ? "Strong bounce" : "Near high (downtrend)";
+  }
+  function ribCell(row) {
+    const F = state.stocks._F;
+    const v = F.rib == null ? null : row[F.rib];
+    const st = F.rib_st == null ? null : row[F.rib_st];
+    if (st == null) return `<td class="num-r" style="color:var(--tv-dim)">-</td>`;
+    const ev = row[F.rib_ev], ab = row[F.rib_ab];
+    const pc = (x) => (x == null ? "n/a" : `${x >= 0 ? "+" : ""}${x.toFixed(1)}%`);
+    const tip = ev ? `${STACK_NAME[st]} over EMA ${RIB_EMAS.slice(0, ev).join("/")} (months). Close above ${ab} of ${ev}. `
+      + `vs EMA 50 ${pc(row[F.rib_d50])}, vs EMA 200 ${pc(row[F.rib_d200])}, vs EMA ${RIB_EMAS[ev - 1]} ${pc(row[F.rib_dslow])}`
+      : "Under 50 months of history: no monthly EMA yet";
+    return `<td class="num-r rf-tag rf-${st}" title="${esc(tip)}">${v == null ? "-" : v.toFixed(0)}<span class="rf-sub">${ev ? `${ab}/${ev}` : ""}</span></td>`;
+  }
+  function fibCell(row) {
+    const F = state.stocks._F;
+    const r = F.fib_r == null ? null : row[F.fib_r];
+    if (r == null) return `<td class="num-r" style="color:var(--tv-dim)">-</td>`;
+    const lab = fibOf(row);
+    const up = row[F.fib_dir] === "U";
+    const cls = lab === "Buy zone" ? "rf-buy" : lab === "Sell zone" ? "rf-sell" : lab === "Near high" ? "rf-high" : "";
+    const tip = `${up ? "Uptrend" : "Downtrend"} · ${lab} · swing high ${row[F.fib_hd]}, swing low ${row[F.fib_ld]} (150-month window)`;
+    return `<td class="num-r rf-tag ${cls}" title="${esc(tip)}">${r.toFixed(2)} <span class="${up ? "up" : "dn"}">${up ? "▲" : "▼"}</span><span class="rf-sub">${esc(lab.replace(" (downtrend)", ""))}</span></td>`;
+  }
 
   function scanBlock(row) {
     const F = state.stocks._F;
@@ -553,6 +597,8 @@
     if (cls && f.cls.has(cls)) return false;
     if (f.hideHedged && kind !== "Stock" && isHedged(row)) return false;
     if (f.hideEsg && kind !== "Stock" && isEsg(row)) return false;
+    if (f.stack.size && f.stack.has(stackOf(row) || "No data")) return false;
+    if (f.fib.size && f.fib.has(fibOf(row) || "No data")) return false;
     if (f.minYears > 0) {
       const y = histYears(row);
       if (y == null || y < f.minYears) return false;
@@ -561,7 +607,7 @@
   }
   function activeFilterCount() {
     const f = state.scan.f;
-    return f.kind.size + f.type.size + f.venue.size + f.cls.size
+    return f.kind.size + f.type.size + f.venue.size + f.cls.size + f.stack.size + f.fib.size
       + (f.hideHedged ? 1 : 0) + (f.hideEsg ? 1 : 0) + (f.minYears > 0 ? 1 : 0);
   }
 
@@ -600,6 +646,8 @@
         ${funds.length ? group("Fund type", "type", typeCounts) : ""}
         ${group("Listing", "venue", tally(venueOf), ["London", "Europe", "US", "Tokyo", "Other"])}
         ${group("ETF share class", "cls", tally(classOf), ["Accumulating", "Distributing", "Not stated"])}
+        ${group("Monthly EMA stack", "stack", tally((r) => stackOf(r) || "No data"), ["Bull stack", "Mixed", "Bear stack", "Under 2 EMAs", "No data"])}
+        ${group("Monthly Fib reading", "fib", tally((r) => fibOf(r) || "No data"), FIB_ORDER.concat(["No data"]))}
         <fieldset class="gv-fgroup"><legend>Fund features</legend>
           <label class="gv-fopt"><input type="checkbox" data-fflag="hideHedged"${f.hideHedged ? " checked" : ""}> Hide currency-hedged <span class="gv-fn">${funds.filter(isHedged).length}</span></label>
           <label class="gv-fopt"><input type="checkbox" data-fflag="hideEsg"${f.hideEsg ? " checked" : ""}> Hide ESG / screened / climate <span class="gv-fn">${funds.filter(isEsg).length}</span></label>
@@ -647,7 +695,7 @@
     if (key === "ticker" || key === "name" || key === "index" || key === "sector") return row[F[key]];
     if (key === "close") return row[F.close];
     if (key === "hist") return histYears(row);
-    if (key.startsWith("ctm_")) return F[key] == null ? null : row[F[key]];
+    if (key.startsWith("ctm_") || key === "rib" || key === "fib_r") return F[key] == null ? null : row[F[key]];
     const b = scanBlock(row);
     return b ? b[key] : null;
   }
@@ -754,6 +802,8 @@
         <td class="num-r">${fmtVal(row[F.close])}</td>
         <td class="num-r">${fmtVal(b.mean_now)}</td>
         ${ctmCells({ d: row[F.ctm_d], w: row[F.ctm_w], m: row[F.ctm_m] })}
+        ${ribCell(row)}
+        ${fibCell(row)}
       </tr>`;
     }).join("") : `<tr><td colspan="${SCAN_COLS.length}" class="gv-empty">No rows match. Clear the search, a zone chip or lower the R filter.</td></tr>`;
 
@@ -769,7 +819,9 @@
     if (!lastScanRows.length) return;
     const F = state.stocks._F;
     const head = ["ticker", "name", "index", "kind", "sector", "detail", "currency", "history_years", "data_from", "window", "scale",
-      "sd_position", "delta_z", "pearson_r", "bars", "trend_pct_yr", "close", "mean_now", "mean_1y", "to_mean_1y_pct", "crossing", "ctm_daily", "ctm_weekly", "ctm_monthly"];
+      "sd_position", "delta_z", "pearson_r", "bars", "trend_pct_yr", "close", "mean_now", "mean_1y", "to_mean_1y_pct", "crossing", "ctm_daily", "ctm_weekly", "ctm_monthly",
+      "ribbon_m", "ribbon_stack", "ribbon_above", "ribbon_emas", "vs_ema50_pct", "vs_ema200_pct", "vs_slowest_ema_pct",
+      "fib_m", "fib_trend", "fib_reading", "fib_swing_high", "fib_swing_low"];
     const win = state.scan.lookback === "2500" ? "2500D" : "Max";
     const sc = state.scan.scale === "log" ? "Log" : "Lin";
     const lines = [head.join(",")].concat(lastScanRows.map((row) => {
@@ -778,7 +830,9 @@
       return [row[F.ticker], row[F.name], row[F.index], row[F.kind], row[F.sector], row[F.detail], row[F.currency],
         hy == null ? null : hy.toFixed(1), row[F.w0], win, sc,
         b.z, b.dz, b.r, b.n, b.trend_pct, row[F.close], b.mean_now, b.mean_1y, b.to_mean_1y_pct, row[F.cross],
-        row[F.ctm_d], row[F.ctm_w], row[F.ctm_m]]
+        row[F.ctm_d], row[F.ctm_w], row[F.ctm_m],
+        row[F.rib], stackOf(row), row[F.rib_ab], row[F.rib_ev], row[F.rib_d50], row[F.rib_d200], row[F.rib_dslow],
+        row[F.fib_r], row[F.fib_dir] === "U" ? "Uptrend" : row[F.fib_dir] === "D" ? "Downtrend" : null, fibOf(row), row[F.fib_hd], row[F.fib_ld]]
         .map((v) => (v == null ? "" : `"${String(v).replace(/"/g, '""')}"`)).join(",");
     }));
     const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
@@ -902,9 +956,9 @@
     $("scanFilters").addEventListener("click", (ev) => {
       const f = state.scan.f;
       if (ev.target.closest("[data-fall]")) {
-        ["kind", "type", "venue", "cls"].forEach((k) => f[k].clear());
+        ["kind", "type", "venue", "cls", "stack", "fib"].forEach((k) => f[k].clear());
       } else if (ev.target.closest("[data-freset]")) {
-        ["kind", "type", "venue", "cls"].forEach((k) => f[k].clear());
+        ["kind", "type", "venue", "cls", "stack", "fib"].forEach((k) => f[k].clear());
         f.hideHedged = false; f.hideEsg = false; f.minYears = 0;
       } else return;
       state.scan.shown = 300;

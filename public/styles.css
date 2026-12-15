@@ -1801,8 +1801,18 @@ body.sd-modal-lock { overflow: hidden; }
 
 /* Chande Trend Meter cells (StockCharts zones) */
 .ctm-tag { font-variant-numeric: tabular-nums; font-weight: 600; }
-.ctm-vs { color: #10d070; }
-.ctm-s { color: #22c55e; }
-.ctm-w { color: #86efac; }
-.ctm-f { color: #c99a2e; }
-.ctm-d { color: #f23645; }
+.ctm-vs, .tv-table td.ctm-vs { color: #10d070; }
+.ctm-s, .tv-table td.ctm-s { color: #22c55e; }
+.ctm-w, .tv-table td.ctm-w { color: #86efac; }
+.ctm-f, .tv-table td.ctm-f { color: #c99a2e; }
+.ctm-d, .tv-table td.ctm-d { color: #f23645; }
+/* Monthly EMA ribbon and Auto Fib (ema_fib.py) */
+.rf-tag { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.rf-sub { display: block; font-size: 11px; font-weight: 400; color: var(--tv-muted); }
+.rf-B, .tv-table td.rf-B { color: #26a69a; }
+.rf-X, .tv-table td.rf-X { color: #c99a2e; }
+.rf-R, .tv-table td.rf-R { color: #f23645; }
+.rf-W, .tv-table td.rf-W { color: var(--tv-dim); }
+.rf-buy, .tv-table td.rf-buy { color: #26a69a; }
+.rf-sell, .tv-table td.rf-sell { color: #f23645; }
+.rf-high, .tv-table td.rf-high { color: #2962ff; }
