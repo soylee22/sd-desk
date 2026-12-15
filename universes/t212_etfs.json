@@ -2068,17 +2068,6 @@
   "t212": "3SDEl_EQ"
  },
  {
-  "ticker": "3SDO.L",
-  "alt": "",
-  "name": "GraniteShares 3x Short Diageo",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "GBX",
-  "isin": "XS2710197422",
-  "t212": "3SDOl_EQ"
- },
- {
   "ticker": "3SFP.L",
   "alt": "",
   "name": "GraniteShares 3x Short Meta Platforms",
@@ -33187,6 +33176,17 @@
   "t212": "V3NBl_EQ"
  },
  {
+  "ticker": "V3NM.L",
+  "alt": "",
+  "name": "Vanguard ESG North America All Cap (Dist)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000L2ZNB07",
+  "t212": "V3NMl_EQ"
+ },
+ {
   "ticker": "V3PB.L",
   "alt": "",
   "name": "Vanguard ESG Developed Asia-Pacific All Cap (Acc)",
@@ -33209,26 +33209,26 @@
   "t212": "V3PMl_EQ"
  },
  {
-  "ticker": "V3RE.AS",
+  "ticker": "V3RE.L",
   "alt": "",
   "name": "Vanguard ESG EUR Corporate Bond (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
-  "currency": "EUR",
+  "currency": "GBP",
   "isin": "IE000QADMYA3",
-  "t212": "V3REa_EQ"
+  "t212": "V3REl_EQ"
  },
  {
-  "ticker": "V3RF.DE",
+  "ticker": "V3RF.L",
   "alt": "",
   "name": "Vanguard ESG EUR Corporate Bond (Dist)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
-  "currency": "EUR",
+  "currency": "GBP",
   "isin": "IE000F37PGZ3",
-  "t212": "V3RFd_EQ"
+  "t212": "V3RFl_EQ"
  },
  {
   "ticker": "V3RP.L",
@@ -33240,17 +33240,6 @@
   "currency": "GBP",
   "isin": "IE000UQLOH05",
   "t212": "V3RPl_EQ"
- },
- {
-  "ticker": "V3YL.DE",
-  "alt": "",
-  "name": "Vanguard ESG North America All Cap (Dist)",
-  "kind": "ETF",
-  "sector": "Broad market",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE000L2ZNB07",
-  "t212": "V3YLd_EQ"
  },
  {
   "ticker": "V50D.DE",
@@ -33473,17 +33462,6 @@
   "t212": "VCPAl_EQ"
  },
  {
-  "ticker": "VDCA.L",
-  "alt": "",
-  "name": "Vanguard USD Corporate 1-3 Year Bond (Acc)",
-  "kind": "ETF",
-  "sector": "Bonds and debt",
-  "detail": "",
-  "currency": "USD",
-  "isin": "IE00BGYWSV06",
-  "t212": "VDCAl_EQ"
- },
- {
   "ticker": "VDCE.DE",
   "alt": "",
   "name": "Vanguard USD Corporate Bond (Acc)",
@@ -33572,15 +33550,15 @@
   "t212": "VEAYd_EQ"
  },
  {
-  "ticker": "VECA.DE",
+  "ticker": "VECA.L",
   "alt": "",
   "name": "Vanguard EUR Corporate Bond (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
-  "currency": "EUR",
+  "currency": "GBP",
   "isin": "IE00BGYWT403",
-  "t212": "VECAd_EQ"
+  "t212": "VECAl_EQ"
  },
  {
   "ticker": "VECP.L",
@@ -33704,6 +33682,17 @@
   "t212": "VERXl_EQ"
  },
  {
+  "ticker": "VETA.L",
+  "alt": "",
+  "name": "Vanguard EUR Eurozone Government Bond (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE00BH04GL39",
+  "t212": "VETAl_EQ"
+ },
+ {
   "ticker": "VETY.L",
   "alt": "",
   "name": "Vanguard EUR Eurozone Government Bond (Dist)",
@@ -33823,17 +33812,6 @@
   "currency": "EUR",
   "isin": "IE00BH04FZ00",
   "t212": "VGCFd_EQ"
- },
- {
-  "ticker": "VGEA.DE",
-  "alt": "",
-  "name": "Vanguard EUR Eurozone Government Bond (Acc)",
-  "kind": "ETF",
-  "sector": "Bonds and debt",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00BH04GL39",
-  "t212": "VGEAd_EQ"
  },
  {
   "ticker": "VGED.L",
@@ -34023,15 +34001,15 @@
   "t212": "VITDl_EQ"
  },
  {
-  "ticker": "VITS.DE",
+  "ticker": "VITS.L",
   "alt": "",
   "name": "Vanguard US Treasury 3-7 Year Bond (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
-  "currency": "EUR",
+  "currency": "USD",
   "isin": "IE000VZ8BBU9",
-  "t212": "VITSd_EQ"
+  "t212": "VITSl_EQ"
  },
  {
   "ticker": "VJPB.L",
@@ -34089,15 +34067,15 @@
   "t212": "VLDPl_EQ"
  },
  {
-  "ticker": "VLDS.DE",
+  "ticker": "VLDS.L",
   "alt": "",
   "name": "Vanguard US Treasury 7-10 Year Bond (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
-  "currency": "EUR",
+  "currency": "USD",
   "isin": "IE000UXDT343",
-  "t212": "VLDSd_EQ"
+  "t212": "VLDSl_EQ"
  },
  {
   "ticker": "VLUA.L",
@@ -34408,6 +34386,17 @@
   "t212": "VRVGl_EQ"
  },
  {
+  "ticker": "VSCA.L",
+  "alt": "",
+  "name": "Vanguard USD Corporate 1-3 Year Bond (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE00BGYWSV06",
+  "t212": "VSCAl_EQ"
+ },
+ {
   "ticker": "VSMD.L",
   "alt": "",
   "name": "Vanguard FTSE Global Small-Cap (Dist)",
@@ -34485,15 +34474,15 @@
   "t212": "VUDPd_EQ"
  },
  {
-  "ticker": "VUDS.DE",
+  "ticker": "VUDS.L",
   "alt": "",
   "name": "Vanguard US Treasury 1-3 Year Bond (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
-  "currency": "EUR",
+  "currency": "USD",
   "isin": "IE000H3Q3AF6",
-  "t212": "VUDSd_EQ"
+  "t212": "VUDSl_EQ"
  },
  {
   "ticker": "VUDY.L",
@@ -34573,26 +34562,26 @@
   "t212": "VUTYl_EQ"
  },
  {
-  "ticker": "VUYA.DE",
+  "ticker": "VUYA.L",
   "alt": "",
   "name": "Vanguard USD High Yield Corporate Bond (Acc)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
-  "currency": "EUR",
+  "currency": "USD",
   "isin": "IE000TF6B304",
-  "t212": "VUYAd_EQ"
+  "t212": "VUYAl_EQ"
  },
  {
-  "ticker": "VUYD.DE",
+  "ticker": "VUYD.L",
   "alt": "",
   "name": "Vanguard USD High Yield Corporate Bond (Dist)",
   "kind": "ETF",
   "sector": "Bonds and debt",
   "detail": "",
-  "currency": "EUR",
+  "currency": "USD",
   "isin": "IE0007XDORZ1",
-  "t212": "VUYDd_EQ"
+  "t212": "VUYDl_EQ"
  },
  {
   "ticker": "VWO",
