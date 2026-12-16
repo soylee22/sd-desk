@@ -225,15 +225,6 @@
   "isin": "GB0000653112"
  },
  {
-  "ticker": "BASC.L",
-  "name": "Brown Advisory US Smaller Companies",
-  "kind": "IT",
-  "sector": "Factor / style",
-  "detail": "North American Smaller Companies",
-  "currency": "GBX",
-  "isin": "GB0003463402"
- },
- {
   "ticker": "BBOX.L",
   "name": "Tritax Big Box REIT",
   "kind": "IT",
