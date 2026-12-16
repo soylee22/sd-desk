@@ -2772,17 +2772,6 @@
   "t212": "4UB1d_EQ"
  },
  {
-  "ticker": "4UB9.DE",
-  "alt": "",
-  "name": "UBS MSCI World Socially Responsible (Dist)",
-  "kind": "ETF",
-  "sector": "Broad market",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00BK72HH44",
-  "t212": "4UB9d1_EQ"
- },
- {
   "ticker": "4UBB.DE",
   "alt": "",
   "name": "UBS Core MSCI USA (Acc)",
@@ -3342,6 +3331,17 @@
   "currency": "GBP",
   "isin": "CH0454664001",
   "t212": "ABTCGBPs_EQ"
+ },
+ {
+  "ticker": "ACIE.DE",
+  "alt": "",
+  "name": "Franklin MSCI All Country IMI (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000PGO3MB3",
+  "t212": "ACIEd_EQ"
  },
  {
   "ticker": "ACSW.AS",
@@ -4147,6 +4147,17 @@
   "t212": "ANSDd_EQ"
  },
  {
+  "ticker": "ANSS.L",
+  "alt": "",
+  "name": "Leverage Shares -3x Short Anthropic (Acc)",
+  "kind": "ETF",
+  "sector": "Leveraged / inverse",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "XS3577638193",
+  "t212": "ANSSl_EQ"
+ },
+ {
   "ticker": "ANXG.L",
   "alt": "",
   "name": "Amundi Nasdaq-100 Swap (Acc)",
@@ -4772,6 +4783,17 @@
   "currency": "GBP",
   "isin": "IE000YKHGYN2",
   "t212": "AWEGl_EQ"
+ },
+ {
+  "ticker": "AWSG.L",
+  "alt": "",
+  "name": "UBS MSCI ACWI Socially Responsible (Dist)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "IE00BDR55B48",
+  "t212": "AWSGl_EQ"
  },
  {
   "ticker": "AXEE.L",
@@ -9372,6 +9394,17 @@
   "t212": "DIVUl_EQ"
  },
  {
+  "ticker": "DIVY.L",
+  "alt": "",
+  "name": "Amundi S&P US High Dividend Yield (Dist)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE000N0LED67",
+  "t212": "DIVYl_EQ"
+ },
+ {
   "ticker": "DJAM.DE",
   "alt": "",
   "name": "Amundi Dow Jones Industrial Average (Dist)",
@@ -9955,6 +9988,17 @@
   "t212": "EACWm_EQ"
  },
  {
+  "ticker": "EAGB.L",
+  "alt": "",
+  "name": "Franklin Euro Aggregate Bond (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000C9KZ7X1",
+  "t212": "EAGBl_EQ"
+ },
+ {
   "ticker": "EAH.DE",
   "alt": "",
   "name": "Amundi Euro Government Green Bond (Acc)",
@@ -9986,6 +10030,17 @@
   "currency": "USD",
   "isin": "IE000WQJ37B1",
   "t212": "EATUl_EQ"
+ },
+ {
+  "ticker": "EBCA.DE",
+  "alt": "",
+  "name": "iShares EUR Investment Grade Corp Bond Active (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000N66MWZ0",
+  "t212": "EBCAd_EQ"
  },
  {
   "ticker": "EBIZ.L",
@@ -10945,6 +11000,17 @@
   "t212": "ELCRl_EQ"
  },
  {
+  "ticker": "ELEX.L",
+  "alt": "",
+  "name": "Amundi Global Electrification Infrastructure (Acc)",
+  "kind": "ETF",
+  "sector": "Infrastructure",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE0004LE6CM5",
+  "t212": "ELEXl_EQ"
+ },
+ {
   "ticker": "EM1A.DE",
   "alt": "",
   "name": "VanEck US Fallen Angel High Yield Bond (Acc)",
@@ -11627,6 +11693,17 @@
   "t212": "EQACm_EQ"
  },
  {
+  "ticker": "EQAW.DE",
+  "alt": "",
+  "name": "Amundi World Equity Enhanced Active (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000SUZX5N6",
+  "t212": "EQAWd_EQ"
+ },
+ {
   "ticker": "EQCH.SW",
   "alt": "",
   "name": "Invesco EQQQ Nasdaq-100 (Acc)",
@@ -12230,6 +12307,17 @@
   "currency": "EUR",
   "isin": "FR0011550193",
   "t212": "ETSZd_EQ"
+ },
+ {
+  "ticker": "EU03.DE",
+  "alt": "",
+  "name": "iShares EUR Govt Bond 0-3 month (Dist)",
+  "kind": "ETF",
+  "sector": "Cash / money market",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000LJ2O0V5",
+  "t212": "EU03d_EQ"
  },
  {
   "ticker": "EUAU.MI",
@@ -12925,6 +13013,17 @@
   "t212": "EXXWd_EQ"
  },
  {
+  "ticker": "EYBA.DE",
+  "alt": "",
+  "name": "iShares European High Yield Corp Bond Active (Acc)",
+  "kind": "ETF",
+  "sector": "Bonds and debt",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000BC7K6I4",
+  "t212": "EYBAd_EQ"
+ },
+ {
   "ticker": "EYED.L",
   "alt": "",
   "name": "iShares MSCI Europe Energy Sector (Dist)",
@@ -13486,6 +13585,17 @@
   "t212": "FGGGl_EQ"
  },
  {
+  "ticker": "FGLG.L",
+  "alt": "",
+  "name": "Fidelity Global Equity Enhanced Yield (Dist)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000R0M7C70",
+  "t212": "FGLGl_EQ"
+ },
+ {
   "ticker": "FGLR.L",
   "alt": "",
   "name": "Fidelity Global Equity Research Enhanced (Acc)",
@@ -13539,6 +13649,17 @@
   "currency": "EUR",
   "isin": "IE000B4NK9I9",
   "t212": "FGZJd_EQ"
+ },
+ {
+  "ticker": "FGZK.DE",
+  "alt": "",
+  "name": "UBS Global Equity Income Plus (Dist)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "IE000TGK2UK9",
+  "t212": "FGZKd_EQ"
  },
  {
   "ticker": "FHYG.L",
@@ -15939,6 +16060,17 @@
   "t212": "GSSSl_EQ"
  },
  {
+  "ticker": "GSWX.L",
+  "alt": "",
+  "name": "Goldman Sachs Alpha Enhanced World ex USA Equity Active (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE0004VOU3Y2",
+  "t212": "GSWXl_EQ"
+ },
+ {
   "ticker": "GSXG.DE",
   "alt": "",
   "name": "Goldman Sachs Global Green Bond (Dist)",
@@ -16971,6 +17103,17 @@
   "currency": "GBP",
   "isin": "IE000893FCN6",
   "t212": "HQIEl_EQ"
+ },
+ {
+  "ticker": "HROS.L",
+  "alt": "",
+  "name": "HSBC MSCI CHINA ROBOTICS (Acc)",
+  "kind": "ETF",
+  "sector": "Thematic",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000TMA3NX9",
+  "t212": "HROSl_EQ"
  },
  {
   "ticker": "HRUD.L",
@@ -19930,6 +20073,17 @@
   "currency": "GBX",
   "isin": "IE00BD1F4K20",
   "t212": "IUSFl_EQ"
+ },
+ {
+  "ticker": "IUSI.AS",
+  "alt": "",
+  "name": "iShares US Property Yield (Acc)",
+  "kind": "ETF",
+  "sector": "Property",
+  "detail": "",
+  "currency": "USD",
+  "isin": "IE00BKPT2R27",
+  "t212": "IUSIa_EQ"
  },
  {
   "ticker": "IUSP.L",
@@ -23573,6 +23727,17 @@
   "t212": "M30Gl_EQ"
  },
  {
+  "ticker": "M9SV.L",
+  "alt": "",
+  "name": "Market Access STOXX China A Minimum Variance Index (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "LU1750178011",
+  "t212": "M9SVl_EQ"
+ },
+ {
   "ticker": "MACG.L",
   "alt": "",
   "name": "iShares Conservative Portfolio (Acc)",
@@ -23958,6 +24123,17 @@
   "t212": "MG3Sl_EQ"
  },
  {
+  "ticker": "MGMS.L",
+  "alt": "",
+  "name": "M&G Global Maxima Equity (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000AEM1K78",
+  "t212": "MGMSl_EQ"
+ },
+ {
   "ticker": "MGT.PA",
   "alt": "",
   "name": "Amundi DJ Global Titans 50 (Dist)",
@@ -24244,6 +24420,17 @@
   "t212": "MPXGl_EQ"
  },
  {
+  "ticker": "MSAG.L",
+  "alt": "",
+  "name": "Morgan Stanley AI & Tech Diffusion (Acc)",
+  "kind": "ETF",
+  "sector": "Technology",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000HIVDLU1",
+  "t212": "MSAGl_EQ"
+ },
+ {
   "ticker": "MSAP.L",
   "alt": "",
   "name": "Invesco MSCI Saudi Arabia (Acc)",
@@ -24286,6 +24473,17 @@
   "currency": "GBX",
   "isin": "LU1681047236",
   "t212": "MSEDl_EQ"
+ },
+ {
+  "ticker": "MSEG.L",
+  "alt": "",
+  "name": "Morgan Stanley Future of Energy (Acc)",
+  "kind": "ETF",
+  "sector": "Sector",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000J4HQ8L0",
+  "t212": "MSEGl_EQ"
  },
  {
   "ticker": "MSET.DE",
@@ -24341,6 +24539,17 @@
   "currency": "GBX",
   "isin": "XS3430765092",
   "t212": "MSKYl_EQ"
+ },
+ {
+  "ticker": "MSMG.L",
+  "alt": "",
+  "name": "Morgan Stanley Multipolar World (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000M404MN7",
+  "t212": "MSMGl_EQ"
  },
  {
   "ticker": "MSRG.L",
@@ -24418,6 +24627,17 @@
   "currency": "EUR",
   "isin": "LU1686832194",
   "t212": "MTHp_EQ"
+ },
+ {
+  "ticker": "MTOP.L",
+  "alt": "",
+  "name": "Morgan Stanley Europe Top Picks (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000R6NWCI1",
+  "t212": "MTOPl_EQ"
  },
  {
   "ticker": "MTVR.DE",
@@ -26334,6 +26554,17 @@
   "t212": "QQQPl_EQ"
  },
  {
+  "ticker": "QREG.L",
+  "alt": "",
+  "name": "Columbia Threadneedle QR Series Global Equity Active (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000M07S996",
+  "t212": "QREGl_EQ"
+ },
+ {
   "ticker": "QSEP.DE",
   "alt": "",
   "name": "First Trust Vest Nasdaq-100 Moderate Buffer - September (Acc)",
@@ -26354,6 +26585,17 @@
   "currency": "EUR",
   "isin": "IE000SNCKVM9",
   "t212": "QSPDd_EQ"
+ },
+ {
+  "ticker": "QTF.L",
+  "alt": "",
+  "name": "Quest Global Equity Cashflow Compounder (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000R6OT933",
+  "t212": "QTFl_EQ"
  },
  {
   "ticker": "QUID.L",
@@ -29590,6 +29832,17 @@
   "t212": "SRIUCp_EQ"
  },
  {
+  "ticker": "SRIW.L",
+  "alt": "",
+  "name": "UBS MSCI World Socially Responsible (Dist)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "IE00BK72HH44",
+  "t212": "SRIWl_EQ"
+ },
+ {
   "ticker": "SRSA.L",
   "alt": "",
   "name": "iShares MSCI South Africa (Acc)",
@@ -31636,6 +31889,17 @@
   "t212": "UC79l_EQ"
  },
  {
+  "ticker": "UC87.L",
+  "alt": "",
+  "name": "UBS MSCI Canada (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "LU1130156323",
+  "t212": "UC87l_EQ"
+ },
+ {
   "ticker": "UC96.L",
   "alt": "",
   "name": "UBS Factor MSCI USA Prime Value Screened (Dist)",
@@ -31711,6 +31975,17 @@
   "currency": "EUR",
   "isin": "LU1806495575",
   "t212": "UCRPd_EQ"
+ },
+ {
+  "ticker": "UE24.AS",
+  "alt": "",
+  "name": "UBS MSCI Singapore (Dist)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "EUR",
+  "isin": "LU1169825954",
+  "t212": "UE24a_EQ"
  },
  {
   "ticker": "UEEA.DE",
@@ -36234,6 +36509,17 @@
   "t212": "WXBTl_EQ"
  },
  {
+  "ticker": "WXMC.L",
+  "alt": "",
+  "name": "UBS MSCI World ex Mega Cap (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "IE0002THYAT9",
+  "t212": "WXMCl_EQ"
+ },
+ {
   "ticker": "X014.DE",
   "alt": "",
   "name": "Amundi MSCI Pacific ESG Broad Transition (Dist)",
@@ -38599,15 +38885,15 @@
   "t212": "XMEUl_EQ"
  },
  {
-  "ticker": "XMGA.DE",
+  "ticker": "XMGA.L",
   "alt": "",
   "name": "Amundi MSCI USA Ex Mega Cap (Acc)",
   "kind": "ETF",
   "sector": "Broad market",
   "detail": "",
-  "currency": "EUR",
+  "currency": "GBP",
   "isin": "IE000XL4IXU1",
-  "t212": "XMGAd_EQ"
+  "t212": "XMGAl_EQ"
  },
  {
   "ticker": "XMIB.DE",
@@ -39567,6 +39853,17 @@
   "t212": "XT2Dl_EQ"
  },
  {
+  "ticker": "XTAX.L",
+  "alt": "",
+  "name": "Xtrackers Global Equity Top Active (Acc)",
+  "kind": "ETF",
+  "sector": "Broad market",
+  "detail": "",
+  "currency": "GBP",
+  "isin": "IE000X4A4GV2",
+  "t212": "XTAXl_EQ"
+ },
+ {
   "ticker": "XTC5.DE",
   "alt": "",
   "name": "Xtrackers II iTraxx Crossover Short Daily Swap (Acc)",
@@ -40414,6 +40711,17 @@
   "t212": "YAMAl_EQ"
  },
  {
+  "ticker": "YAML.L",
+  "alt": "",
+  "name": "IncomeShares MLP & Energy Infrastructure AMLP Options (Dist)",
+  "kind": "ETF",
+  "sector": "Sector",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "XS3583399210",
+  "t212": "YAMLl_EQ"
+ },
+ {
   "ticker": "YARI.L",
   "alt": "",
   "name": "IncomeShares Artificial Intelligence Leaders (Dist)",
@@ -40612,6 +40920,17 @@
   "t212": "YIREl_EQ"
  },
  {
+  "ticker": "YITA.L",
+  "alt": "",
+  "name": "IncomeShares Aerospace & Defense ITA Options (Dist)",
+  "kind": "ETF",
+  "sector": "Sector",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "XS3583398758",
+  "t212": "YITAl_EQ"
+ },
+ {
   "ticker": "YLRC.L",
   "alt": "",
   "name": "IncomeShares Lam Research LRCX Options (Dist)",
@@ -40667,6 +40986,17 @@
   "t212": "YMUIl_EQ"
  },
  {
+  "ticker": "YMWD.L",
+  "alt": "",
+  "name": "IncomeShares MSCI World URTH Options (Dist)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "XS3343239359",
+  "t212": "YMWDl_EQ"
+ },
+ {
   "ticker": "YNFL.L",
   "alt": "",
   "name": "IncomeShares Netflix NFLX Options (Dist)",
@@ -40709,6 +41039,17 @@
   "currency": "GBX",
   "isin": "XS3299469166",
   "t212": "YRIOl_EQ"
+ },
+ {
+  "ticker": "YSHD.L",
+  "alt": "",
+  "name": "IncomeShares US Dividend Leaders SCHD Options (Dist)",
+  "kind": "ETF",
+  "sector": "Factor / style",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "XS3337234333",
+  "t212": "YSHDl_EQ"
  },
  {
   "ticker": "YSLM.L",
@@ -40775,6 +41116,17 @@
   "currency": "GBX",
   "isin": "XS3337373701",
   "t212": "YURNl_EQ"
+ },
+ {
+  "ticker": "YVNQ.L",
+  "alt": "",
+  "name": "IncomeShares Vanguard Real Estate VNQ Options (Dist)",
+  "kind": "ETF",
+  "sector": "Property",
+  "detail": "",
+  "currency": "GBX",
+  "isin": "XS3583399053",
+  "t212": "YVNQl_EQ"
  },
  {
   "ticker": "YWTI.L",
