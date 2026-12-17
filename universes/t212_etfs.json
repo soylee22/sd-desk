@@ -1672,17 +1672,6 @@
   "t212": "3LOIl_EQ"
  },
  {
-  "ticker": "3LRD.L",
-  "alt": "",
-  "name": "GraniteShares 3x Long Royal Dutch Shell",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "GBX",
-  "isin": "XS2710197851",
-  "t212": "3LRDl_EQ"
- },
- {
   "ticker": "3LRI.L",
   "alt": "",
   "name": "GraniteShares 3x Long Rio Tinto",
@@ -2363,17 +2352,6 @@
   "currency": "GBP",
   "isin": "XS3091646797",
   "t212": "3SSMl_EQ"
- },
- {
-  "ticker": "3SSQ.MI",
-  "alt": "",
-  "name": "GraniteShares 3x Short Square",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "XS2836701123",
-  "t212": "3SSQm_EQ"
  },
  {
   "ticker": "3STP.L",
@@ -28136,17 +28114,6 @@
   "currency": "GBX",
   "isin": "XS2800709557",
   "t212": "SFB3l_EQ"
- },
- {
-  "ticker": "SFNE.L",
-  "alt": "",
-  "name": "GraniteShares 1x Short FAANG",
-  "kind": "ETF",
-  "sector": "Leveraged / inverse",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "XS2679090162",
-  "t212": "SFNEl_EQ"
  },
  {
   "ticker": "SGB3.L",
