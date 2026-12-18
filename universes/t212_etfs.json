@@ -38137,17 +38137,6 @@
   "t212": "XFFEl_EQ"
  },
  {
-  "ticker": "XFPS.DE",
-  "alt": "",
-  "name": "Invesco STOXX Europe 600 Optimised Financial Services (Acc)",
-  "kind": "ETF",
-  "sector": "Sector",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00B5MTYK77",
-  "t212": "XFPSd_EQ"
- },
- {
   "ticker": "XFRM.L",
   "alt": "",
   "name": "WisdomTree Broad Commodities Ex-Agriculture and Livestock",
@@ -38973,17 +38962,6 @@
   "t212": "XMOVd_EQ"
  },
  {
-  "ticker": "XMPS.DE",
-  "alt": "",
-  "name": "Invesco STOXX Europe 600 Optimised Media (Acc)",
-  "kind": "ETF",
-  "sector": "Sector",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00B5MTZ488",
-  "t212": "XMPSd_EQ"
- },
- {
   "ticker": "XMTD.L",
   "alt": "",
   "name": "Xtrackers MSCI Taiwan (Acc)",
@@ -39367,17 +39345,6 @@
   "currency": "EUR",
   "isin": "IE000TSML5I8",
   "t212": "XRMEd_EQ"
- },
- {
-  "ticker": "XRPS.DE",
-  "alt": "",
-  "name": "Invesco STOXX Europe 600 Optimised Retail (Acc)",
-  "kind": "ETF",
-  "sector": "Sector",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00B5MTZM66",
-  "t212": "XRPSd_EQ"
  },
  {
   "ticker": "XRSG.L",
@@ -39862,17 +39829,6 @@
   "currency": "EUR",
   "isin": "LU2928641757",
   "t212": "XTMTd_EQ"
- },
- {
-  "ticker": "XTPS.DE",
-  "alt": "",
-  "name": "Invesco STOXX Europe 600 Optimised Travel & Leisure (Acc)",
-  "kind": "ETF",
-  "sector": "Sector",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00B5MJYC95",
-  "t212": "XTPSd_EQ"
  },
  {
   "ticker": "XU10.DE",
