@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T22:49:21Z",
+  "updated_at": "2026-12-21T22:50:29Z",
   "count": 9,
   "latest": "2026-12-21",
   "editions": [
@@ -7,13 +7,13 @@
       "date": "2026-12-21",
       "beat": "core-liquidity",
       "kicker": "LIQUIDITY & CORE DESK",
-      "title": "Why Bitcoin and long bonds are buckling while sterling cash calls time",
-      "standfirst": "Central banks from Washington to Frankfurt have refused to blink on inflation, pushing 10-year Treasury yields back near 5% and draining $1.7bn from US Bitcoin ETFs this month. As global equities slip below trend, sterling investors face a sharp tug-of-war between cheapened US valuations and fading price momentum.",
+      "title": "Equities stage a year-end bounce while Bitcoin and long bonds stay pinned",
+      "standfirst": "Global shares surged back above trend on Monday, lifting the S&P 500 to 7,349 and pulling MSCI World back over its 40-week moving average. Yet Bitcoin stayed stuck below $45,000 and 20-year US Treasuries sank deeper below trend after December's central bank tightening.",
       "desk_action": "BUY CSP1 + SWEEP IGL5",
       "desk_tone": "deploy",
       "read_time_min": 6,
-      "word_count": 1297,
-      "published_at": "2026-12-21T22:49:21Z",
+      "word_count": 1241,
+      "published_at": "2026-12-21T22:50:29Z",
       "file": "data/dispatches/2026-12-21.json"
     },
     {
