@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-21",
+  "beat": "core-liquidity",
+  "kicker": "LIQUIDITY & CORE DESK",
+  "title": "Why Bitcoin and long bonds are buckling while sterling cash calls time",
+  "standfirst": "Central banks from Washington to Frankfurt have refused to blink on inflation, pushing 10-year Treasury yields back near 5% and draining $1.7bn from US Bitcoin ETFs this month. As global equities slip below trend, sterling investors face a sharp tug-of-war between cheapened US valuations and fading price momentum.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-15 (21:27 UTC) · Global Macro & Scanners 2026-12-15 (21:09 UTC)",
+  "summary_points": [
+    "**Liquidity's twin casualties sit side by side:** Bitcoin's slide toward $45,000 amid $1.71bn of December spot ETF withdrawals mirrors the pain in 20-year US Treasuries, showing that digital tokens still trade as high-beta liquidity barometers rather than inflation shields.",
+    "**Central banks closed the year with a hawkish wall:** Following the Federal Reserve's December hike to 4.00%-4.25% and the European Central Bank's move to 2.75% on 17 December, the Bank of England held at 4.00% only on a knife-edge 5-4 vote.",
+    "**Trend signals have turned cautious on global shares:** iShares Core MSCI World (SWDA) dropped 1.69% beneath its 40-week moving average as Nvidia, Alphabet, Microsoft, and TSMC all traded below their 21-month averages.",
+    "**Mean reversion asks for nerve ahead of January:** Despite weak momentum across mega-cap technology, unhedged sterling S&P 500 tracker CSP1 sits deep enough below its post-2010 trend to trigger a systematic sweep out of stretched short-dated UK gilts."
+  ],
+  "key_table": {
+    "title": "Liquidity barometer, bond curves, and core sterling desk (as of 15 December 2026)",
+    "headers": [
+      "Instrument",
+      "Sleeve / Role",
+      "Close",
+      "Full Log Z",
+      "Trend / Momentum"
+    ],
+    "rows": [
+      [
+        "UK Gilts 0-5y (IGL5.L)",
+        "Core Desk: Cash Shelter",
+        "£5.73",
+        "+2.17 SD",
+        "W-CTM 94.6 (V. Strong Up)"
+      ],
+      [
+        "FTSE 100 Acc (CUKX.L)",
+        "Core Desk: UK Equity",
+        "21,970p",
+        "+1.89 SD",
+        "+8.51% vs 21M SMA"
+      ],
+      [
+        "MSCI EM Acc (SEMA.L)",
+        "Core Desk: Emerging",
+        "4,203p",
+        "+0.90 SD",
+        "+2.69% vs 21M SMA"
+      ],
+      [
+        "MSCI Japan Acc (SJPA.L)",
+        "Core Desk: Japan",
+        "5,816p",
+        "+0.60 SD",
+        "+7.61% vs 21M SMA"
+      ],
+      [
+        "MSCI World Acc (SWDA.L)",
+        "Global Equity Tilt",
+        "10,416p",
+        "NEUTRAL (2500D)",
+        "-1.69% vs 40W SMA (BELOW 1250D)"
+      ],
+      [
+        "S&P 500 Acc (CSP1.L)",
+        "Core Desk: US Equity",
+        "58,567p",
+        "-1.34 SD",
+        "+5.67% vs 21M SMA (W-CTM 51.3)"
+      ],
+      [
+        "US Treasuries 20y+ (TLT)",
+        "Long Sovereign Duration",
+        "$82.33",
+        "-1.99 SD",
+        "+51.3% 1Y mean pull"
+      ],
+      [
+        "Bitcoin (BTC-USD)",
+        "Global Liquidity Gauge",
+        "$45,305.8",
+        "-2.26 SD",
+        "ETF outflows ~$1.71bn Dec"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "When risk-free cash beats distant promises",
+      "paragraphs": [
+        "Every tightening cycle eventually reveals which assets were living on abundant liquidity and which were paying their way out of current cash flow. Heading into the final fortnight of 2026, the sharpest message in global markets is not coming from a single earnings report or a quiet holiday session in London. It is sitting at the bottom of the cross-asset ledger, where Bitcoin and twenty-year US Treasuries are nursing almost identical bruises.",
+        "The culprit is a central bank wall that refused to crumble in December. On 9 December, the Federal Open Market Committee under Chair Kevin Warsh voted 12 to 0 to raise the federal funds target range by a quarter point to 4.00%-4.25%, its second increase of the year, while signalling little patience for stubborn price pressures. Eight days later, the European Central Bank followed with a 25-basis-point hike that lifts its deposit rate to 2.75% on 23 December, pointing to a more persistent energy shock than policymakers had budgeted for.",
+        "Even the Bank of England's decision on 17 December to hold Bank Rate at 4.00% brought cold comfort. Five members of the Monetary Policy Committee, including Governor Andrew Bailey, backed a pause after November's increase, while four hawks pushed immediately for 4.25% with UK consumer price inflation stuck at 3.6% and projected to crest near 4% in mid-2027. With benchmark 10-year Treasury yields testing 5% again and short-term sovereign paper paying handsomely, investors have stopped subsidising long-dated promises. The Bank of England even left open the prospect of another rise as soon as February 2027 if pay growth or utility bills refuse to cool."
+      ],
+      "chart_id": "cross-asset"
+    },
+    {
+      "heading": "Crypto loses its digital gold disguise",
+      "paragraphs": [
+        "Nowhere is that repricing plainer than in digital assets. Bitcoin slipped to $45,306 in our mid-December scan and broke beneath the $45,000 threshold over the past week as institutional money headed for the exit. According to fund flow figures tracked across US spot Bitcoin exchange-traded funds, redemptions hit roughly $902m in the week to 18 December alone, pushing cumulative December outflows above $1.71bn across heavyweight vehicles such as BlackRock's IBIT and Fidelity's FBTC.",
+        "Notice how poorly Bitcoin's old marketing pitch has held up against real commodities. Gold sits quietly above trend around $3,730 an ounce and Brent crude holds near $81.62 a barrel, both supported by geopolitical risk and sticky energy supply, while copper trades near $5.32 a pound. Bitcoin, Ethereum, and Solana, by contrast, have tumbled right alongside long-duration government bonds. When safe Treasury bills yield above 4% with zero volatility, holding a non-yielding token suddenly carries a steep opportunity cost, turning spot ETF pipelines into a direct conduit for macro deleveraging.",
+        "That correlation matters well beyond crypto trading desks. Because digital assets sit at the speculative edge of global liquidity, their slump to more than two standard deviations below long-run trend acts as an early warning light for risk appetite everywhere else. Derivatives markets have already purged hundreds of millions of dollars of leveraged long bets, yet fresh spot buyers remain scarce while dollar borrowing costs stay firm and sterling drifts toward $1.28. Ahead of a hefty year-end Bitcoin options expiry around $45,000, liquidity rather than narrative is setting the clearing price."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "The duration split across government bond curves",
+      "paragraphs": [
+        "Fixed-income markets tell the same story with sharper arithmetic. Across UK gilts, US Treasuries, and Eurozone sovereigns, the front end has behaved like an impregnable bunker while the long end has absorbed the full force of fiscal deficits and hawkish central bank projections. Short-dated UK gilts sit near +2.17 SD above their historical path with strong upward weekly trend momentum, giving cautious sterling savers steady capital preservation alongside attractive running yield.",
+        "Walk out past seven years on any major curve and the picture darkens immediately. US Treasuries in the 7-10 year and 20-year-plus buckets trade deep below their long-run trends, matched by Eurozone 15-30 year sovereigns and UK index-linked gilts. Even inflation protection has failed to shelter linker holders because real discount rates have done the heavy lifting: when policy rates stay elevated into 2027, duration math punishes distant principal repayments regardless of whether coupons are indexed to retail prices.",
+        "For UK savers, this split explains why parking spare cash in short-dated gilts felt so painless throughout the autumn. The paradox is that the very success of those short bonds is now triggering the next systematic move. When defensive shelters become stretched well above their own long-run trend while equities pull back, disciplined asset allocators have to decide whether comfort has turned into complacency."
+      ],
+      "chart_id": "bond-curves"
+    },
+    {
+      "heading": "A classic clash between cheapness and momentum",
+      "paragraphs": [
+        "That tension lands squarely on the Core 5-ETF desk ahead of January's first trading day on 4 January. In London, unhedged S&P 500 accumulator CSP1 slipped to 58,567p, sitting at -1.34 SD relative to its steep post-2010 compounding path. Because short-dated UK gilts exceed the +1.5 SD threshold, the systematic allocation rule flashes a clear deploy signal: direct fresh contributions into US equities and sweep parked gilt reserves across as well, rather than chasing London's FTSE 100 tracker CUKX near +1.89 SD or adding to Japan and emerging markets while both sit comfortably above trend.",
+        "Yet a glance at trend-following gauges explains why many discretionary investors are hesitating. Global developed tracker SWDA fell 1.69% beneath its 40-week moving average to 10,416p, pushing its five-year channel into negative territory, even as both SWDA and FTSE All-World tracker VWRP still cling roughly 5% above their slower 21-month averages. Look beneath the index bonnet at the world's twenty largest companies and the drag is obvious: Nvidia sits roughly a third below its 21-month moving average with weak weekly momentum, joined below trend by Alphabet, Microsoft, JPMorgan Chase, Tesla, and TSMC. Only pockets of semiconductor memory, healthcare, and old-economy stalwarts such as Micron, Eli Lilly, and Berkshire Hathaway keep the upper half of the leaderboard green.",
+        "Why does US equity exposure look cheap in CSP1 while the headline S&P 500 index at 6,896 remains above its multi-decade regression line? Two forces are at work. First, CSP1 measures the post-financial-crisis sterling compounding regime, where an annualised 15.3% slope sets a far higher bar than a century-long dollar chart. Second, breadth beneath Wall Street's headline index has thinned dramatically: almost a third of S&P 500 constituents sit more than one standard deviation below their ten-year trends, whereas London's FTSE 100 and Tokyo's Nikkei 225 retain broad participation across banks, utilities, and machinery. Buying CSP1 here does not mean ignoring weak mega-cap momentum. It means recognising that disciplined systematic rebalancing is supposed to feel uncomfortable when liquidity is tight and crowd favourites are out of favour."
+      ],
+      "chart_id": "top20-sma"
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: global liquidity cycles and crypto carry fragility",
+    "paragraphs": [
+      "Two landmark studies clarify why December's tightening cycle hit Bitcoin, long-dated sovereign bonds, and mega-cap growth stocks through the same pipe. In **The Review of Financial Studies** (2020), **Silvia Miranda-Agrippino and Hélène Rey** show that a single Global Financial Cycle governs capital flows, risk premia, and asset prices worldwide, driven primarily by US monetary policy. When the Federal Reserve tightens, global financial intermediaries shrink their balance sheets and cut risk exposure simultaneously across borders, explaining why tighter dollar liquidity pulls down spot crypto ETFs and long-duration assets together.",
+      "On the mechanics inside digital markets, **Maik Schmeling, Andreas Schrimpf, and Karamfil Todorov** analyse the Bitcoin and Ethereum futures basis in **BIS Working Paper No. 1087** (2023), *Crypto Carry*. They document that crypto carry averages over 10% annually and spikes far higher during bull runs because trend-chasing retail demand collides with tight limits to arbitrage among institutional intermediaries. When global liquidity reverses and retail leverage unwinds, those thin arbitrage buffers vanish, turning Bitcoin into an amplified gauge of marginal risk appetite rather than a steady store of value."
+    ]
+  },
+  "charts": [
+    {
+      "id": "cross-asset",
+      "file": "data/dispatches/charts/2026-12-21-01-cross-asset.png",
+      "title": "Cross-asset valuation spectrum",
+      "caption": "Full-history weekly log-regression Z-scores across the core 5-ETF desk, sovereign bonds, commodities, and crypto."
+    },
+    {
+      "id": "bond-curves",
+      "file": "data/dispatches/charts/2026-12-21-03-bond-curves.png",
+      "title": "Sovereign bond duration curves",
+      "caption": "Duration-bucketed weekly log Z-scores across UK Gilts, US Treasuries, and Eurozone government bonds."
+    },
+    {
+      "id": "top20-sma",
+      "file": "data/dispatches/charts/2026-12-21-04-top20-sma.png",
+      "title": "Global Top 20 mega-caps vs 21-month moving average",
+      "caption": "Where the world's 20 largest listed companies trade relative to their 21-month SMA, alongside Weekly CTM momentum readings."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Reserve issues FOMC statement (Target range raised to 4 to 4-1/4 percent)",
+      "outlet": "Board of Governors of the Federal Reserve System",
+      "date": "9 Dec 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+      "title": "Monetary Policy Summary and minutes, December 2026 (Bank Rate maintained at 4% by 5-4 vote)",
+      "outlet": "Bank of England",
+      "date": "17 Dec 2026",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+    },
+    {
+      "title": "Monetary policy decisions (Key ECB interest rates raised by 25 bps, deposit rate to 2.75%)",
+      "outlet": "European Central Bank",
+      "date": "17 Dec 2026",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/index.en.html"
+    },
+    {
+      "title": "United States 10-Year Bond Yield & GBP/USD Market Data",
+      "outlet": "Trading Economics",
+      "date": "21 Dec 2026",
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+    },
+    {
+      "title": "US spot Bitcoin ETF outflows reach $902m in week to 18 Dec ($1.71bn monthly redemptions)",
+      "outlet": "Bitcoin.com News / SoSoValue",
+      "date": "21 Dec 2026",
+      "url": "https://news.bitcoin.com/"
+    },
+    {
+      "title": "U.S. Monetary Policy and the Global Financial Cycle (The Review of Economic Studies Vol. 87, No. 6, pp. 2754-2776)",
+      "outlet": "Silvia Miranda-Agrippino & Helene Rey",
+      "date": "2020",
+      "url": "https://doi.org/10.1093/restud/rdaa019"
+    },
+    {
+      "title": "Crypto Carry (BIS Working Papers No. 1087)",
+      "outlet": "Maik Schmeling, Andreas Schrimpf & Karamfil Todorov",
+      "date": "2023",
+      "url": "https://www.bis.org/publ/work1087.pdf"
+    }
+  ],
+  "word_count": 1297,
+  "read_time_min": 6,
+  "published_at": "2026-12-21T22:49:21Z"
+}
