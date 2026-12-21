@@ -2697,7 +2697,7 @@
  {
   "ticker": "400X.DE",
   "alt": "",
-  "name": "SPDR S&P 400 US Mid Cap Leaders (Acc)",
+  "name": "State Street SPDR S&P 400 U.S. Mid Cap Leaders (Acc)",
   "kind": "ETF",
   "sector": "Factor / style",
   "detail": "",
@@ -17085,7 +17085,7 @@
  {
   "ticker": "HROS.L",
   "alt": "",
-  "name": "HSBC MSCI CHINA ROBOTICS (Acc)",
+  "name": "HSBC MSCI China Robotics (Acc)",
   "kind": "ETF",
   "sector": "Thematic",
   "detail": "",
@@ -18977,7 +18977,7 @@
  {
   "ticker": "IMID.L",
   "alt": "",
-  "name": "SPDR MSCI All Country World Investable Market (Acc)",
+  "name": "State Street SPDR MSCI All Country World Investable Market (Acc)",
   "kind": "ETF",
   "sector": "Broad market",
   "detail": "",
@@ -29493,7 +29493,7 @@
  {
   "ticker": "SPX5.L",
   "alt": "",
-  "name": "SPDR S&P 500 (Dist)",
+  "name": "State Street SPDR S&P 500 (Dist)",
   "kind": "ETF",
   "sector": "Broad market",
   "detail": "",
@@ -30362,7 +30362,7 @@
  {
   "ticker": "SUST.DE",
   "alt": "",
-  "name": "SPDR MSCI Resilient Future (Acc)",
+  "name": "State Street SPDR MSCI Resilient Future (Acc)",
   "kind": "ETF",
   "sector": "Thematic",
   "detail": "",
@@ -30439,7 +30439,7 @@
  {
   "ticker": "SWLD.L",
   "alt": "",
-  "name": "SPDR MSCI World (Acc)",
+  "name": "State Street SPDR MSCI World (Acc)",
   "kind": "ETF",
   "sector": "Broad market",
   "detail": "",
