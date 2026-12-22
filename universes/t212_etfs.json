@@ -5214,17 +5214,6 @@
   "t212": "BD30d_EQ"
  },
  {
-  "ticker": "BE26.DE",
-  "alt": "",
-  "name": "Invesco BulletShares 2026 EUR Corporate Bond (Dist)",
-  "kind": "ETF",
-  "sector": "Bonds and debt",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE000AYJ75E5",
-  "t212": "BE26d_EQ"
- },
- {
   "ticker": "BE27.DE",
   "alt": "",
   "name": "Invesco BulletShares 2027 EUR Corporate Bond (Dist)",
@@ -5753,17 +5742,6 @@
   "t212": "BRTUl_EQ"
  },
  {
-  "ticker": "BS26.DE",
-  "alt": "",
-  "name": "Invesco BulletShares 2026 USD Corporate Bond (Dist)",
-  "kind": "ETF",
-  "sector": "Bonds and debt",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE000O36LOH8",
-  "t212": "BS26d_EQ"
- },
- {
   "ticker": "BS27.DE",
   "alt": "",
   "name": "Invesco BulletShares 2027 USD Corporate Bond (Dist)",
@@ -5817,17 +5795,6 @@
   "currency": "EUR",
   "isin": "IE000I25S1V5",
   "t212": "BSE0d_EQ"
- },
- {
-  "ticker": "BSE6.DE",
-  "alt": "",
-  "name": "Invesco BulletShares 2026 EUR Corporate Bond (Acc)",
-  "kind": "ETF",
-  "sector": "Bonds and debt",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE0004QWOTD5",
-  "t212": "BSE6d_EQ"
  },
  {
   "ticker": "BSE7.DE",
@@ -8613,17 +8580,6 @@
   "t212": "CT2Bl_EQ"
  },
  {
-  "ticker": "CTBA.DE",
-  "alt": "",
-  "name": "Invesco S&P 500 CTB Net Zero Pathway ESG (Acc)",
-  "kind": "ETF",
-  "sector": "Broad market",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE000N1ZEIG9",
-  "t212": "CTBAd_EQ"
- },
- {
   "ticker": "CTCE.L",
   "alt": "",
   "name": "iShares MSCI China Tech (Acc)",
@@ -10756,17 +10712,6 @@
   "currency": "EUR",
   "isin": "LU2090062865",
   "t212": "EGV7d_EQ"
- },
- {
-  "ticker": "EGVA.DE",
-  "alt": "",
-  "name": "Invesco EUR Government and Related Green Bond Weighted (Acc)",
-  "kind": "ETF",
-  "sector": "Bonds and debt",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE0007BT2BH8",
-  "t212": "EGVAd_EQ"
  },
  {
   "ticker": "EGVD.DE",
