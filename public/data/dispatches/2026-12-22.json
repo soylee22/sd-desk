@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-22",
+  "beat": "single-stocks",
+  "kicker": "GLOBAL EQUITIES & BREADTH",
+  "title": "Washington hits Nvidia as five per cent yields split Wall Street from London",
+  "standfirst": "A unanimous House export-control bill and an S&P credit downgrade knocked Nvidia and chip-design software sharply lower on Tuesday, snapping the S&P 500's winning streak. Yet beneath the index surface, the real story is how badly American constituent breadth lags London and Tokyo as 10-year Treasury yields return above five per cent.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-22 (21:26 UTC) · Global Macro & Scanners 2026-12-22 (22:31 UTC)",
+  "summary_points": [
+    "**Export law and governance hit US silicon:** Nvidia dropped 4.6% to $134.93 after Congress sent the Export Controls Modernization Act of 2026 to the White House and S&P Global lowered Nvidia's credit rating to AA-, while chip-design software providers Cadence and Synopsys tumbled more than 10%.",
+    "**Wall Street's headline calm masks thin breadth:** Although the S&P 500 still sits comfortably above its post-war trajectory at 7,318, the median constituent trades slightly below its ten-year trend, with 28.1% of members in deep pullbacks against 45.4% riding above trend in London.",
+    "**London shrugs off a Reckitt warning:** Even after Reckitt Benckiser cut its 2026 sales outlook for the second time in two months on Chinese social-commerce curbs, the FTSE 100 climbed to 10,802 on energy, banking, and defensive cash flows.",
+    "**Crude oil and five per cent yields squeeze duration:** Renewed Houthi attacks on Saudi energy infrastructure lifted WTI crude back above its long-run mean to $84.52 and kept 10-year US Treasury yields near 5.02%, punishing long-duration software, luxury, and housing shares."
+  ],
+  "key_table": {
+    "title": "Global single-stock dispersion and mega-cap leaders vs laggards (22 December 2026)",
+    "headers": [
+      "Company (Ticker)",
+      "Index · Sector",
+      "Close",
+      "10Y Log Z / 21M SMA",
+      "Trend Fit (R)"
+    ],
+    "rows": [
+      [
+        "Fair Isaac (FICO)",
+        "S&P 500 · IT",
+        "$626.79",
+        "-3.84 SD",
+        "0.932"
+      ],
+      [
+        "Hermès (RMS.PA)",
+        "Euro Stoxx 50 · Discretionary",
+        "EUR 1,183.00",
+        "-3.78 SD",
+        "0.930"
+      ],
+      [
+        "NVR, Inc. (NVR)",
+        "S&P 500 · Homebuilding",
+        "$4,804.88",
+        "-3.53 SD",
+        "0.909"
+      ],
+      [
+        "ServiceNow (NOW)",
+        "S&P 500 · IT",
+        "$78.90",
+        "-3.13 SD",
+        "0.871"
+      ],
+      [
+        "Cadence Design (CDNS)",
+        "S&P 500 · Chip EDA",
+        "$277.71",
+        "-3.10 SD (-0.81 wk)",
+        "0.973"
+      ],
+      [
+        "Synopsys (SNPS)",
+        "S&P 500 · Chip EDA",
+        "$422.10",
+        "-2.46 SD (-0.47 wk)",
+        "0.941"
+      ],
+      [
+        "NVIDIA (NVDA)",
+        "Top 20 · Semiconductors",
+        "$134.93 (-4.6%)",
+        "-25.2% vs 21M SMA",
+        "W-CTM 23.8 (WAIT)"
+      ],
+      [
+        "Microsoft (MSFT)",
+        "Top 20 · Cloud & Software",
+        "$458.91 (+0.0%)",
+        "-0.8% vs 21M SMA",
+        "W-CTM 47.1 (WAIT)"
+      ],
+      [
+        "Coca-Cola (KO)",
+        "S&P 500 · Staples",
+        "$93.28",
+        "+2.39 SD",
+        "0.968"
+      ],
+      [
+        "Amgen (AMGN)",
+        "S&P 500 · Health Care",
+        "$466.96",
+        "+2.93 SD",
+        "0.961"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "A narrow market meets a twin Washington shock",
+      "paragraphs": [
+        "Wall Street likes to pretend that mega-cap concentration is somebody else's problem until Washington and the rating agencies remind investors who sets the rules. On Tuesday, the S&P 500 slipped 0.4% to 7,318.07 and the Nasdaq Composite dropped 1.1% to 24,745.98, snapping a multi-day year-end advance after semiconductor shares absorbed two distinct blows in less than twenty-four hours.",
+        "First came Congress. Late on Monday, following unanimous Senate approval over the weekend, the House voted 331-0 to pass the Export Controls Modernization Act of 2026 and send it to the White House. The bill strips discretion from the executive branch by barring advanced artificial intelligence processors from China, imposing tracking requirements on data-centre chips, and extending licensing rules to remote cloud access. Then, on Tuesday morning, S&P Global Ratings cut Nvidia's long-term credit rating one notch from AA to AA- with a negative outlook, pointing to internal control weaknesses and ongoing export compliance probes.",
+        "Nvidia fell 4.6% to $134.93, dragging AMD down 5.8%, TSMC down 3.1%, and Broadcom down 2.7%. Yet the sharper tremor ran one layer further up the semiconductor design stack. Electronic design automation specialists Cadence Design Systems and Synopsys both plunged more than 10% on fears that tighter licensing walls will choke off Chinese chip-design revenue. Cadence closed at $277.71, pushing a franchise with one of the cleanest decade-long growth records in American software down to -3.10 SD below its ten-year trend."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Why London shrugged while New York wobbled",
+      "paragraphs": [
+        "What happened across the Atlantic at the very same time exposes the real fault line in global equities. London suffered its own blue-chip disappointment on Tuesday when Reckitt Benckiser cut its full-year 2026 like-for-like revenue growth forecast for the second time in under two months, trimming guidance to 3.0%-3.5% after tougher Chinese rules on social-commerce promotions sent fourth-quarter China sales tumbling by mid-teen percentages. Reckitt shares fell roughly 8% to 5,042p.",
+        "Even so, the FTSE 100 rose to 10,802.30. That contrast is not a fluke of holiday trading. Across the 869 companies tracked in the global single-stock scanner, the S&P 500 still wears an elevated full-history score (+1.36 SD above its post-war compounding line), yet open the bonnet on its 498 members and the median American stock sits slightly below its ten-year trajectory at -0.07 SD. Fully 28.1% of S&P 500 constituents are trading more than one standard deviation below their decade trend, while only 18.1% sit comfortably above it.",
+        "London and Tokyo look almost inverted. In the FTSE 100, 45.4% of members trade above +1 SD and only 10.3% sit depressed, pushing the median British large-cap near the top of its ten-year range. Japan's Nikkei 225 shows a similarly broad foundation, with 39.7% of its 224 stocks riding high and just 3.6% underwater even after Tuesday's tech-led 0.7% dip from Monday's peak above 61,438. Sector medians tell the same story: banking, foods, chemicals, machinery, and energy lead the global league table, while materials and consumer discretionary bring up the rear."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "Five per cent yields and the punishment of distant cash flows",
+      "paragraphs": [
+        "If export legislation explains why chip designers stumbled on Tuesday, the bond market explains why so many former growth darlings were already lying on the floor. Crude oil jumped roughly 3% after Houthi drone and missile strikes targeted Saudi energy facilities, including the Othmaniyah gas plant and sites near Riyadh and Jazan, alongside tanker incidents near the Strait of Hormuz. West Texas Intermediate crude crossed back above its historical average to $84.52 a barrel, while Brent held above $91 in the snapshot and tested $93 intraday.",
+        "Higher energy prices hit a bond market that had no room for inflation surprises after central banks tightened policy earlier this month. Benchmark 10-year US Treasury yields pushed back above 5.0% to roughly 5.02% ahead of Wednesday's PCE inflation release, pinning 20-year-plus US Treasuries at $79.88 (-2.12 SD) and dragging Eurozone long bonds and UK index-linked gilts deep into negative territory. Only short-dated UK gilts, sitting stretched above their long-run trend, have shielded defensive savers from rising discount rates.",
+        "Put a 5% risk-free rate beside the list of deeply discounted high-fit equities and the pattern ceases to look random. The market is not selling corporate quality indiscriminately. It is repricing anything whose equity value sits far out in the future or depends on cheap borrowing. Credit-scoring monopoly Fair Isaac, software leader ServiceNow, tax and accounting group Intuit, French luxury house Hermès, and US homebuilders NVR and Lennar all trade roughly three standard deviations or more beneath their ten-year compounding slopes. Meanwhile, investors crowd into immediate, visible cash generation: Coca-Cola, Amgen, Quest Diagnostics, and Japanese security firm SECOM sit near multi-year highs, while London oil major BP crossed back above its upper trend band."
+      ],
+      "chart_id": "bond-curves"
+    },
+    {
+      "heading": "The Top 20 AI split leaves two giants isolated",
+      "paragraphs": [
+        "The same sorting mechanism is tearing through the world's twenty largest listed companies. A month ago, artificial intelligence hardware moved as a single bloc. Today, only two members of the global Top 20 sit below their 21-month moving averages: Microsoft, hovering fractionally under trend at $458.91, and Nvidia, now stranded 25.2% beneath its 21-month average with weekly trend momentum falling to 23.8.",
+        "Compare that with the rest of the compute and memory chain. Micron Technology still sits nearly 56% above its 21-month average and AMD more than 51% above, even after both fell on Tuesday alongside Nvidia. South Korea's Samsung Electronics climbed 4.2% to ₩185,600 in its latest close, holding 12% above trend, while SK Hynix sits 24.4% above. Outside silicon, old-economy cash machines and diversified platforms have quietly taken the wheel: Exxon Mobil gained 1.8% to sit 17.6% above its 21-month average, Berkshire Hathaway rose 1.1%, Visa sits 24.3% above trend with top-decile momentum, and Eli Lilly leads pharma nearly 30% above its long-run line.",
+        "For sterling allocators watching the Core Desk countdown to 4 January, that internal split produces a counter-intuitive discipline. Unhedged sterling S&P 500 tracker CSP1 still sits modestly below its steep post-2010 path while FTSE 100 tracker CUKX and short UK gilts trade stretched above theirs, keeping the mechanical rule on deploy. Yet anyone buying US large caps today is no longer buying a uniform momentum tide: they are stepping into a market where mega-cap index weights mask bruised software compounders and a growing gulf between present cash and distant promises."
+      ],
+      "chart_id": "top20-sma"
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: cash-flow duration and geopolitical decoupling",
+    "paragraphs": [
+      "Two empirical studies illuminate why a five per cent Treasury yield and an export-control vote divide global stock markets so cleanly. In **The Journal of Finance** (2023), **Niels Joachim Gormsen and Eben Lazarus** examine single-stock dividend futures in *Duration-Driven Returns* and show that standard equity factors such as value and profitability carry vastly different maturities. Stocks whose valuations rely on cash flows ten or twenty years away behave like long-dated bonds: when the long end of the yield curve shifts up, their multiples compress violently, whereas near-term cash earners such as banks, energy producers, and consumer staples retain their footing.",
+      "Tuesday's semiconductor rout also fits the supply-chain channel documented by **Matteo Crosignani, Lina Han, Marco Macchiavelli, and André F. Silva** in **Federal Reserve Bank of New York Staff Report No. 1096** (2024), *Geopolitical Risk and Decoupling: Evidence from U.S. Export Controls*. Studying prior US semiconductor restrictions, the authors find that export controls force targeted suppliers to sever profitable foreign relationships and incur heavy compliance costs, producing sharper equity drawdowns among upstream chip and design firms than among downstream customers that can source elsewhere or pass costs along."
+    ]
+  },
+  "charts": [
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-22-06-stocks-sectors.png",
+      "title": "Under the surface of 869 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    },
+    {
+      "id": "bond-curves",
+      "file": "data/dispatches/charts/2026-12-22-03-bond-curves.png",
+      "title": "Sovereign bond duration curves",
+      "caption": "Duration-bucketed weekly log Z-scores across UK Gilts, US Treasuries, and Eurozone government bonds."
+    },
+    {
+      "id": "top20-sma",
+      "file": "data/dispatches/charts/2026-12-22-04-top20-sma.png",
+      "title": "Global Top 20 mega-caps vs 21-month moving average",
+      "caption": "Where the world's 20 largest listed companies trade relative to their 21-month SMA, alongside Weekly CTM momentum readings."
+    }
+  ],
+  "sources": [
+    {
+      "title": "House passes bill to limit AI chip exports in wake of Nvidia hearings, following the Senate",
+      "outlet": "PBS News",
+      "date": "21 Dec 2026",
+      "url": "https://www.pbs.org/newshour/politics/watch-house-passes-bill-to-limit-ai-chip-exports-in-wake-of-nvidia-hearings-following-the-senate"
+    },
+    {
+      "title": "S&P cuts Nvidia credit rating, slaps negative outlook amid governance concerns",
+      "outlet": "Investing.com",
+      "date": "22 Dec 2026",
+      "url": "https://www.investing.com/news/stock-market-news/sp-cuts-nvidia-credit-rating-slaps-negative-outlook-amid-governance-concerns-432SI-3522101"
+    },
+    {
+      "title": "Warum fällt die Cadence-Aktie heute? (Cadence and Synopsys drop on China chip-export restrictions)",
+      "outlet": "Aktiencheck",
+      "date": "22 Dec 2026",
+      "url": "https://aktiencheck.de/artikel/warum-faellt-cadence-aktie-heute-22-dezember-2026"
+    },
+    {
+      "title": "Pre-Close Trading Statement (2026 Core Reckitt LFL revenue outlook trimmed to 3.0% to 3.5%)",
+      "outlet": "Reckitt Benckiser Group plc",
+      "date": "22 Dec 2026",
+      "url": "https://www.reckitt.com/news/pre-close-trading-statement/"
+    },
+    {
+      "title": "Reckitt Benckiser pares back sales outlook again on China social-commerce curbs",
+      "outlet": "ITV News",
+      "date": "22 Dec 2026",
+      "url": "https://www.itv.com/news/2026-12-22/reckitt-benckiser-pares-back-sales-outlook-again"
+    },
+    {
+      "title": "Perspective: Morning Commentary for December 22, 2026 (10-year Treasury at 5.02%, crude surges on Houthi strikes)",
+      "outlet": "StoneX",
+      "date": "22 Dec 2026",
+      "url": "https://www.stonex.com/en-us/insights/perspective-morning-commentary-for-december-22-2026-12-22/"
+    },
+    {
+      "title": "How major US stock indexes fared Tuesday, Dec. 22, 2026",
+      "outlet": "Associated Press / Post Register",
+      "date": "22 Dec 2026",
+      "url": "https://www.postregister.com/business/how-major-us-stock-indexes-fared-tuesday-12-22-2026/article_c54d589b-672e-5c50-99b8-ccb97c51825e.html"
+    },
+    {
+      "title": "Japan Stock Market (Nikkei 225) Market Data",
+      "outlet": "Trading Economics",
+      "date": "22 Dec 2026",
+      "url": "https://tradingeconomics.com/japan/stock-market"
+    },
+    {
+      "title": "Duration-Driven Returns (The Journal of Finance Vol. 78, No. 3, pp. 1393-1447)",
+      "outlet": "Niels Joachim Gormsen & Eben Lazarus",
+      "date": "2023",
+      "url": "https://doi.org/10.1111/jofi.13216"
+    },
+    {
+      "title": "Geopolitical Risk and Decoupling: Evidence from U.S. Export Controls (NY Fed Staff Report No. 1096)",
+      "outlet": "Matteo Crosignani, Lina Han, Marco Macchiavelli & André F. Silva",
+      "date": "2024",
+      "url": "https://www.newyorkfed.org/research/staff_reports/sr1096.html"
+    }
+  ],
+  "word_count": 1259,
+  "read_time_min": 6,
+  "published_at": "2026-12-22T22:48:52Z"
+}
