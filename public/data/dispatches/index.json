@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-22T22:48:52Z",
-  "count": 10,
-  "latest": "2026-12-22",
+  "updated_at": "2026-12-23T22:48:48Z",
+  "count": 11,
+  "latest": "2026-12-23",
   "editions": [
+    {
+      "date": "2026-12-23",
+      "beat": "bonds-commodities",
+      "kicker": "RATES & REAL ASSETS",
+      "title": "Why 50,000 on the Dow still cannot rescue long bonds or gold",
+      "standfirst": "The Dow Jones Industrial Average crossed 50,000 on Wednesday as calmer oil prices lifted Wall Street into Christmas. Yet a three-year high in core US inflation kept ten-year yields above five per cent, leaving long sovereign debt, inflation linkers, and bullion trapped under the weight of tight money.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 6,
+      "word_count": 1360,
+      "published_at": "2026-12-23T22:48:48Z",
+      "file": "data/dispatches/2026-12-23.json"
+    },
     {
       "date": "2026-12-22",
       "beat": "single-stocks",
