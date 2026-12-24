@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-24",
+  "beat": "countries-fx",
+  "kicker": "GLOBAL EQUITIES & FX",
+  "title": "Why Italy, Poland, and the Nordics are outrunning Wall Street into Christmas",
+  "standfirst": "The S&P 500 wrapped up Christmas Eve near record highs after Washington and Beijing extended their trade truce until July 2027. Yet across 28 national stock markets, Europe's bank-heavy periphery, Taiwan, and Nordic exporters are setting the pace while Hong Kong, China, and Latin America remain stuck in the cellar.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-24 (21:29 UTC) · Global Macro & Scanners 2026-12-24 (22:34 UTC)",
+  "summary_points": [
+    "**Wall Street is only fifth in the global pecking order:** Even with the S&P 500 closing Christmas Eve at 7,430.93 after a six-month extension of the US-China trade truce, Italy, Taiwan, Poland, and Norway all sit further above their long-run growth trends.",
+    "**Europe's old-economy breadth outshines New York:** Banking, foods, chemicals, and machinery lead global sector rankings, lifting more than two-fifths of blue-chip stocks in London, Tokyo, and the Eurozone well ahead of trend while a quarter of S&P 500 members remain depressed.",
+    "**A trade truce cannot shield silicon or emerging markets from tighter money:** Taiwan logged the week's sharpest pullback on new US chip export rules, South Korea slipped back below its upper band, and Reserve Bank of India rate hikes kept Mumbai lagging.",
+    "**Sterling compounding splits price charts from total returns:** With the pound hovering near $1.28 after a split Bank of England hold at 4.00%, London's FTSE 100 looks near fair value on price alone yet stretched once reinvested dividends are included."
+  ],
+  "key_table": {
+    "title": "Global country benchmarks and sterling lens snapshot (24 December 2026)",
+    "headers": [
+      "Market / Sleeve",
+      "Benchmark",
+      "Close",
+      "Full Log Z",
+      "1W Chg"
+    ],
+    "rows": [
+      [
+        "Italy",
+        "FTSE MIB (FTSEMIB.MI)",
+        "51,193.0",
+        "+2.42 SD",
+        "+0.08 SD"
+      ],
+      [
+        "Taiwan",
+        "TAIEX (^TWII)",
+        "37,271.1",
+        "+2.41 SD",
+        "-0.12 SD"
+      ],
+      [
+        "Poland",
+        "Poland ETF (EPOL)",
+        "$40.57",
+        "+2.33 SD",
+        "+0.12 SD"
+      ],
+      [
+        "Norway",
+        "OBX Norway (OBX.OL)",
+        "2,065.97",
+        "+1.58 SD",
+        "+0.15 SD"
+      ],
+      [
+        "United States (USD)",
+        "S&P 500 (^GSPC)",
+        "7,430.93",
+        "+1.40 SD",
+        "+0.04 SD"
+      ],
+      [
+        "Sweden",
+        "OMX Stockholm 30 (^OMX)",
+        "3,364.91",
+        "+1.29 SD",
+        "+0.23 SD"
+      ],
+      [
+        "South Korea",
+        "KOSPI (^KS11)",
+        "5,223.44",
+        "+0.99 SD",
+        "+0.05 SD"
+      ],
+      [
+        "United Kingdom (Price)",
+        "FTSE 100 (^FTSE)",
+        "10,938.0",
+        "+0.15 SD",
+        "+0.09 SD"
+      ],
+      [
+        "India",
+        "Nifty 50 (^NSEI)",
+        "25,526.0",
+        "-0.23 SD",
+        "-0.07 SD"
+      ],
+      [
+        "China",
+        "MSCI China (MCHI)",
+        "$47.60",
+        "-0.95 SD",
+        "+0.14 SD"
+      ],
+      [
+        "Mexico",
+        "IPC Mexico (^MXX)",
+        "70,820.6",
+        "-1.27 SD",
+        "+0.03 SD"
+      ],
+      [
+        "Hong Kong",
+        "Hang Seng (^HSI)",
+        "22,593.5",
+        "-1.44 SD",
+        "+0.07 SD"
+      ],
+      [
+        "UK Large Cap (GBP Acc)",
+        "iShares FTSE 100 (CUKX.L)",
+        "22,685p",
+        "+2.23 SD",
+        "+3.14%"
+      ],
+      [
+        "US Large Cap (GBP Acc)",
+        "iShares S&P 500 (CSP1.L)",
+        "62,586p",
+        "-0.33 SD",
+        "+3.35%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Wall Street hits a record yet finishes fifth",
+      "paragraphs": [
+        "American investors heading off for Christmas dinner could be forgiven for assuming Wall Street still owns the global leaderboard. On Thursday's shortened Christmas Eve session, the S&P 500 rose roughly 0.7% to close at 7,430.93, sealing a 1.78% weekly gain after US Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced a six-month extension of the Busan trade truce with China through July 10, 2027. Keeping broad bilateral tariffs on ice and preserving rare-earth supply chains gave equities one last festive lift even with US 10-year Treasury yields pinned around five per cent.",
+        "Step back to look across all 28 national benchmarks, however, and a far stranger pecking order emerges. At +1.40 SD above its long-run trajectory, the United States sits only fifth in the global standings. Ahead of New York stand Milan, Taipei, Warsaw, and Oslo, while the past week's sharpest upward sprint belonged not to Silicon Valley but to Stockholm, Helsinki, and Sydney.",
+        "That geographic inversion captures the defining market shift at the close of 2026. For more than a decade, owning the rest of the world looked like an expensive apology for missing American software monopolies. Today, sticky global inflation, 4% to 5% policy rates, and a booming European banking cycle have turned index geography upside down. Markets packed with lenders, miners, and industrial exporters are outrunning their historical trends while heavy tech markets digest higher discount rates and tighter trade rules."
+      ],
+      "chart_id": "countries"
+    },
+    {
+      "heading": "Why Milan, Warsaw, and the Nordics are eating New York's lunch",
+      "paragraphs": [
+        "Start at the very top of the international table, where Italy's FTSE MIB sits at 51,193 ahead of Milan's Christmas Eve closure, outpacing every developed market relative to its post-2010 path. Piazza Affari's surge rests on an old-fashioned engine: European banks minting wide net interest margins while consolidating across borders. Deal momentum involving UniCredit, Intesa Sanpaolo, and Monte dei Paschi di Siena, paired with calmer Italian fiscal headlines, has turned what was once Europe's chronic problem child into a momentum leader.",
+        "Poland tells an even starker domestic story. Warsaw's blue chips have weathered a sharp corporate income tax hike to 30% on lenders earlier this year because loan demand held up and net interest income stayed fat. Just ahead of the holidays, Poland's financial supervisor signalled that well-capitalised banks may pay out up to 90% of their 2026 profits in dividends, keeping the Polish tracker near the top of the global league table alongside Italy.",
+        "Just beneath those two bank-driven leaders, the Nordic markets swept the weekly momentum board before shutting for Christmas Eve. Sweden led all 28 countries on five-day gains after the Riksbank kept its policy rate steady at 2.0%, giving Stockholm's industrial exporters breathing room. Finland's Helsinki 25 and Denmark's Copenhagen benchmark followed close behind, while Norway climbed into fourth place overall. Oslo's mix of North Sea crude exposure, with Brent near $88 a barrel, and Norges Bank's hawkish vow to hold rates around 4.5% well into 2028 has handed Norwegian financials and energy producers a rare twin tailwind. Australia even joined the holiday charge, breaking past 9,000 on the ASX 200 on Christmas Eve as iron-ore miners rallied."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Beneath the headline, sector breadth splits Europe from the S&P 500",
+      "paragraphs": [
+        "Checking the 869 individual companies tracked across the S&P 500, FTSE 100, Euro Stoxx 50, and Nikkei 225 shows why country rankings look the way they do. Headline US gains continue to lean on a narrow slice of mega-caps, leaving the median American stock virtually flat against its ten-year path. Fully 26% of S&P 500 members sit more than one standard deviation below their decade trend, weighed down by depressed software, luxury, and homebuilding names.",
+        "London, Frankfurt, and Tokyo look almost reversed. Across both the FTSE 100 and the Euro Stoxx 50, more than two-fifths of constituents trade comfortably above their ten-year ranges, and Tokyo's Nikkei 225 shows barely 4.5% of its 224 members in deep pullbacks even around the 60,000 mark. Banking sits first out of 18 global sectors, followed closely by foods, chemicals, and machinery, while consumer discretionary and materials bring up the rear.",
+        "In other words, Europe and Japan are not beating New York because investors suddenly fell in love with European growth forecasts. They are leading because the businesses listed in Milan, Warsaw, London, and Stockholm sell things whose cash flows arrive today rather than ten years from now. When risk-free yields sit above 4%, immediate banking spreads and industrial dividends re-rate higher while distant promises take the valuation haircut."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "Where the US-China truce stops: chips, India, and the cellar",
+      "paragraphs": [
+        "The second half of the global map proves that Wednesday's trade truce extension is no cure-all. Mainland Chinese equities bounced off deeply oversold territory this week after Beijing confirmed the six-month tariff pause, yet Hong Kong's Hang Seng still sits at -1.44 SD at the very foot of the 28-country ladder. Investors welcomed fewer container tariffs, but they remain cautious about sluggish domestic consumer demand and lingering tech-sector scrutiny.",
+        "Geopolitical friction also hit Asia's most crowded winners right at the top of the table. Taiwan logged the steepest weekly drop of any country benchmark after the TAIEX tumbled 3.61% on Wednesday before clawing back 2.06% on Christmas Eve. Even with the Busan tariff truce extended, Washington's bipartisan Export Controls Modernization Act passed Congress this week with strict tracking rules for advanced artificial intelligence chips and secondary pressure on allies, rattling TSMC and chip-supply partners. South Korea's KOSPI also registered the day's lone macro crossing on the dashboard, edging back below +1 SD at 5,223.44 as memory exporters balanced strong AI demand against Washington's tighter hardware rules.",
+        "Elsewhere in emerging markets, local monetary policy rather than trade diplomacy kept indices pinned down. India's Nifty 50 slipped again this week to sit below trend after the Reserve Bank of India hiked its repo rate by 50 basis points to 6.00% in December and warned in Thursday's monthly bulletin that inflation above 6% is becoming entrenched despite brisk 7.9% economic growth. Mexico's IPC sits second from bottom as Banxico holds rates at 6.25% against sticky 4.68% inflation, while Brazil's Bovespa remains dragged down by fiscal budget nerves."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "The sterling lens keeps London's systematic money pointed west",
+      "paragraphs": [
+        "For a British saver translating this global scorecard into actual ISA or SIPP orders ahead of 4 January, currency and dividends create a useful final twist. On a bare local price chart, the FTSE 100 at 10,938 looks completely calm, hugging its multi-decade average while the S&P 500 trades well above its own post-war line. Once reinvested dividends are added inside London-listed accumulating trackers, however, UK large-cap total returns sit stretched near +2.23 SD, nearly matching the front-end UK gilt sleeve that has absorbed so much domestic cash.",
+        "By contrast, the unhedged sterling S&P 500 accumulator CSP1 remains slightly below its steep post-2010 pace even after a 3.35% weekly bounce and a pound trading near $1.28 following the Bank of England's split hold at 4.00%. That leaves the Core Desk rule firmly on BUY CSP1 + SWEEP IGL5 for January's contribution. The lesson from this Christmas Eve map is not to abandon American equities, but to recognise that global diversification is finally earning its keep again."
+      ],
+      "chart_id": "cross-asset"
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: why national borders and sector weights both matter again",
+    "paragraphs": [
+      "The tension running through today's 28-country table sits at the heart of a thirty-year finance debate. In a landmark Journal of Financial Economics study (1994), Steven L. Heston and K. Geert Rouwenhorst decomposed European equity returns into global, industry, and country components, showing that differences in industrial mix explain surprisingly little of international dispersion. Even firms operating in the same sector behave differently across borders because domestic monetary regimes, fiscal rules, and local policy shocks dominate. India's RBI rate-hike drag, Poland's bank dividend ruling, and Taiwan's export-control shock are textbook Heston-Rouwenhorst country effects.",
+      "Yet industrial structure has hardly vanished, as Geert Bekaert, Robert J. Hodrick, and Xiaoyan Zhang demonstrated in The Journal of Finance (2009, NBER Working Paper 11906). Examining country-industry and style portfolios across global markets, they found that the late-1990s spike in global industry comovement was largely tied to the technology boom, while cross-country correlations stayed much lower among value and old-economy stocks outside Europe's monetary union. That explains why a 5% Treasury world divides the globe along two axes at once: bank-and-resource-heavy European indices ride domestic rate tailwinds together, while growth-heavy markets remain tethered to US discount rates and chip geopolitics."
+    ]
+  },
+  "charts": [
+    {
+      "id": "countries",
+      "file": "data/dispatches/charts/2026-12-24-02-countries.png",
+      "title": "Global equity dispersion: 28 national benchmarks",
+      "caption": "All 28 developed and emerging country indices ranked by full-history log Z-score, with 1-week changes in parentheses."
+    },
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-24-06-stocks-sectors.png",
+      "title": "Under the surface of 869 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    },
+    {
+      "id": "cross-asset",
+      "file": "data/dispatches/charts/2026-12-24-01-cross-asset.png",
+      "title": "Cross-asset valuation spectrum",
+      "caption": "Full-history weekly log-regression Z-scores across the core 5-ETF desk, sovereign bonds, commodities, and crypto."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Stock market today: S&P 500, Dow, Nasdaq wrap up holiday-shortened Christmas Eve session higher",
+      "outlet": "TheStreet / US Market Wrap",
+      "date": "24 Dec 2026",
+      "url": "https://www.thestreet.com/"
+    },
+    {
+      "title": "US and China extend Busan Agreement trade truce by six months to July 2027",
+      "outlet": "The Guardian",
+      "date": "23 Dec 2026",
+      "url": "https://www.theguardian.com/"
+    },
+    {
+      "title": "FTSE 100 edges higher in Christmas Eve half-day trading",
+      "outlet": "Stockopedia",
+      "date": "24 Dec 2026",
+      "url": "https://www.stockopedia.com/"
+    },
+    {
+      "title": "Italy Stock Market (FTSE MIB) & European banking rally",
+      "outlet": "Trading Economics",
+      "date": "23 Dec 2026",
+      "url": "https://tradingeconomics.com/italy/stock-market"
+    },
+    {
+      "title": "Polish regulator KNF signals up to 90% bank dividend payouts for 2026",
+      "outlet": "TradingView / Polish Market News",
+      "date": "Dec 2026",
+      "url": "https://www.tradingview.com/"
+    },
+    {
+      "title": "Nordic & European Central Bank December 2026 policy paths (Norges Bank 4.5%, Riksbank 2.0%)",
+      "outlet": "Nordea Economic Outlook",
+      "date": "Dec 2026",
+      "url": "https://corporate.nordea.com/"
+    },
+    {
+      "title": "TAIEX plunges 3.61% on US chip export legislation before rebounding 2.06% on Christmas Eve",
+      "outlet": "Taipei Times / Edge Consultancy",
+      "date": "24 Dec 2026",
+      "url": "https://www.taipeitimes.com/"
+    },
+    {
+      "title": "RBI State of the Economy Bulletin warns of entrenched inflation after 50 bps rate hike to 6.00%",
+      "outlet": "Reserve Bank of India / The Hans India",
+      "date": "24 Dec 2026",
+      "url": "https://www.rbi.org.in/"
+    },
+    {
+      "title": "GBP/USD exchange rate hovers near $1.28 after Bank of England 4.00% hold",
+      "outlet": "Trading Economics",
+      "date": "24 Dec 2026",
+      "url": "https://tradingeconomics.com/united-kingdom/currency"
+    },
+    {
+      "title": "Does Industrial Structure Explain the Benefits of International Diversification? (JFE Vol. 36, No. 1)",
+      "outlet": "Steven L. Heston & K. Geert Rouwenhorst",
+      "date": "1994",
+      "url": "https://doi.org/10.1016/0304-405X(94)90028-0"
+    },
+    {
+      "title": "International Stock Return Comovements (Journal of Finance Vol. 64, No. 6, NBER WP 11906)",
+      "outlet": "Geert Bekaert, Robert J. Hodrick & Xiaoyan Zhang",
+      "date": "2009",
+      "url": "https://www.nber.org/papers/w11906"
+    }
+  ],
+  "word_count": 1396,
+  "read_time_min": 6,
+  "published_at": "2026-12-24T22:48:21Z"
+}

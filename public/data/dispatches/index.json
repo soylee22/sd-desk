@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-23T22:48:48Z",
-  "count": 11,
-  "latest": "2026-12-23",
+  "updated_at": "2026-12-24T22:48:21Z",
+  "count": 12,
+  "latest": "2026-12-24",
   "editions": [
+    {
+      "date": "2026-12-24",
+      "beat": "countries-fx",
+      "kicker": "GLOBAL EQUITIES & FX",
+      "title": "Why Italy, Poland, and the Nordics are outrunning Wall Street into Christmas",
+      "standfirst": "The S&P 500 wrapped up Christmas Eve near record highs after Washington and Beijing extended their trade truce until July 2027. Yet across 28 national stock markets, Europe's bank-heavy periphery, Taiwan, and Nordic exporters are setting the pace while Hong Kong, China, and Latin America remain stuck in the cellar.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 6,
+      "word_count": 1396,
+      "published_at": "2026-12-24T22:48:21Z",
+      "file": "data/dispatches/2026-12-24.json"
+    },
     {
       "date": "2026-12-23",
       "beat": "bonds-commodities",
