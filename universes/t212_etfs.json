@@ -39193,17 +39193,6 @@
   "t212": "XPXJd_EQ"
  },
  {
-  "ticker": "XQPS.DE",
-  "alt": "",
-  "name": "Invesco STOXX Europe 600 Optimised Personal & Household Goods (Acc)",
-  "kind": "ETF",
-  "sector": "Broad market",
-  "detail": "",
-  "currency": "EUR",
-  "isin": "IE00B5MTZ595",
-  "t212": "XQPSd_EQ"
- },
- {
   "ticker": "XQUA.DE",
   "alt": "",
   "name": "Xtrackers ESG USD Emerging Markets Bond Quality Weighted (Dist)",
