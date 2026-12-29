@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-29",
+  "beat": "funds-trusts",
+  "kicker": "LONDON TRUSTS & ETFS",
+  "title": "Five per cent yields leave London trusts fighting the wrapper gap",
+  "standfirst": "As 10-year US Treasury yields push back above five per cent before the Federal Reserve's minutes, investors are paying up for floating-rate cash, defensive dividends, and cybersecurity ETFs. Across London's closed-end investment trusts, the same higher discount rate is splitting property and private equity vehicles wide open even when secondary sales prove their underlying valuations.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-29 (22:15 UTC) · Global Macro & Funds 2026-12-29 (22:38 UTC)",
+  "summary_points": [
+    "**Wrapper divergence in the same asset class:** Liquid property ETFs trade near the top of their post-2010 range while London-listed property investment trusts sit firmly in negative territory as wind-downs like SDCL Efficiency Income absorb steep valuation resets.",
+    "**Floating-rate shelter and cyber defence lead the ETF tape:** With US 10-year yields hovering above 5% ahead of Wednesday's Fed minutes and a $44bn seven-year auction, WisdomTree's USD floating-rate Treasury ETF and four cybersecurity trackers dominate Europe's top rankings.",
+    "**Private equity trusts suffer despite secondary proof:** AIC private equity trusts trade near 25% to 30% discounts even though broader limited-partner stakes are clearing around 87% of net asset value and Oakley Capital sold partial fund interests at just a 5.75% discount.",
+    "**Equity income rides London's breadth wave:** While over a quarter of S&P 500 stocks languish below trend, nearly half of FTSE 100 members sit above their upper band, lifting UK dividend and specialist healthcare credit trusts to multi-year highs."
+  ],
+  "key_table": {
+    "title": "Inside the fund tape: floating-rate and income winners vs discounted trusts (29 Dec 2026)",
+    "headers": [
+      "Vehicle (Ticker)",
+      "Wrapper & Strategy",
+      "Close",
+      "2500D Log Z",
+      "Trend Fit (R)"
+    ],
+    "rows": [
+      [
+        "WisdomTree USD FRN (TFRP.L)",
+        "UCITS ETF: Floating Treasury",
+        "4,885.0p",
+        "+4.20 SD",
+        "0.856"
+      ],
+      [
+        "Rize Cybersecurity (CYBP.L)",
+        "UCITS ETF: Cyber & Privacy",
+        "1,246.2p",
+        "+4.02 SD",
+        "0.789"
+      ],
+      [
+        "JPM Global Eq Prem Inc (JEAG.L)",
+        "UCITS ETF: Covered Call Income",
+        "2,651.5p",
+        "+3.06 SD",
+        "0.905"
+      ],
+      [
+        "BlackRock Inc. & Growth (BRIG.L)",
+        "AIC IT: UK Equity Income",
+        "260.0p",
+        "+2.80 SD",
+        "0.869"
+      ],
+      [
+        "BioPharma Credit (BPCR.L)",
+        "AIC IT: Life Sciences Debt",
+        "$0.990",
+        "+2.24 SD",
+        "0.958"
+      ],
+      [
+        "Fair Oaks AAA CLO (FAAA.L)",
+        "UCITS ETF: Senior AAA CLOs",
+        "€1,016.30",
+        "-0.20 SD (+0.62 wk)",
+        "0.995"
+      ],
+      [
+        "Oakley Capital Inv. (OCI.L)",
+        "AIC IT: Private Equity",
+        "498.0p",
+        "-2.29 SD",
+        "0.955"
+      ],
+      [
+        "HgCapital Trust (HGT.L)",
+        "AIC IT: Software Buyouts",
+        "365.0p",
+        "-2.68 SD",
+        "0.909"
+      ],
+      [
+        "Partners Group PE (PEY.L)",
+        "AIC IT: Global Private Equity",
+        "€6.16",
+        "-3.00 SD",
+        "0.708"
+      ],
+      [
+        "SDCL Efficiency Inc. (SEIT.L)",
+        "AIC IT: Wind-Down Infra",
+        "19.46p",
+        "-3.04 SD",
+        "-0.812"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Five per cent yields redraw the price of patience",
+      "paragraphs": [
+        "Wall Street closed lower for a second consecutive session on Tuesday in thin year-end trading, and the culprit sat squarely on the Treasury curve. Benchmark 10-year US yields pushed back above the 5% threshold, trading around 5.07% to 5.09% as bond investors digested $69bn in two-year and $70bn in five-year auctions ahead of a $44bn seven-year sale and Wednesday's release of the Federal Reserve's December minutes.",
+        "That climb in real yields nudged the S&P 500 down 0.34% to 7,393.40 and trimmed 0.61% from the Nasdaq Composite, while gold softened against a firmer dollar. Across the Atlantic, however, London looked quietly immune: the FTSE 100 edged up 0.1% to 10,945.47, stretching its year-end winning streak to seven sessions on the back of energy, miners, and banks.",
+        "Across global asset classes, the message from fixed income is unforgiving. Long-duration US Treasuries (TLT) sit at -2.14 SD below their post-2010 trajectory, long eurozone government debt and UK index-linked gilts remain mired well below trend, and Bitcoin has slid alongside long bonds. Short-dated UK gilts and cash-like bills, by contrast, hug the top of their historical ranges because investors are demanding immediate, resettable income rather than promises due in 2045."
+      ],
+      "chart_id": "cross-asset"
+    },
+    {
+      "heading": "Same assets, opposite wrappers",
+      "paragraphs": [
+        "Nowhere is that preference for instant cash and daily liquidity clearer than inside the global fund tape. Across 2,717 Trading 212 exchange-traded funds and 240 London-listed investment trusts tracked this week, the dividing line is no longer simply equities versus bonds. It is open-ended cash and income versus locked-up, closed-end duration.",
+        "Among non-leveraged ETFs, cash and money-market trackers lead all twelve categories, anchored by WisdomTree's USD Floating Rate Treasury Bond ETF at +4.20 SD above its long-run growth path. Fair Oaks' AAA-rated collateralised loan obligation ETF also jumped sharply over the past week, reflecting strong demand for floating-rate credit at the top of the capital structure even as hedged global high-yield bond trackers remain deeply out of favour.",
+        "The sole equity growth theme sharing the podium with cash is digital defence. Four cybersecurity ETFs sit in the top five clean trackers on the Trading 212 board, even though the broader technology ETF sector sits almost dead flat on its decade trend. Investors are treating enterprise security as an essential tollbooth in an era of automated, AI-assisted cyber threats, a rare corner of technology where artificial intelligence expands rather than threatens customer budgets. Covered-call income funds are enjoying a similar bid: JPMorgan's Global Equity Premium Income ETF trades near the top of its range ahead of tomorrow's monthly payout, offering an annualised distribution yield above 7%.",
+        "Compare that buoyancy with the closed-end trust market in the exact same asset classes. Listed property ETFs carry a strongly positive median reading, yet London's 22 property investment trusts sit firmly below trend. The divergence reflects active balance-sheet reckoning: abrdn European Logistics Income declared a modest 1p second interim dividend this month as it moves toward completing final asset disposals in early 2027, while SDCL Efficiency Income slumped to 19.46p after interim results on 17 December cut its net asset value by 26% to 57.7p under higher discount-rate assumptions and project write-downs."
+      ],
+      "chart_id": "funds-sectors"
+    },
+    {
+      "heading": "Why private equity trusts are priced for trouble",
+      "paragraphs": [
+        "The sharpest puzzle on the London Stock Exchange sits inside the 21 listed private equity trusts. Even after the wider investment trust industry saw its average discount narrow back into single digits earlier in 2026, private equity trusts continue to trade around 25% to 30% below net asset value. On our long-horizon gauges, Partners Group Private Equity sits at -3.00 SD and HgCapital Trust sits at -2.68 SD, with Oakley Capital Investments and Pershing Square Holdings also languishing deep in bargain territory.",
+        "Public market scepticism is not entirely irrational when leverage meets a 5% risk-free rate. On 21 December, Partners Group Private Equity disclosed that its second-largest holding, French residential property manager Emeria, needed a creditor restructuring backed by €400m of new shareholder equity, including up to €11m from the listed trust itself, to cut senior leverage from 8.6 times to 5.9 times and push debt maturities out to 2031. Investors looking at HgCapital Trust ahead of its full-year results are asking a related question: if public software compounders have derated brutally this year, how conservative are private enterprise software marks?",
+        "Yet real-world cash exits keep contradicting the severity of London's markdowns. Broader institutional secondary data show limited-partner buyout stakes changing hands around 87% of net asset value, far tighter than public trust discounts. Oakley Capital Investments went further by selling partial stakes across five funds to third-party buyers at just a 5.75% discount to March marks, freeing cash to step up share buybacks throughout December alongside director share purchases while keeping its FTSE 250 seat. Even HgCapital continues to deploy selectively, committing £18.2m earlier this month alongside institutional funds into Setpoint, an AI platform for asset-backed finance."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "What lies underneath the income boom",
+      "paragraphs": [
+        "Flip to the top of the investment trust rankings and a different world appears. BlackRock Income & Growth leads all established trusts at +2.80 SD on a tight 4% to 5% discount, flanked by North American Income, Murray International, Murray Income, and Schroder Japan. Specialist lender BioPharma Credit also sits near multi-year highs after FDA approval for Mineralys Therapeutics' hypertension drug Lohypto triggered a fresh senior secured loan drawdown in late December.",
+        "The stock-level breadth chart across 869 global companies explains why income and value trusts look so comfortable while growth-tilted vehicles struggle. Globally, banking and foods top the sector rankings, whereas consumer discretionary and materials lag far behind. Nearly half of FTSE 100 constituents trade more than one standard deviation above their decade trends and barely 10% sit deeply depressed.",
+        "New York's headline index conceals far weaker foundations. Although the S&P 500 trades near 7,400, its median member sits almost flat on trend and more than a quarter of its 498 constituents languish in deep pullbacks, led by software compounders, homebuilders, and consumer names. A market led by old-economy cash generators naturally rewards trusts clipped to UK dividends, global value, and senior floating-rate healthcare debt, while punishing closed-end vehicles tied to long-duration tech multiples or leveraged real estate."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "Separating structure from distress into January",
+      "paragraphs": [
+        "Heading into the first trading day of 2027 on 4 January, London's wrapper gap offers a textbook sorting exercise rather than a blanket buy signal. Extreme negative readings on a chart never guarantee a rebound on their own. When a trust enters a managed wind-down with leveraged infrastructure or secondary commercial property on its books, public discounts often prove a leading indicator of genuine net asset value erosion.",
+        "Where underlying businesses are compounding earnings and secondary buyers are writing cheques near carrying value, however, a wide trust discount reflects who holds the paper rather than what the assets are worth. For trusts with long track records of steady growth and active buybacks, 5% Treasury yields test patience rather than solvency.",
+        "For systematic sterling allocators running a simple multi-asset core, the same rate split argues against chasing crowded domestic income winners at peak valuations. Short-dated gilts and UK large-cap accumulation trackers already sit high in their historical channels, whereas an unhedged S&P 500 core tracker still sits modestly below its steep post-2010 pace, leaving disciplined monthly rules sweeping parked bond reserves into US equities while keeping an eye on London's discounted quality trusts."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: liquidity transformation and closed-end sentiment",
+    "paragraphs": [
+      "The wide gulf between buoyant property or equity ETFs and deeply discounted London trusts sits at the heart of Martin Cherkes, Jacob Sagi, and Richard Stanton's 2009 Review of Financial Studies paper, A Liquidity-Based Theory of Closed-End Funds. The authors model closed-end funds as a liquidity transformation technology: they allow retail and institutional investors to trade liquid listed shares backed by illiquid assets such as private equity or commercial real estate without forcing managers into fire sales. In equilibrium, discounts widen sharply whenever investor liquidity preference rises, financing costs tighten, or the perceived fee drag outweighs the liquidity benefit of the listed wrapper.",
+      "Why discounts across unrelated buyout, property, and emerging-market trusts move down together even when underlying deals clear near carrying value is captured by Charles M. C. Lee, Andrei Shleifer, and Richard H. Thaler's classic 1991 Journal of Finance study (NBER Working Paper 3465), Investor Sentiment and the Closed-End Fund Puzzle. They show that because closed-end shares are disproportionately held by sentiment-sensitive investors and arbitrageurs face holding costs and fundamental risk when hedging illiquid books, discounts widen systematically during periods of caution and comove with domestic small-cap risk appetite, transferring capital toward cash-like ETFs."
+    ]
+  },
+  "charts": [
+    {
+      "id": "cross-asset",
+      "file": "data/dispatches/charts/2026-12-29-01-cross-asset.png",
+      "title": "Cross-asset valuation spectrum",
+      "caption": "Full-history weekly log-regression Z-scores across the core 5-ETF desk, sovereign bonds, commodities, and crypto."
+    },
+    {
+      "id": "funds-sectors",
+      "file": "data/dispatches/charts/2026-12-29-05-funds-sectors.png",
+      "title": "Inside the fund tape: ETF sectors and London investment trusts",
+      "caption": "Median Z-scores by category across non-leveraged Trading 212 ETFs (left) alongside the most stretched and depressed established AIC investment trusts (right)."
+    },
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-29-06-stocks-sectors.png",
+      "title": "Under the surface of 869 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. 10-Year Bond Yield Historical Data (yields above 5% on 29 December 2026)",
+      "outlet": "Investing.com",
+      "date": "29 Dec 2026",
+      "url": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data"
+    },
+    {
+      "title": "FTSE 100 Index Performance (closed at 10,945.47 on 29 December 2026)",
+      "outlet": "London Stock Exchange",
+      "date": "29 Dec 2026",
+      "url": "https://www.londonstockexchange.com/stock/UKX/ftse-100/our-index-performance"
+    },
+    {
+      "title": "AIC Investment Company Statistics and Discount Trends 2026",
+      "outlet": "The Association of Investment Companies (AIC)",
+      "date": "Dec 2026",
+      "url": "https://www.theaic.co.uk"
+    },
+    {
+      "title": "Interim Results for the six months ended 30 September 2026 (NAV 57.7p)",
+      "outlet": "SDCL Efficiency Income Trust plc (LSE RNS)",
+      "date": "17 Dec 2026",
+      "url": "https://www.lse.co.uk/rns/SEIT/interim-results-30-september-2026-revised-ima-k69v8d9zobaejmb.html"
+    },
+    {
+      "title": "PGPE Ltd: Update on investment in Emeria (€400m equity recapitalisation)",
+      "outlet": "Investegate / Partners Group Private Equity Limited",
+      "date": "21 Dec 2026",
+      "url": "https://www.investegate.co.uk/announcement/rns/partners-group-private-equity-limited/pgpe-ltd-update-on-investment-in-emeria/7604323"
+    },
+    {
+      "title": "Partial asset sale and Q3 2026 trading update (5.75% discount secondary sale)",
+      "outlet": "London Stock Exchange / Oakley Capital Investments",
+      "date": "2026",
+      "url": "https://www.londonstockexchange.com/news-article/OCI/partial-asset-sale-and-q3-2026-trading-update/17724124"
+    },
+    {
+      "title": "Hg announces an investment in Setpoint (HgCapital Trust £18.2m commitment)",
+      "outlet": "HgCapital Trust plc",
+      "date": "9 Dec 2026",
+      "url": "https://www.hgcapitaltrust.com/news-and-insights/news/hg-announces-an-investment-in-setpoint/"
+    },
+    {
+      "title": "Statement re Mineralys Therapeutics (Lohypto FDA approval and Tranche B drawdown)",
+      "outlet": "Investegate / BioPharma Credit PLC",
+      "date": "Dec 2026",
+      "url": "https://www.investegate.co.uk/announcement/rns/biopharma-credit-plc/statement-re-mineralys-therapeutics/8825866"
+    },
+    {
+      "title": "A Liquidity-Based Theory of Closed-End Funds (The Review of Financial Studies, Vol. 22, Issue 1, pp. 257-297)",
+      "outlet": "Martin Cherkes, Jacob Sagi & Richard Stanton",
+      "date": "2009",
+      "url": "https://doi.org/10.1093/rfs/hhn028"
+    },
+    {
+      "title": "Investor Sentiment and the Closed-End Fund Puzzle (The Journal of Finance / NBER Working Paper 3465)",
+      "outlet": "Charles M. C. Lee, Andrei Shleifer & Richard H. Thaler",
+      "date": "1991",
+      "url": "https://www.nber.org/papers/w3465"
+    }
+  ],
+  "word_count": 1443,
+  "read_time_min": 6,
+  "published_at": "2026-12-29T22:48:43Z"
+}

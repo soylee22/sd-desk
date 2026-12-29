@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-29T00:29:53Z",
-  "count": 13,
-  "latest": "2026-12-28",
+  "updated_at": "2026-12-29T22:48:43Z",
+  "count": 14,
+  "latest": "2026-12-29",
   "editions": [
+    {
+      "date": "2026-12-29",
+      "beat": "funds-trusts",
+      "kicker": "LONDON TRUSTS & ETFS",
+      "title": "Five per cent yields leave London trusts fighting the wrapper gap",
+      "standfirst": "As 10-year US Treasury yields push back above five per cent before the Federal Reserve's minutes, investors are paying up for floating-rate cash, defensive dividends, and cybersecurity ETFs. Across London's closed-end investment trusts, the same higher discount rate is splitting property and private equity vehicles wide open even when secondary sales prove their underlying valuations.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 6,
+      "word_count": 1443,
+      "published_at": "2026-12-29T22:48:43Z",
+      "file": "data/dispatches/2026-12-29.json"
+    },
     {
       "date": "2026-12-28",
       "beat": "top20-rotation",
