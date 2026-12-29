@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-24T22:48:21Z",
-  "count": 12,
-  "latest": "2026-12-24",
+  "updated_at": "2026-12-29T00:29:53Z",
+  "count": 13,
+  "latest": "2026-12-28",
   "editions": [
+    {
+      "date": "2026-12-28",
+      "beat": "top20-rotation",
+      "kicker": "MEGA-CAP ROTATION",
+      "title": "Nvidia stands alone below trend as export curbs split the megacaps",
+      "standfirst": "Nvidia is now the only member of the global Top 20 trading beneath its 21-month moving average after Washington locked in tighter AI chip export rules. Yet Apple sits on the brink of $5 trillion and memory makers are surging, leaving Alphabet and Microsoft balanced on a razor's edge beneath a deceptively calm S&P 500.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 7,
+      "word_count": 1586,
+      "published_at": "2026-12-29T00:29:53Z",
+      "file": "data/dispatches/2026-12-28.json"
+    },
     {
       "date": "2026-12-24",
       "beat": "countries-fx",

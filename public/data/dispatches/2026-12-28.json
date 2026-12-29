@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-28",
+  "beat": "top20-rotation",
+  "kicker": "MEGA-CAP ROTATION",
+  "title": "Nvidia stands alone below trend as export curbs split the megacaps",
+  "standfirst": "Nvidia is now the only member of the global Top 20 trading beneath its 21-month moving average after Washington locked in tighter AI chip export rules. Yet Apple sits on the brink of $5 trillion and memory makers are surging, leaving Alphabet and Microsoft balanced on a razor's edge beneath a deceptively calm S&P 500.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core 2026-12-24 (UK bank holiday) · Top 20 & US 2026-12-28 (21:32 UTC) · Global Scanners 2026-12-28 (22:31 UTC)",
+  "summary_points": [
+    "**One giant stands alone beneath trend:** Nvidia closed Monday at $141.85, more than 21% below its 21-month moving average, after President Trump allowed the Export Controls Modernization Act of 2026 to become law without his signature.",
+    "**Three peers are clinging by fractions:** Alphabet, Microsoft, and Tesla all sit within less than 1% of their 21-month lines with subdued weekly momentum, turning a modest year-end dip on Wall Street into a live test of megacap leadership.",
+    "**Silicon capital has shifted, not vanished:** AMD and Micron both trade more than 50% above their 21-month averages alongside Broadcom and SK Hynix, while Apple nears a $5 trillion valuation and defensive stalwarts carry the upper tier.",
+    "**Headline Wall Street hides a broad split:** Even with the S&P 500 ending at 7,418.97, more than a quarter of its 498 tracked constituents remain deep below their decade paths, whereas over two-fifths of FTSE 100 and Euro Stoxx 50 stocks sit comfortably ahead of theirs."
+  ],
+  "key_table": {
+    "title": "Global Top 20 divergence: silicon split, defensive anchors, and the pullback line (28 December 2026)",
+    "headers": [
+      "Company",
+      "Ticker",
+      "Close",
+      "1D Chg",
+      "vs 21M SMA",
+      "W-CTM (Regime)"
+    ],
+    "rows": [
+      [
+        "AMD",
+        "AMD",
+        "$484.13",
+        "+0.63%",
+        "+53.91%",
+        "63.3 (WEAK UP)"
+      ],
+      [
+        "Micron Technology",
+        "MU",
+        "$746.26",
+        "-1.83%",
+        "+50.58%",
+        "56.2 (FLAT / WEAK)"
+      ],
+      [
+        "Eli Lilly",
+        "LLY",
+        "$1,346.24",
+        "-0.26%",
+        "+31.87%",
+        "77.0 (WEAK UP)"
+      ],
+      [
+        "Apple",
+        "AAPL",
+        "$343.76",
+        "-0.55%",
+        "+25.11%",
+        "74.3 (WEAK UP)"
+      ],
+      [
+        "Broadcom",
+        "AVGO",
+        "$404.12",
+        "+1.44%",
+        "+19.99%",
+        "82.7 (STRONG UP)"
+      ],
+      [
+        "Berkshire Hathaway",
+        "BRK-B",
+        "$589.19",
+        "+0.23%",
+        "+16.43%",
+        "92.6 (V.STRONG UP)"
+      ],
+      [
+        "Tesla",
+        "TSLA",
+        "$385.83",
+        "-1.95%",
+        "+0.71%",
+        "52.4 (FLAT / WEAK)"
+      ],
+      [
+        "Microsoft",
+        "MSFT",
+        "$463.73",
+        "-0.62%",
+        "+0.17%",
+        "50.5 (FLAT / WEAK)"
+      ],
+      [
+        "Alphabet (Google)",
+        "GOOG",
+        "$285.76",
+        "-1.19%",
+        "+0.02%",
+        "43.4 (FLAT / WEAK)"
+      ],
+      [
+        "NVIDIA",
+        "NVDA",
+        "$141.85",
+        "+0.01%",
+        "-21.54%",
+        "27.1 (FLAT / WEAK)"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "A quiet Monday tape masks a one-stock chasm",
+      "paragraphs": [
+        "On the surface, Wall Street's return from the Christmas break looked like a classic thin-volume drift. The S&P 500 dipped just 0.16% on Monday to close at 7,418.97, the Dow Jones Industrial Average slipped 57 points to 50,481.92, and the Nasdaq Composite eased 0.38% to 25,090.63. Beneath those gentle index moves, however, traders spent the session digesting two sharp policy shocks: overnight US precision strikes on military and drone facilities in Havana, Cuba, which nudged Brent crude toward $88 a barrel while 10-year Treasury yields stayed pinned just above 5.02%, and a legislative blow to America's flagship artificial intelligence chipmaker.",
+        "On Sunday evening, President Donald Trump announced he would refuse to sign the Export Controls Modernization Act of 2026, calling it unnecessary and harmful to US-China relations and farm exports. Yet because Congress had passed the sweeping package unanimously in the Senate and by 331 votes to zero in the House just before Christmas, he chose not to veto it either, allowing the measure to become law without his signature on 1 January. The statute codifies strict bans on advanced data-centre AI accelerators heading to China, mandates hardware tracking and location verification on exported processors, curtails unilateral executive waivers, and pressures allies in Japan and the Netherlands to tighten equipment rules.",
+        "Nvidia shares bore the brunt at Monday's opening bell, sliding almost 3% before buyers stepped in to leave the stock essentially flat at $141.85. Even after that intraday rescue, Nvidia sits 21.54% beneath its 21-month moving average of $180.80, making it the lone member of the world's twenty largest listed companies currently in the pullback zone. The GPU champion that carried global equity indices for three years is now the solitary mega-cap outlier trading deep below its long-term trend."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Alphabet, Microsoft, and Tesla are perched on the zero line",
+      "paragraphs": [
+        "Nearly three weeks ago, when the Federal Reserve's December rate hike and Brussels antitrust scrutiny rattled cloud valuations, five global giants sat beneath their 21-month averages at once. Monday's leaderboard looks cleaner only at first glance. Nvidia may be the only company sitting squarely below the line, yet three of the market's heaviest growth pillars are clinging to it by fractions of a percent.",
+        "Alphabet fell 1.19% on Monday to $285.76, finishing just 0.02% above its 21-month moving average. Microsoft slipped 0.62% to $463.73, holding a cushion of barely 0.17%, while Tesla dropped 1.95% to $385.83, leaving just 0.71% between its share price and a fresh trend break. Just one rung higher, JPMorgan Chase sits less than 2% above its average and TSMC holds a 5.89% buffer. Crucially, every one of those borderline names carries a subdued weekly Chande Trend Meter reading in the 40s or low 50s, while Nvidia's sits down at 27.1. That weak momentum profile is why the trend filter stamps Nvidia with a patient WAIT rather than chasing a cheap-looking multiple ahead of statutory export tracking taking effect.",
+        "Contrast that fragility with the rest of the semiconductor trade. If export controls were simply bursting the entire AI hardware boom, every chipmaker in the Top 20 would be nursing bruised charts. Instead, AMD trades nearly 54% above its 21-month average and Micron sits more than 50% ahead after its multi-month surge on tight high-bandwidth memory supply and expanded share repurchases. Broadcom climbed 1.44% on Monday to stand almost 20% above trend with strong weekly trend confirmation, while South Korea's SK Hynix and Samsung Electronics remain comfortably in positive territory. Capital has not abandoned silicon. Instead, it has rotated away from export-exposed flagship GPUs toward memory bottlenecks and challenger architectures."
+      ],
+      "chart_id": "top20-sma"
+    },
+    {
+      "heading": "Apple nears $5 trillion while cash compounders absorb the shock",
+      "paragraphs": [
+        "Look above the chipmakers on the mega-cap ladder and an equally telling pattern emerges. Apple ended Monday at $343.76, putting its market capitalisation at $4,995.6 billion, within a whisker of a sustained $5 trillion milestone and more than 25% above its 21-month line. Investors have rewarded Cupertino for sidestepping the most capital-intensive arms race in corporate history, leaning on outside model partnerships rather than sinking tens of billions into proprietary server farms, even as elevated memory prices create a modest headwind for device margins.",
+        "Alongside Apple, the market's cleanest uptrends belong to businesses whose cash flows are visible here and now. Eli Lilly sits nearly 32% above its 21-month average, flanked by Visa, Johnson & Johnson, Exxon Mobil, Walmart, and Berkshire Hathaway, which currently posts the strongest weekly trend reading in the entire Top 20 at 92.6. When 10-year US Treasury yields sit above 5%, investors show far more patience for healthcare margins, payment tollbooths, and energy cash returns than for distant AI promises.",
+        "Stepping down from the twenty largest firms into the 869-stock global scanner confirms that this sorting is structural rather than random. The market is not liquidating equities across the board. It is quietly marking down asset-light software and high-multiple franchises whose pricing power faces fresh questions. Application software compounders such as Fair Isaac, ServiceNow, Intuit, and Cadence Design Systems sit deeply compressed against their ten-year growth channels as investors weigh whether autonomous AI agents erode traditional per-seat enterprise licensing. Across the Atlantic, French luxury stalwart Hermès faces a similar valuation squeeze, while boring defensive operators in pharmaceuticals, legacy networking, and consumer staples sit near the top of their post-2010 ranges."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Wall Street's hollow breadth meets London and Tokyo's quiet strength",
+      "paragraphs": [
+        "That internal divergence explains why the S&P 500's near-record headline level tells an incomplete story. Although the US index sits well ahead of its post-2010 trajectory, its median constituent trades almost dead flat on its decade trend. Roughly 26% of the 498 S&P 500 companies tracked remain more than one standard deviation below their long-run channels, compared with just 20% stretched above the upper band. A capitalisation-weighted benchmark can mask that internal drag for weeks when Apple, Broadcom, and Eli Lilly hold firm on the same afternoon that software and selected mega-caps sag.",
+        "Outside New York, breadth looks strikingly healthier, even with London closed on Monday for the Boxing Day bank holiday. Across the FTSE 100, 44% of constituents trade above +1 SD and barely 10% sit depressed, lifting the median London stock close to the top of its normal range. The Euro Stoxx 50 shows an almost identical 42% share in the upper band, while Tokyo's Nikkei 225 counts just 5.4% of its 224 members in deep pullbacks near the 60,000 mark. Globally, banking, foods, chemicals, and machinery lead the sector table, whereas materials and consumer discretionary lag behind.",
+        "For sterling investors preparing January's allocation ahead of the first trading day on 4 January, that split produces a neat twist. Reinvested dividends already leave UK large-cap accumulation trackers looking stretched near the top of their historical range alongside short-dated gilts, whereas the unhedged sterling S&P 500 ETF (CSP1) sits modestly below its steep post-2010 pace at -0.37 SD as of Christmas Eve. Under the desk's systematic rule, parked gilt reserves still sweep into US large caps rather than chasing crowded European financials."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "What separates a pause from a regime break",
+      "paragraphs": [
+        "Heading into the final three sessions of 2026, the Top 20 tape poses a sharper question than the calm 7,418.97 headline on the S&P 500 suggests. A single stock sitting 21% below its 21-month moving average can look like a tempting bargain, yet statistical distance is never a catalyst on its own. With statutory US export-tracking rules about to take effect on New Year's Day and 5% Treasury yields keeping pressure on long-duration cash flows, Nvidia still has to prove that allied and domestic hyperscaler demand can absorb lost Chinese silicon orders without squeezing margins.",
+        "For index watchers, the more immediate tell sits just above the zero line. If Alphabet, Microsoft, and Tesla hold their 21-month averages into January while Apple clears $5 trillion cleanly, Wall Street's megacap rotation stays a healthy changing of the guard. If two or three of those borderline anchors slip beneath trend alongside Nvidia, headline resilience will look far harder to sustain."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: export-control frictions and inelastic index giants",
+    "paragraphs": [
+      "The price divergence between Nvidia and the rest of the Top 20 matches empirical evidence on how trade decoupling actually hits corporate balance sheets. In their 2024 Federal Reserve Bank of New York Staff Report (No. 1096), Securing Technological Leadership? The Cost of Export Controls on Firms, Matteo Crosignani, Lina Han, Marco Macchiavelli, and Andre F. Silva examine US restrictions barring domestic suppliers from selling advanced technologies to targeted Chinese buyers. They find that while suppliers comply with the ban, they struggle to replace lost Chinese revenue with domestic or allied customers, suffering a combined $130 billion drop in market capitalisation alongside weaker profitability, employment, and bank credit. Statutory tracking mandates under the Export Controls Modernization Act of 2026 carry exactly that supply-chain friction.",
+      "Why the broader S&P 500 barely flinches while a quarter of its constituents languish is explained by Xavier Gabaix and Ralph S. J. Koijen in their 2021 NBER Working Paper (No. 28967), In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis. Extending Gabaix's earlier granular view of giant-firm shocks, the authors show that because pension funds, passive trackers, and institutions operate under rigid equity mandates, the aggregate stock market has low price elasticity of demand, with $1 of net capital inflow raising total market value by roughly $5. When steady institutional flows stay parked in $5 trillion Apple, Berkshire Hathaway, and healthcare compounders while chip capital shifts into memory, headline indices remain buoyant even as internal dispersion widens."
+    ]
+  },
+  "charts": [
+    {
+      "id": "top20-sma",
+      "file": "data/dispatches/charts/2026-12-28-04-top20-sma.png",
+      "title": "Global Top 20 mega-caps vs 21-month moving average",
+      "caption": "Where the world's 20 largest listed companies trade relative to their 21-month SMA, alongside Weekly CTM momentum readings."
+    },
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-28-06-stocks-sectors.png",
+      "title": "Under the surface of 869 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Trump says he will not sign bill restricting AI chip sales to China",
+      "outlet": "The Guardian",
+      "date": "27 Dec 2026",
+      "url": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation"
+    },
+    {
+      "title": "Trump says he won't sign AI chips export control bill, but it can become law without him",
+      "outlet": "PBS News / Associated Press",
+      "date": "27 Dec 2026",
+      "url": "https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him"
+    },
+    {
+      "title": "Stock Market Today, Dec. 28: Stocks Slip as Tensions With Cuba and New AI Chip Export Curbs Weigh on Tech",
+      "outlet": "The Motley Fool",
+      "date": "28 Dec 2026",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/28/stock-market-today-dec-28-stocks-slip-as-tensions-with-cuba-and-new-ai-chip-export-curbs-weigh-on-tech/"
+    },
+    {
+      "title": "US markets dip as Cuba strike and chip curbs weigh on Nasdaq and S&P 500",
+      "outlet": "CNA / Reuters",
+      "date": "28 Dec 2026",
+      "url": "https://www.channelnewsasia.com/business/us-markets-nasdaq-sp-500-cuba-attack-6740301"
+    },
+    {
+      "title": "Apple Is Now the Only $5 Trillion Company. Is It a Buy?",
+      "outlet": "Nasdaq / The Motley Fool",
+      "date": "Dec 2026",
+      "url": "https://www.nasdaq.com/articles/apple-now-only-5-trillion-company-it-buy"
+    },
+    {
+      "title": "Securing Technological Leadership? The Cost of Export Controls on Firms (Staff Report No. 1096)",
+      "outlet": "Matteo Crosignani, Lina Han, Marco Macchiavelli & Andre F. Silva (FRBNY)",
+      "date": "2024",
+      "url": "https://www.newyorkfed.org/research/staff_reports/sr1096"
+    },
+    {
+      "title": "In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis (NBER WP 28967)",
+      "outlet": "Xavier Gabaix & Ralph S. J. Koijen",
+      "date": "2021",
+      "url": "https://www.nber.org/papers/w28967"
+    }
+  ],
+  "word_count": 1586,
+  "read_time_min": 7,
+  "published_at": "2026-12-29T00:29:53Z"
+}
