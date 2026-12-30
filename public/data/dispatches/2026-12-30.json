@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-30",
+  "beat": "single-stocks",
+  "kicker": "GLOBAL EQUITIES & BREADTH",
+  "title": "Wall Street's death cross exposes thin breadth while London and Tokyo finish high",
+  "standfirst": "Hawkish Federal Reserve minutes blaming artificial intelligence capital spending for sticky inflation kept 10-year Treasury yields above five per cent on Wednesday, dragging the S&P 500 lower after its first death cross since April 2025. Yet across London and Tokyo, broader industrial and banking breadth carried indices to year-end milestones.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-30 (21:28 UTC) · Global Macro, Stocks & Funds 2026-12-30 (22:32 UTC)",
+  "summary_points": [
+    "**A lagging death cross reveals real damage below:** Although the S&P 500 still sits above its multi-decade trend at 7,331.44, nearly three in ten constituents trade deeply below their ten-year trajectory, leaving the median US stock slightly negative.",
+    "**The Fed links AI capex to stubborn inflation:** Minutes from the 8-9 December FOMC meeting, where rates rose to 4.00% to 4.25%, showed almost all officials expecting further hikes in 2027 and pinning 10-year Treasury yields above 5.06%.",
+    "**Software and staples take the rate medicine:** Long-duration SaaS compounders, mortgage data providers, homebuilders, and rate-sensitive US consumer staples fill the casualty list, while cybersecurity leader Palo Alto Networks and networking incumbents buck the selloff.",
+    "**London and Tokyo end 2026 on broader foundations:** The Nikkei 225 closed its final session of the year at a record 61,060.46 with barely 4% of its members depressed, while the FTSE 100 logged an eighth straight daily gain at 10,948.63."
+  ],
+  "key_table": {
+    "title": "Global single-stock dispersion: bruised compounders vs resilient incumbents (30 Dec 2026)",
+    "headers": [
+      "Company (Ticker)",
+      "Index · Sector",
+      "Close",
+      "10Y Log Z (1W Δ)",
+      "Trend Fit (R)"
+    ],
+    "rows": [
+      [
+        "Fair Isaac (FICO)",
+        "S&P 500 · Information Tech",
+        "$604.73",
+        "-3.89 SD (-0.12)",
+        "0.929"
+      ],
+      [
+        "Hermès (RMS.PA)",
+        "Euro Stoxx 50 · Luxury",
+        "€1,200.50",
+        "-3.65 SD (-0.01)",
+        "0.927"
+      ],
+      [
+        "NVR, Inc. (NVR)",
+        "S&P 500 · Homebuilding",
+        "$4,703.87",
+        "-3.60 SD (-0.07)",
+        "0.906"
+      ],
+      [
+        "Intuit (INTU)",
+        "S&P 500 · Software",
+        "$275.70",
+        "-3.07 SD (-0.02)",
+        "0.807"
+      ],
+      [
+        "ServiceNow (NOW)",
+        "S&P 500 · Software",
+        "$81.02",
+        "-3.01 SD (+0.04)",
+        "0.867"
+      ],
+      [
+        "PepsiCo (PEP)",
+        "S&P 500 · Consumer Staples",
+        "$138.78",
+        "-1.66 SD (-0.18)",
+        "0.850"
+      ],
+      [
+        "Reckitt (RKT.L)",
+        "FTSE 100 · Consumer Goods",
+        "5,166.0p",
+        "+0.05 SD (+0.16)",
+        "-0.734"
+      ],
+      [
+        "SoftBank Corp. (9434.T)",
+        "Nikkei 225 · Telecoms",
+        "¥258.1",
+        "+1.38 SD (+0.32)",
+        "0.973"
+      ],
+      [
+        "Cisco Systems (CSCO)",
+        "S&P 500 · Networking",
+        "$137.38",
+        "+3.20 SD (+0.09)",
+        "0.873"
+      ],
+      [
+        "Palo Alto Networks (PANW)",
+        "S&P 500 · Cybersecurity",
+        "$522.92",
+        "+3.22 SD (+0.15)",
+        "0.978"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "A death cross that confirms what breadth already knew",
+      "paragraphs": [
+        "Wall Street spent the penultimate session of 2026 staring at an ominous chart pattern. After the S&P 500's 50-day moving average slipped beneath its 200-day moving average on Tuesday for the first time since April 2025, a so-called death cross echoed across the Dow Jones Industrial Average, US stocks drifted lower again on Wednesday to close at 7,331.44. Technical analysts rightly note that moving-average crossovers are lagging mirrors rather than crystal balls. They tell you that momentum has already frayed.",
+        "Look beneath the cap-weighted headline across 869 global equities and the real surprise is not that New York finally triggered a technical warning, but how long the index headline disguised the rot underneath. On long-run historical measures, the S&P 500 still sits above its post-war trend. Yet inside its 498 constituents, the median stock sits slightly negative at -0.07 SD, roughly 28% of members trade more than one standard deviation below their ten-year trajectories, and fewer than one in five sit above their upper band.",
+        "Cross the Atlantic or the Pacific and the market structure flips upside down. In Tokyo, where the Nikkei 225 closed its final trading day of 2026 on Wednesday up 0.50% at a record year-end 61,060.46 to seal an annual gain above 20%, barely 4% of its 224 stocks sit deeply depressed while 43% ride above trend. In London, where the FTSE 100 eked out a fractional gain to 10,948.63 for an eighth consecutive daily advance, 44% of members trade well above their ten-year channels and only a tenth sit in distress. Wall Street's Santa Claus rally has not stalled because investors hate equities everywhere. It has stalled because the American index is carrying far heavier internal casualties than its peers."
+      ],
+      "chart_id": "stocks-sectors"
+    },
+    {
+      "heading": "Five per cent yields meet the AI capex bill",
+      "paragraphs": [
+        "Wednesday's minutes from the Federal Reserve's 8-9 December policy meeting supplied the clearest macroeconomic explanation for that split. At that gathering, policymakers voted unanimously to raise the federal funds target range by a quarter point to 4.00% to 4.25%. More striking than the December move itself was the committee's diagnosis of why inflation refuses to retreat neatly toward 2%. Rather than blaming fleeting energy or tariff disturbances, officials repeatedly pointed to resilient domestic demand propelled by colossal corporate spending on artificial intelligence infrastructure and data-centre construction.",
+        "Nearly all participants judged that further rate increases would likely be appropriate under their baseline outlook, and a couple signalled openness to larger moves if price pressures stay stubborn. Futures markets swiftly lifted expectations for another tightening step at late January's meeting, keeping the benchmark 10-year US Treasury yield pinned above 5.06% in thin year-end trade. When the central bank treats the AI capital-expenditure boom as an inflationary force requiring higher policy rates, the discount-rate shock lands asymmetrically across assets.",
+        "The sovereign bond curve makes the penalty obvious. Long-dated US Treasuries sit bruised at -2.16 SD below their post-2010 path, tracked closely by long Eurozone government bonds and UK index-linked gilts. At the front end, by contrast, short-dated UK gilts and short US Treasury bills remain buoyantly supported because resettable cash yields look far safer than locking in duration when central banks are still hiking. An equity market priced as if five per cent risk-free rates were a brief detour is now forced to reprice what patience costs."
+      ],
+      "chart_id": "bond-curves"
+    },
+    {
+      "heading": "Inside New York's software and staple casualties",
+      "paragraphs": [
+        "That repricing explains why the worst damage inside the S&P 500 is concentrated in two very different groups that share one trait: long-dated cash flows or stretched valuation multiples. At the growth end, software and proprietary-data compounders that traded for years as near-invulnerable tollbooths have absorbed a bruising double blow from higher discount rates and new competitive or regulatory cracks. Fair Isaac sits near the bottom of the global table after a year-long slide of more than 60%, squeezed by rival credit-scoring adoption and an inquiry from twelve state attorneys general over its mortgage score pricing.",
+        "Enterprise software has fared little better where investors suspect AI agents could compress traditional per-seat licensing. ServiceNow remains mired deep below its decade trajectory following autumn's deceleration in remaining performance obligations, while Intuit has shed well over half its value this year as it wrote down Mailchimp and refocused on core accounting tools. Oracle, Cadence Design Systems, and homebuilders such as NVR and Lennar tell a parallel story from different angles: anything heavily dependent on distant earnings growth or lower mortgage rates has been marked down ruthlessly.",
+        "Even traditional defensive hiding places in New York have struggled this week as 10-year yields held above five per cent. Among the sharpest weekly fallers across all 869 global stocks are American consumer staples and regulated utilities including PepsiCo, Mondelez International, Colgate-Palmolive, DTE Energy, and Public Service Enterprise Group. When short-dated Treasury bills offer four per cent plus with zero equity volatility, slow-growing dividend staples lose their bond-proxy allure.",
+        "The stark exception within American technology proves the rule. Rather than selling all tech blindly, institutions have crowded into cybersecurity, where generative AI threats expand enterprise budgets rather than cannibalise seat counts. Palo Alto Networks trades near the very top of the S&P 500 rankings after surging past $520 for an annual gain above 170%, flanked by networking incumbents Cisco Systems and Hewlett Packard Enterprise. The market is paying handsomely for cash flows anchored to mandatory infrastructure protection today, not software promises due in 2032."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "Why London, Tokyo, and Europe wear a different coat",
+      "paragraphs": [
+        "Zoom out from individual US tickers to the 28 national equity benchmarks and the geographic pattern comes into sharp focus. Taiwan remains the single most stretched major market globally on semiconductor export momentum, followed by Italy, Poland, and Norway, while Hong Kong, Mexico, and mainland China continue to lag well below their long-run trends. What separates London, Tokyo, and continental Europe from New York right now is not superior economic growth, but index arithmetic.",
+        "Across our 18 global equity sectors, leadership belongs overwhelmingly to short-duration, cash-generative businesses: foods, banking, chemicals, machinery, electric machinery, and energy. Consumer discretionary and materials sit at the foot of the table, weighed down in Europe by luxury houses such as Hermès and across the Atlantic by housing and retail. Because the FTSE 100 and TOPIX carry hefty weights in banks, insurers, energy producers, and industrial exporters rather than high-multiple enterprise software, five per cent global yields act as a tailwind to net interest margins rather than a wrecking ball to terminal values.",
+        "Wednesday's final session in Tokyo captured that rotation cleanly. Even as semiconductor volatility lingered in the background, domestic buyers pushed the Nikkei 225 past 61,060 and lifted TOPIX by 0.63% by rotating into high-dividend telecoms and IT service stalwarts. NTT, KDDI, SoftBank Corp., Fujitsu, and Toyota led the weekly gainers across our global stock scanner, while in London Reckitt staged a welcome rebound to steady consumer sentiment as the FTSE 100 hovered just beneath the 11,000 milestone it briefly cleared earlier in December."
+      ],
+      "chart_id": "countries"
+    },
+    {
+      "heading": "What thin breadth means before Monday's opening bell",
+      "paragraphs": [
+        "For disciplined UK investors looking toward Monday 4 January, the first trading day of 2027, the contrast between Wall Street's death cross and London's eight-day winning streak demands nuance rather than panic. Headline charts that only track cap-weighted indices can mislead in both directions. They made the S&P 500 look serene long after nearly a third of its members were already nursing deep bear-market drawdowns, and they now risk making an entire market look broken just as much of that valuation excess has already been wrung out.",
+        "History offers a useful corrective on technical alarms. A death cross marks the moment trailing averages catch up with yesterday's selling. It does not prescribe where tomorrow's returns come from. Meanwhile, chasing crowded domestic winners or European banks simply because their breadth looks tidy carries its own hazard once cyclical margins peak.",
+        "Inside a rules-based sterling allocation, that internal US washout actually explains an apparent paradox on the Core Desk. Although the S&P 500 headline still sits above its long-run pre-2000 path, the unhedged UK-listed S&P 500 accumulation tracker now sits modestly below its steeper post-2010 pace at -0.38 SD, while UK large caps and short-dated gilts sit stretched above theirs. Rather than piling into expensive local defensives ahead of January payday, systematic rules point toward sweeping parked short-gilt liquidity into US equities while keeping an eye on quality businesses whose valuations have already absorbed a five per cent world."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: cash-flow duration and the discount-rate squeeze",
+    "paragraphs": [
+      "Why five per cent bond yields and hawkish central-bank minutes punish software compounders while lifting banks, telecoms, and old-economy value indices is explained directly by Niels Joachim Gormsen and Eben Lazarus in their 2023 Journal of Finance study, Duration-Driven Returns. Using single-stock dividend futures across maturities, they demonstrate that major equity factors including value, profitability, payout, and low risk all share a common economic backbone: they tilt systematically toward short-duration firms whose cash flows arrive sooner rather than in the distant future. Once cash-flow maturity is accounted for, separate factor labels lose much of their independent power, revealing a unified term structure of equity risk.",
+      "Michael Weber's 2018 Journal of Financial Economics paper, Cash Flow Duration and the Term Structure of Equity Returns, shows why the reversal in long-duration stocks can be so violent once sentiment turns. Measuring firm-level cash-flow duration from balance-sheet data, Weber finds that short-duration equities outperform long-duration equities by roughly 1.10% per month, and that the spread widens nearly threefold following periods of elevated optimism. Analysts routinely extrapolate past earnings growth too far into the future for glamorous long-duration companies, leaving them acutely vulnerable when rising interest rates or slowing bookings force expectations back to earth."
+    ]
+  },
+  "charts": [
+    {
+      "id": "stocks-sectors",
+      "file": "data/dispatches/charts/2026-12-30-06-stocks-sectors.png",
+      "title": "Under the surface of 869 global equities",
+      "caption": "Median sector Z-scores (left) and the share of constituents stretched above +1 SD or depressed below -1 SD in each major index (right)."
+    },
+    {
+      "id": "bond-curves",
+      "file": "data/dispatches/charts/2026-12-30-03-bond-curves.png",
+      "title": "Sovereign bond duration curves",
+      "caption": "Duration-bucketed weekly log Z-scores across UK Gilts, US Treasuries, and Eurozone government bonds."
+    },
+    {
+      "id": "countries",
+      "file": "data/dispatches/charts/2026-12-30-02-countries.png",
+      "title": "Global equity dispersion: 28 national benchmarks",
+      "caption": "All 28 developed and emerging country indices ranked by full-history log Z-score, with 1-week changes in parentheses."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "outlet": "Board of Governors of the Federal Reserve System",
+      "date": "30 Dec 2026",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm"
+    },
+    {
+      "title": "Federal Reserve signals further US rate hikes as AI spending fuels inflation",
+      "outlet": "The Guardian",
+      "date": "30 Dec 2026",
+      "url": "https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation"
+    },
+    {
+      "title": "Stocks just flashed a death cross signal: what it means for investors",
+      "outlet": "Business Insider",
+      "date": "Dec 2026",
+      "url": "https://www.businessinsider.com/stocks-flashed-death-cross-signal-what-it-means-ai-tech-2026-12"
+    },
+    {
+      "title": "London Market Close: FTSE 100 makes fractional gain in listless trade",
+      "outlet": "Morningstar / Alliance News",
+      "date": "30 Dec 2026",
+      "url": "https://global.morningstar.com/en-gb/news/alliance-news/1798650528739183400/london-market-close-ftse-100-makes-fractional-gain-in-listless-trade"
+    },
+    {
+      "title": "Japan's Nikkei set for more than 20% annual gain as yen, JGBs tumble",
+      "outlet": "The Straits Times",
+      "date": "30 Dec 2026",
+      "url": "https://www.straitstimes.com/business/japans-nikkei-set-for-more-than-20-annual-gain-as-yen-jgbs-tumble"
+    },
+    {
+      "title": "Fair Isaac slides on multi-state attorneys general inquiry into mortgage score pricing",
+      "outlet": "Traders Union",
+      "date": "Dec 2026",
+      "url": "https://tradersunion.com/news/stocks/show/4915529-fair-isaac-slides-3-45percent-today/"
+    },
+    {
+      "title": "Duration-Driven Returns (The Journal of Finance, Vol. 78, No. 3, pp. 1393-1447)",
+      "outlet": "Niels Joachim Gormsen & Eben Lazarus",
+      "date": "2023",
+      "url": "https://doi.org/10.1111/jofi.13216"
+    },
+    {
+      "title": "Cash Flow Duration and the Term Structure of Equity Returns (Journal of Financial Economics, Vol. 128, Issue 3, pp. 486-503)",
+      "outlet": "Michael Weber",
+      "date": "2018",
+      "url": "https://doi.org/10.1016/j.jfineco.2018.03.003"
+    }
+  ],
+  "word_count": 1613,
+  "read_time_min": 7,
+  "published_at": "2026-12-30T22:48:51Z"
+}

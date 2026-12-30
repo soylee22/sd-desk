@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-29T22:48:43Z",
-  "count": 14,
-  "latest": "2026-12-29",
+  "updated_at": "2026-12-30T22:48:52Z",
+  "count": 15,
+  "latest": "2026-12-30",
   "editions": [
+    {
+      "date": "2026-12-30",
+      "beat": "single-stocks",
+      "kicker": "GLOBAL EQUITIES & BREADTH",
+      "title": "Wall Street's death cross exposes thin breadth while London and Tokyo finish high",
+      "standfirst": "Hawkish Federal Reserve minutes blaming artificial intelligence capital spending for sticky inflation kept 10-year Treasury yields above five per cent on Wednesday, dragging the S&P 500 lower after its first death cross since April 2025. Yet across London and Tokyo, broader industrial and banking breadth carried indices to year-end milestones.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 7,
+      "word_count": 1613,
+      "published_at": "2026-12-30T22:48:51Z",
+      "file": "data/dispatches/2026-12-30.json"
+    },
     {
       "date": "2026-12-29",
       "beat": "funds-trusts",
