@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-30T22:48:52Z",
-  "count": 15,
-  "latest": "2026-12-30",
+  "updated_at": "2027-01-02T01:22:10Z",
+  "count": 16,
+  "latest": "2027-01-02",
   "editions": [
+    {
+      "date": "2027-01-02",
+      "beat": "bonds-commodities",
+      "kicker": "RATES & REAL ASSETS",
+      "title": "Tariffs, oil, and 5.21% Treasuries shatter the bond market's new year calm",
+      "standfirst": "A late-December US copper tariff and renewed Middle East supply fears collided with thin holiday liquidity on New Year's Eve, sending benchmark 10-year Treasury yields to their highest year-end close in a quarter of a century. Across sovereign curves and real assets, short-dated cash equivalents are thriving while long bonds, gold, and Bitcoin absorb the squeeze.",
+      "desk_action": "BUY CSP1 + SWEEP IGL5",
+      "desk_tone": "deploy",
+      "read_time_min": 6,
+      "word_count": 1371,
+      "published_at": "2027-01-02T01:22:10Z",
+      "file": "data/dispatches/2027-01-02.json"
+    },
     {
       "date": "2026-12-30",
       "beat": "single-stocks",

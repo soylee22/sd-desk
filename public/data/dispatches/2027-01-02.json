@@ -1,0 +1,218 @@
+{
+  "date": "2027-01-02",
+  "beat": "bonds-commodities",
+  "kicker": "RATES & REAL ASSETS",
+  "title": "Tariffs, oil, and 5.21% Treasuries shatter the bond market's new year calm",
+  "standfirst": "A late-December US copper tariff and renewed Middle East supply fears collided with thin holiday liquidity on New Year's Eve, sending benchmark 10-year Treasury yields to their highest year-end close in a quarter of a century. Across sovereign curves and real assets, short-dated cash equivalents are thriving while long bonds, gold, and Bitcoin absorb the squeeze.",
+  "desk_action": "BUY CSP1 + SWEEP IGL5",
+  "desk_tone": "deploy",
+  "data_asof": "Core & Top 20 2026-12-31 (22:19 UTC) · Global Macro, Stocks & Funds 2027-01-01 (22:32 UTC)",
+  "summary_points": [
+    "**A 25-year year-end milestone for Treasury yields:** Holiday-thinned selling on 31 December pushed US 10-year yields up roughly 15 basis points to 5.21%, their highest calendar close since 2001, with 30-year yields near 5.58% and 10-year UK gilts above 5.1%.",
+    "**Border policy and geopolitics reignite cost-push fear:** President Trump's 30 December proclamation imposing a 15% tariff on refined copper imports from 1 January sent New York copper surging 10.1% to $5.98 a pound, alongside Brent crude returning above $90 a barrel.",
+    "**Sovereign curves punish duration everywhere:** Short-dated UK gilts and US floating-rate Treasury ETFs remain near the top of their historical ranges, while 20-year Treasuries, long Eurozone bonds, and UK index-linked gilts sit deeply depressed.",
+    "**Tight real yields hit bullion and crypto harder than equities:** Gold closed 2026 down more than 17% in its weakest year since 2013 and Bitcoin fell near $48,000, leaving patient sterling allocators favouring equities over long duration."
+  ],
+  "key_table": {
+    "title": "Sovereign duration curves and real assets at the 2026-27 turn (as of 31 Dec / 1 Jan)",
+    "headers": [
+      "Instrument (Ticker)",
+      "Market Sleeve",
+      "Close",
+      "Full Log Z (1W Chg)",
+      "1Y Mean Pull"
+    ],
+    "rows": [
+      [
+        "UK Gilts 0-5y (IGLS.L)",
+        "UK Short Sovereign",
+        "£127.00",
+        "+2.16 SD (-0.03)",
+        "-4.3%"
+      ],
+      [
+        "UK Index-Linked (INXG.L)",
+        "UK Inflation-Linked",
+        "£10.65",
+        "-1.48 SD (-0.06)",
+        "+37.2%"
+      ],
+      [
+        "US Treasuries 1-3y (SHY)",
+        "US Short Sovereign",
+        "$80.92",
+        "+0.21 SD (-0.07)",
+        "+0.8%"
+      ],
+      [
+        "US Treasuries 7-10y (IEF)",
+        "US Belly Sovereign",
+        "$89.62",
+        "-1.77 SD (-0.11)",
+        "+25.1%"
+      ],
+      [
+        "US Treasuries 20y+ (TLT)",
+        "US Long Sovereign",
+        "$77.79",
+        "-2.25 SD (-0.12)",
+        "+59.3%"
+      ],
+      [
+        "Euro Govt 15-30y (IBGL.L)",
+        "Euro Long Sovereign",
+        "€124.21",
+        "-1.85 SD (-0.11)",
+        "+44.0%"
+      ],
+      [
+        "Copper Futures (HG=F)",
+        "Industrial Metals",
+        "$5.98/lb",
+        "+0.20 SD (+0.25)",
+        "-1.7%"
+      ],
+      [
+        "Brent Crude (BZ=F)",
+        "Energy Benchmark",
+        "$90.33/bbl",
+        "+0.87 SD (-0.02)",
+        "-24.9%"
+      ],
+      [
+        "Gold Futures (GC=F)",
+        "Precious Metals",
+        "$3,596.70/oz",
+        "+0.19 SD (-0.06)",
+        "+3.6%"
+      ],
+      [
+        "Bitcoin (BTC-USD)",
+        "Digital Liquidity",
+        "$47,889.80",
+        "-2.17 SD (-0.03)",
+        "+666.2%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "A New Year's Eve rout puts a 25-year stamp on bond yields",
+      "paragraphs": [
+        "Most London and New York trading desks treat New Year's Eve as a housekeeping exercise, squaring books early before heading out for the evening. Instead, the final session of 2026 delivered a blunt reminder of who still calls the tune in global markets. In thin holiday liquidity on Thursday, sellers hit US government debt hard enough to lift the benchmark 10-year Treasury yield by roughly 15 basis points to 5.21%, its highest calendar-year finish since 2001.",
+        "Thirty-year Treasury yields pushed up toward 5.58%, while 10-year UK gilt yields remained pinned comfortably north of 5.1%. Wall Street equities felt the tug immediately: the S&P 500 shed 0.90% on the day to 7,265.61, sealing a fourth consecutive monthly decline and leaving the world's flagship stock index with a modest 6.1% annual gain for 2026, its weakest showing since 2022.",
+        "It is tempting to dismiss a 15-basis-point spike on 31 December as year-end window dressing magnified by empty order books. Yet the catalysts behind that final flush were anything but seasonal noise. Markets walked into the turn of the year digesting hawkish December Federal Reserve minutes, renewed military tension around Iran and the Strait of Hormuz, and a surprise White House tariff proclamation on refined copper signed on 30 December. Together, those shocks revived the one fear fixed-income investors had hoped to leave behind in 2026: that goods and energy inflation is getting a fresh policy push just as central banks refuse to blink."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "The sovereign curve is paying cash holders and punishing patience",
+      "paragraphs": [
+        "Step back from single-day yield ticks and look across the three major Western sovereign curves. Rarely has the term structure drawn such a clean boundary between safe front-end income and punishing long-end duration. In London, the 0-to-5-year gilt benchmark sits at +2.16 SD above its long-run path, anchored by a 4.00% Bank Rate and steady British retail demand for low-coupon, capital-gains-tax-exempt gilts trading toward par. Short US Treasuries and short Eurozone government bonds likewise sit quietly above their historical trends.",
+        "Every step beyond five years tells the opposite story. Seven-to-ten-year US Treasuries trade far below their post-2010 trajectory, and 20-year-plus Treasuries sit bruised at -2.25 SD after shedding another leg on New Year's Eve. Long Eurozone sovereign debt mirrors that slide, while all-maturity UK gilts remain deeply underwater relative to trend. Even corporate bond and European high-yield exchange-traded funds dominated the past week's sharpest fund losers as investors repriced credit duration alongside sovereign benchmarks.",
+        "What stands out across our 2,700-plus fund universe is where defensive money has found shelter. Near the very top of the ETF rankings sits a US floating-rate Treasury fund, insulated from duration risk because its coupon resets automatically with policy rates. Fixed-income investors are not abandoning debt altogether. They are refusing to lend to governments for twenty or thirty years at fixed coupons when the price of energy, metals, and fiscal deficits remains unanchored."
+      ],
+      "chart_id": "bond-curves"
+    },
+    {
+      "heading": "Copper tariffs, $90 Brent, and why gold lost its shine",
+      "paragraphs": [
+        "Nothing illustrated that supply-side jolt better than the final 48 hours of commodity trading in 2026. On 30 December, President Trump signed a Section 232 proclamation imposing a 15% ad valorem tariff on imports of refined copper and copper alloys starting 1 January 2027, with an automatic step-up to 30% scheduled for 2028. By excluding raw ores and concentrates while taxing finished cathodes, Washington instantly drove a wedge between US and offshore metal supply chains.",
+        "New York copper futures exploded more than 10% in Thursday's final session to settle at $5.98 a pound, rescuing the red metal from a lacklustre year in a single afternoon and propelling copper tracker ETFs alongside miners such as Freeport-McMoRan, Antofagasta, Anglo American, and Glencore to the top of global equity gainers. Energy offered no relief on the inflation front either. After a volatile year shaped by Middle East shipping disruptions, Brent crude surged more than 7% on New Year's Eve to finish at $90.33 a barrel, sealing a roughly 48% annual advance, while WTI crude held above $80.",
+        "Yet look down the cross-asset ladder and a sharp paradox jumps out. While industrial copper and crude oil ended the year roaring, traditional inflation hedges bled. UK index-linked gilts sit at -1.48 SD and US TIPS trade similarly depressed, while gold closed out 2026 near $3,597 an ounce, down more than 17% for the year in its worst annual showing since 2013 after retreating roughly a third from its January peak. Meanwhile Bitcoin, sliding to $47,890 at -2.17 SD, finished the year down over 40% right next to 20-year Treasuries.",
+        "The common thread is real interest rates. When an oil or tariff shock hits an economy with an aggressive, inflation-wary central bank, nominal yields rise largely because investors expect higher real policy rates rather than unchecked monetary debasement. Long-dated linkers suffer from extreme real-rate duration, non-yielding gold loses out to 4%-to-5% risk-free cash, and speculative crypto liquidity evaporates first when dollar funding stays tight."
+      ],
+      "chart_id": "cross-asset"
+    },
+    {
+      "heading": "When bond volatility spills into equity leadership",
+      "paragraphs": [
+        "Five-per-cent-plus sovereign yields do not remain quarantined inside the bond market for long. In New York, higher discount rates have already forced a quiet changing of the guard inside the world's largest companies. Four members of the global Top 20, including Nvidia, Alphabet, Microsoft, and JPMorgan Chase, enter the first trading week of 2027 trading beneath their 21-month moving averages, while the median S&P 500 stock sits slightly negative relative to its decade trend.",
+        "That split shows why headline equity indices and sovereign bond curves are telling a more coherent story than they first appear to. Capital has not fled risk indiscriminately. It has rotated away from long-duration promises, whether thirty-year government IOUs, expensive enterprise software, or zero-yield digital tokens, and toward tangible cash flows, short-dated bills, and resource producers with pricing power. London's FTSE 100, heavy in miners, energy majors, and banks, enters January comfortably firm even as Wall Street frets over its discount rate."
+      ],
+      "chart_id": null
+    },
+    {
+      "heading": "What sterling allocators should do on Monday morning",
+      "paragraphs": [
+        "For disciplined British investors eyeing the opening sessions of 2027, the worst mistake is confusing cheapness on a chart with an immediate catalyst. Long US Treasuries and long UK gilts now sit far below their historical trends, and at yields above 5% their coupon cushion is genuine for anyone prepared to endure years of volatility. Buying long duration aggressively before core inflation cools or January's Federal Reserve meeting passes, however, still amounts to fighting central banks that just reminded markets they have not finished tightening.",
+        "The same logic urges caution against chasing short-dated gilts higher. Front-end sterling paper has done its defensive job handsomely, sitting near the upper edge of its historical range precisely because savers crowded there for tax-efficient safety. By contrast, global equity valuations in sterling have already absorbed a fair share of the rate shock, with UK-listed S&P 500 accumulation trackers sitting modestly below their post-2010 pace. Sweeping excess short-gilt cash steadily into beaten-down equity capacity rather than reaching for thirty-year bond duration remains the cleaner bet as 2027 begins."
+      ],
+      "chart_id": null
+    }
+  ],
+  "academic_box": {
+    "title": "Academic lens: term premia and why tariffs pass straight into prices",
+    "paragraphs": [
+      "Why do 20-year bond yields jump harder than short-term expectations when inflation nerves return? In their landmark 2013 Journal of Financial Economics paper, Pricing the Term Structure with Linear Regressions, Tobias Adrian, Richard K. Crump, and Emanuel Moench decompose long-term Treasury yields into expected future short rates and the term premium investors demand for holding duration risk. Their framework shows that bond sell-offs are frequently driven not by changes in next year's policy rate alone, but by sharp swings in the term premium when macro uncertainty rises and investors doubt bonds will hedge equity drawdowns.",
+      "Trade policy shocks feed directly into that uncertainty. In their 2021 American Economic Review: Insights study, Tariff Pass-Through at the Border and at the Store: Evidence from US Trade Policy, Alberto Cavallo, Gita Gopinath, Brent Neiman, and Jenny Tang show that unlike currency movements, US import tariffs pass through almost one-for-one into border prices paid by importers, with domestic producers often raising prices in tandem. When a 15% copper tariff arrives alongside $90 crude oil, bond markets rationally price stickier goods inflation and demand extra term-premium compensation at the long end of the curve."
+    ]
+  },
+  "charts": [
+    {
+      "id": "bond-curves",
+      "file": "data/dispatches/charts/2027-01-02-03-bond-curves.png",
+      "title": "Sovereign bond duration curves",
+      "caption": "Duration-bucketed weekly log Z-scores across UK Gilts, US Treasuries, and Eurozone government bonds."
+    },
+    {
+      "id": "cross-asset",
+      "file": "data/dispatches/charts/2027-01-02-01-cross-asset.png",
+      "title": "Cross-asset valuation spectrum",
+      "caption": "Full-history weekly log-regression Z-scores across the core 5-ETF desk, sovereign bonds, commodities, and crypto."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Further Strengthening Actions Taken to Adjust Imports of Copper into the United States",
+      "outlet": "The White House",
+      "date": "30 Dec 2026",
+      "url": "https://www.whitehouse.gov/presidential-actions/"
+    },
+    {
+      "title": "United States 10-Year Government Bond Yield (5.21% year-end close)",
+      "outlet": "Trading Economics",
+      "date": "31 Dec 2026",
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+    },
+    {
+      "title": "United Kingdom 10-Year Government Bond Yield",
+      "outlet": "Trading Economics",
+      "date": "31 Dec 2026",
+      "url": "https://tradingeconomics.com/united-kingdom/government-bond-yield"
+    },
+    {
+      "title": "Copper futures surge past $5.98/lb on 15% US refined copper import tariff",
+      "outlet": "Trading Economics",
+      "date": "31 Dec 2026",
+      "url": "https://tradingeconomics.com/commodity/copper"
+    },
+    {
+      "title": "Brent crude oil settles at $90.33/bbl amid Strait of Hormuz supply tensions",
+      "outlet": "Trading Economics",
+      "date": "31 Dec 2026",
+      "url": "https://tradingeconomics.com/commodity/brent-crude-oil"
+    },
+    {
+      "title": "Gold finishes 2026 down 17% in weakest annual performance since 2013",
+      "outlet": "Trading Economics",
+      "date": "31 Dec 2026",
+      "url": "https://tradingeconomics.com/commodity/gold"
+    },
+    {
+      "title": "Pricing the term structure with linear regressions (Journal of Financial Economics, Vol. 110, No. 1, pp. 110-138)",
+      "outlet": "Tobias Adrian, Richard K. Crump & Emanuel Moench",
+      "date": "2013",
+      "url": "https://doi.org/10.1016/j.jfineco.2013.04.009"
+    },
+    {
+      "title": "Tariff Pass-Through at the Border and at the Store: Evidence from US Trade Policy (AER: Insights, Vol. 3, No. 1, pp. 19-34)",
+      "outlet": "Alberto Cavallo, Gita Gopinath, Brent Neiman & Jenny Tang",
+      "date": "2021",
+      "url": "https://doi.org/10.1257/aeri.20190536"
+    }
+  ],
+  "word_count": 1371,
+  "read_time_min": 6,
+  "published_at": "2027-01-02T01:22:10Z"
+}
